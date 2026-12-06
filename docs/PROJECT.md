@@ -17,6 +17,8 @@ The project is organized around centralized design tokens and reusable styles.
 - `src/styles/theme.css` — Generated CSS variables. Never edit manually.
 - `src/styles/components.css` — Shared component styles.
 - `src/styles/typography.css` — Typography definitions.
+- `src/styles/layout.css` — Opt-in Pécule-inspired shell and page compositions.
+- `docs/APP-SHELL.md` and `docs/PAGE-PATTERNS.md` — Canonical application layout and page composition rules.
 - `src/theme.js` — Light and dark theme management.
 - `docs/DESIGN.md` — Visual identity and design guidelines.
 - `docs/RESUME.md` — Concise architectural summary.
@@ -26,6 +28,7 @@ The project is organized around centralized design tokens and reusable styles.
 For any interface creation or modification:
 
 - Read and follow [DESIGN.md](DESIGN.md).
+- Follow [APP-SHELL.md](APP-SHELL.md) and [PAGE-PATTERNS.md](PAGE-PATTERNS.md) for application interfaces.
 - Preserve the existing Minimalist Monochrome UI aesthetic.
 - Support both light and dark themes.
 - Reuse existing design tokens, components, and styles.
@@ -40,7 +43,7 @@ For any interface creation or modification:
 - Existing unprefixed classes are deprecated compatibility aliases. Preserve them for existing consumers, but never use them in new development.
 - Demo-specific layout classes, such as `.gallery-shell`, are exempt because they are not part of the public design system API.
 - Existing design tokens (`--color-*`, `--space-*`, `--radius-*`) retain their current naming conventions.
-- When adding or changing a public component, keep `src/styles/components.css`, `tokens/components.json`, `demo/index.html`, documentation, and tests synchronized.
+- When adding or changing a public component, keep the relevant stylesheet, `tokens/components.json`, the relevant demo, documentation, and tests synchronized.
 
 **Examples**
 
@@ -90,7 +93,7 @@ Documentation should reference design tokens rather than duplicate their values.
 The design system maintains a centralized component catalog:
 
 - `tokens/components.json` — Inventory of available UI components.
-- `src/styles/components.css` — Actual component implementations.
+- `src/styles/components.css` and referenced stylesheets — Actual component implementations (layout entries specify their source).
 
 ### Rules
 
@@ -106,13 +109,13 @@ The design system maintains a centralized component catalog:
 
 ## Demo Maintenance
 
-`demo/index.html` is the reference showcase for the design system.
+`demo/index.html` is the component reference showcase; `demo/app-shell.html` and `demo/page-patterns.html` demonstrate application composition.
 
 It must accurately reflect the current components, themes, and supported behaviors.
 
 ### Rules
 
-- Update `demo/index.html` whenever a change affects the design system's visual appearance, components, variants, or interactions.
+- Update the relevant gallery or layout demo whenever a change affects the design system's visual appearance, components, variants, or interactions.
 - Demonstrate new components and variants when they are introduced.
 - Update or remove examples when components are modified or deprecated.
 - Ensure all examples use existing design tokens and component styles.

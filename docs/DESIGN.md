@@ -49,3 +49,11 @@ Decorative elements must remain behind all content.
 - Adapt spacing responsively without compromising readability.
 
 **Rule:** Every layout must feel visually balanced, breathable, and easy to scan. Review spacing and alignment before considering a component complete.
+## Application composition
+
+The canonical application shell is based on Pécule: a centered 1240px frame,
+transparent three-region header, capsule navigation, global theme and settings
+controls, and compact content panels. Follow [APP-SHELL.md](APP-SHELL.md)
+and [PAGE-PATTERNS.md](PAGE-PATTERNS.md) for precise positioning, responsive
+behavior, and composition. Reuse the provided layout implementation rather
+than reinterpreting the identity.

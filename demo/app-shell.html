@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Application shell | Nicolabz Design System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="../src/theme.js"></script>
+  <link rel="stylesheet" href="../src/styles/theme.css">
+  <link rel="stylesheet" href="../src/styles/typography.css">
+  <link rel="stylesheet" href="../src/styles/components.css">
+  <link rel="stylesheet" href="../src/styles/icons.css">
+  <link rel="stylesheet" href="../src/styles/decorations.css">
+  <link rel="stylesheet" href="../src/styles/layout.css">
+  <script src="../src/components.js" defer></script>
+  <script src="layout-demo.js" defer></script>
+</head>
+<body class="nz-base">
+  <div class="nz-app-shell">
+    <div class="nz-app-decoration" aria-hidden="true"><div class="nz-spectrum"><div class="nz-spectrum__shape"></div></div></div>
+    <header class="nz-header">
+      <a class="nz-brand" href="app-shell.html"><span class="nz-brand-mark" aria-hidden="true"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#code"></use></svg></span> Nicolabz</a>
+      <nav class="nz-top-nav" aria-label="Main navigation">
+        <a class="nz-nav-link" href="app-shell.html" aria-current="page">Overview</a>
+        <a class="nz-nav-link" href="page-patterns.html">Page patterns</a>
+        <a class="nz-nav-link" href="index.html">Components</a>
+      </nav>
+      <div class="nz-header-actions">
+        <span class="nz-status-indicator" data-state="success"><span class="nz-status-dot" aria-hidden="true"></span> Local demo</span>
+        <button class="nz-button nz-button-secondary nz-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <span data-theme-moon><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#moon"></use></svg></span><span data-theme-sun hidden><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#sun"></use></svg></span><span data-theme-label>Switch to dark theme</span>
+        </button>
+        <details class="nz-dropdown nz-profile-menu" data-profile-menu>
+          <summary class="nz-profile-trigger" aria-label="Settings"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#settings"></use></svg></summary>
+          <div class="nz-dropdown-panel">
+            <div class="nz-profile-heading"><strong>Demo workspace</strong><small>Local demo · no account required</small></div>
+            <hr>
+            <a href="page-patterns.html#settings"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#settings"></use></svg> Settings</a>
+            <a href="index.html"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#info"></use></svg> Component gallery</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="nz-main" id="main-content">
+      <div class="nz-page-header">
+        <div><h1>Workspace overview</h1><p>Compact, calm and consistent across applications.</p></div>
+        <div class="nz-page-actions"><a class="nz-button nz-button-secondary" href="index.html">Components</a><a class="nz-button nz-button-primary" href="page-patterns.html">Explore patterns</a></div>
+      </div>
+      <div class="nz-kpi-grid">
+        <article class="nz-panel nz-panel-compact nz-kpi-card"><span class="nz-kpi-label">Documents</span><strong class="nz-kpi-value">24</strong><span class="nz-kpi-caption">Example total</span></article>
+        <article class="nz-panel nz-panel-compact nz-kpi-card"><span class="nz-kpi-label">Collections</span><strong class="nz-kpi-value">6</strong><span class="nz-kpi-caption">Example total</span></article>
+        <article class="nz-panel nz-panel-compact nz-kpi-card"><span class="nz-kpi-label">Processed</span><strong class="nz-kpi-value">18</strong><span class="nz-kpi-caption">Example total</span></article>
+        <article class="nz-panel nz-panel-compact nz-kpi-card"><span class="nz-kpi-label">Pending</span><strong class="nz-kpi-value">6</strong><span class="nz-kpi-caption">Example total</span></article>
+      </div>
+      <div class="nz-overview-grid">
+        <section class="nz-panel nz-panel-compact">
+          <div class="nz-panel-header"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#folder"></use></svg><h2>Collections</h2><a class="nz-button nz-button-secondary" href="page-patterns.html#collections">View all</a></div>
+          <table class="nz-table nz-table-compact" aria-label="Sample collections"><thead><tr><th scope="col">Name</th><th scope="col" class="nz-table-align-end">Items</th></tr></thead><tbody><tr><td>Personal</td><td class="nz-table-align-end">12</td></tr><tr><td>Work</td><td class="nz-table-align-end">8</td></tr><tr><td>Resources</td><td class="nz-table-align-end">4</td></tr></tbody></table>
+        </section>
+        <section class="nz-panel nz-panel-compact">
+          <div class="nz-panel-header"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#activity"></use></svg><h2>Recent activity</h2></div>
+          <p><span class="nz-badge nz-badge-success">Ready</span> Reference documents</p>
+          <p><span class="nz-badge">Pending</span> New collection</p>
+          <a class="nz-button nz-button-secondary" href="page-patterns.html#list">See list pattern</a>
+        </section>
+      </div>
+      <section class="nz-panel nz-panel-compact">
+        <div class="nz-panel-header"><h2>Design reference</h2></div>
+        <p>This shell uses the shared styles, tokens, icons and native dropdown. All metrics are illustrative.</p>
+      </section>
+    </main>
+    <footer class="nz-footer"><span>Nicolabz / Design System</span><a href="index.html">Component gallery</a></footer>
+  </div>
+</body>
+</html>

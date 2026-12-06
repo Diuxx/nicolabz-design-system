@@ -9,6 +9,7 @@ const decorationsCss = fs.readFileSync(path.join(root, "src/styles/decorations.c
 const demoCss = fs.readFileSync(path.join(root, "demo/demo.css"), "utf8");
 const demoHtml = fs.readFileSync(path.join(root, "demo/index.html"), "utf8");
 const catalog = require("../tokens/components.json");
+const layoutDemos = ["app-shell.html", "page-patterns.html"].map((name) => fs.readFileSync(path.join(root, "demo", name), "utf8")).join("\n");
 
 const aliases = ["button", "button-primary", "button-secondary", "panel", "panel-muted", "badge", "badge-success", "tag", "form-panel", "nav-list"];
 
@@ -19,7 +20,7 @@ test("les classes publiques sont préfixées et leurs anciens alias restent fonc
   }
   for (const component of catalog.components) {
     assert.ok(component.selector.startsWith(".nz-"));
-    assert.ok(demoHtml.includes(component.selector.slice(1)));
+    assert.ok((component.source === "src/styles/layout.css" ? layoutDemos : demoHtml).includes(component.selector.slice(1)));
   }
 });
 
