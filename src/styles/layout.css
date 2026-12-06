@@ -42,9 +42,9 @@
 .nz-header {
   position: relative;
   z-index: 2;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
   min-height: 56px;
   padding-block: var(--space-2);
@@ -61,6 +61,7 @@
   font-weight: 750;
   letter-spacing: -.07em;
   white-space: nowrap;
+  justify-self: start;
 }
 
 .nz-brand-mark {
@@ -282,7 +283,7 @@
 .nz-footer a { color: inherit; text-underline-offset: 3px; }
 
 @media (max-width: 1199px) {
-  .nz-header { flex-wrap: wrap; }
+  .nz-header { display: flex; flex-wrap: wrap; justify-content: space-between; }
   .nz-top-nav { order: 3; width: 100%; margin-inline: auto; }
   .nz-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
