@@ -138,10 +138,33 @@ and be focusable to receive focus if its dismissal button had focus.
 
 ### Form controls, loading and icon buttons
 
-Buttons, form inputs, selects, tabs, and other shared controls use a 40px
-minimum height, increasing to 44px for coarse pointers. The values come from
+By default, buttons, form inputs, selects, tabs, and other shared controls use a 40px
+minimum height, increasing to at least 44px for coarse pointers. The values come from
 `--control-height` and `--control-touch-height`. Long text and larger fonts may
 increase the rendered height.
+
+Apply one optional size modifier directly to a button or icon button, or to a
+single-line input or select inside `.nz-form-panel`. Sizes use shared height and spacing
+tokens; primary/secondary colors, states and form semantics remain unchanged.
+
+| Modifier | Minimum height | Intended use |
+| --- | --- | --- |
+| `.nz-control-sm` | `--control-height-sm` (32px) | Dense tables, filters and compact actions |
+| `.nz-control-md` | `--control-height` (40px) | Default forms and actions; omitting the class is equivalent |
+| `.nz-control-lg` | `--control-height-lg` (48px) | Prominent actions and key input fields |
+
+Use matching sizes for related controls. On coarse pointers the small and medium
+minimum heights become 44px, while large remains at least 48px. Icon buttons
+also adapt their width. The size modifiers do not replace the textarea, checkbox,
+radio, tab or switch layout.
+
+```html
+<div class="nz-form-panel">
+  <label class="nz-field-label" for="query">Search</label>
+  <input class="nz-control-sm" id="query" type="search">
+  <button class="nz-button nz-button-primary nz-control-sm" type="button">Search</button>
+</div>
+```
 
 Use `.nz-field-label` on a field label for consistent spacing. Fields in an
 `.nz-form-panel` remain full width; add `.nz-form-panel-compact` to the panel

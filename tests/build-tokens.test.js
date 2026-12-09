@@ -50,6 +50,9 @@ test("rejette les valeurs manquantes, mal formées et les tokens inconnus", () =
     (p) => { p.radii.md = "14"; },
     (p) => { p.spacing["4"] = "-16px"; },
     (p) => { p.controls.touchHeight = "30px"; },
+    (p) => { p.controls.heightSm = "20px"; },
+    (p) => { p.controls.heightSm = p.controls.height; },
+    (p) => { p.controls.heightLg = p.controls.height; },
     (p) => { p.controls.height = "50px"; },
     (p) => { delete p.controls.height; },
     (p) => { p.themes.light.extra = "#FFFFFF"; }

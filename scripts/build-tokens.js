@@ -12,7 +12,7 @@ const artNames = ["lavender", "blue", "peach", "mint"];
 const artDimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;
 const radiusNames = ["sm", "md", "lg"];
 const spacingNames = ["1", "2", "3", "4", "6", "8", "12", "16"];
-const controlNames = ["height", "touchHeight"];
+const controlNames = ["height", "heightSm", "heightLg", "touchHeight"];
 
 function requireKeys(value, keys, location) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -70,8 +70,10 @@ function generate(palette) {
   validateValues(palette.radii, radiusNames, "radii", dimension);
   validateValues(palette.spacing, spacingNames, "spacing", dimension);
   validateValues(palette.controls, controlNames, "controls", dimension);
-  if (parseFloat(palette.controls.height) < 24 || parseFloat(palette.controls.touchHeight) < 44 ||
-      parseFloat(palette.controls.touchHeight) < parseFloat(palette.controls.height)) {
+  const { height, heightSm, heightLg, touchHeight } = palette.controls;
+  if (parseFloat(heightSm) < 24 || parseFloat(heightSm) >= parseFloat(height) ||
+      parseFloat(heightLg) <= parseFloat(height) || parseFloat(touchHeight) < 44 ||
+      parseFloat(touchHeight) < parseFloat(height)) {
     throw new Error("Les dimensions des contrôles sont insuffisantes.");
   }
 

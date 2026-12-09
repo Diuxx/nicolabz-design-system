@@ -42,7 +42,7 @@ test("les choix et les actions sont espacés dans les formulaires", () => {
 
 test("les contrôles partagent des dimensions compactes et des cibles tactiles", () => {
   assert.match(componentsCss, /min-height:\s*var\(--control-height\)/);
-  assert.match(componentsCss, /@media \(pointer:\s*coarse\)[\s\S]*min-height:\s*var\(--control-touch-height\)/);
+  assert.match(componentsCss, /@media \(pointer:\s*coarse\)[\s\S]*min-height:\s*max\(var\(--control-touch-height\), var\(--nz-control-min-height, var\(--control-height\)\)\)/);
   assert.match(componentsCss, /\.nz-form-panel-compact\s*\{\s*width:\s*min\(100%,\s*16rem\)/);
   assert.match(componentsCss, /\.nz-control-row\s*\{[^}]*flex-wrap:\s*wrap;[^}]*align-items:\s*center;[^}]*gap:\s*var\(--space-2\)/);
   assert.match(componentsCss, /\.nz-loading\s*\{[^}]*align-items:\s*center/);

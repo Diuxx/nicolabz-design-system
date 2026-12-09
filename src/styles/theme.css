@@ -35,6 +35,8 @@
   --space-12: 48px;
   --space-16: 64px;
   --control-height: 40px;
+  --control-height-sm: 32px;
+  --control-height-lg: 48px;
   --control-touch-height: 44px;
 }
 :root[data-theme="dark"] {

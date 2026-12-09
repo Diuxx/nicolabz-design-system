@@ -10,7 +10,7 @@ The outer `.nz-app-shell` owns the page background and optional decorative layer
 | --- | --- |
 | Header | Top, transparent, no full-width colored bar or permanent sidebar. Align with the content. Minimum height 56px. |
 | Brand | Left; 34px square mark with the small design-system radius; name 20px, weight 750. Links to the application home. |
-| Primary navigation | Center region between brand and actions; one bordered surface capsule, 999px radius, 3px internal spacing, 34px minimum link height, 12px labels. |
+| Primary navigation | Desktop: center region between brand and actions; one bordered surface capsule, 999px radius, 3px internal spacing, 34px minimum link height, 12px labels. Tablet: dedicated line. Mobile: fixed bottom bar with icons above visible labels. |
 | Active link | Use `aria-current="page"`; primary button colors and bold text. Other links are transparent with secondary text and muted hover surface. |
 | Global actions | Right; optional status first, theme switch immediately to the left of the final settings/profile trigger. |
 | Profile/settings | Final circular control; settings icon when there is no identity, avatar otherwise. Open a trailing-edge aligned native dropdown with an 8px gap. Put settings and account actions inside; keep domain navigation in the central capsule. |
@@ -23,11 +23,22 @@ The actual Pécule header includes a synchronization status between its theme sw
 
 - Shared frame: 1240px maximum width, fluid 100% width, centered with horizontal padding `clamp(12px, 1.8vw, 22px)`.
 - Compact cards: 14px padding, 12px corner radius, 10px grid gap, subtle border and shadow. These are layout-specific values; the shared base components and tokens remain unchanged.
-- At 1200px and above the three header groups share a row. Below 1200px, navigation moves to a dedicated line and scrolls horizontally when necessary; all navigation items remain reachable.
+- At 1200px and above the three header groups share a row. From 591px to 1199px, navigation moves to a dedicated line and scrolls horizontally when necessary; all navigation items remain reachable.
 - At 740px and below, hide the visible theme label while preserving the accessible action name.
-- At 590px and below, optionally hide the redundant status indicator; essential status must still be available elsewhere. Do not hide the theme or settings controls.
+- At 590px and below, move the primary navigation to the bottom of the viewport as described below; optionally hide the redundant status indicator; essential status must still be available elsewhere. Do not hide the theme or settings controls.
 - Coarse pointers use the shared 44px minimum touch target. The theme and circular settings trigger use the shared 40px control height otherwise.
 - Use one main landmark, logical keyboard order, visible focus, semantic links, and a native details/summary disclosure. Set the current link on route change. Do not use ARIA menu roles for ordinary navigation links.
+
+## Mobile bottom navigation
+
+At 590px and below, the same `<nav class="nz-top-nav">` becomes a fixed, full-width bottom navigation bar. This layout is inspired by Batch & Co. The brand stays at the top left; the theme toggle and settings/profile remain at the top right in their usual order.
+
+- Use the existing surface and border tokens, a flat bar with only a subtle top border, and no capsule around the bar. Its height is 64px plus the bottom device safe-area inset.
+- Display a 20px shared icon above an always-visible 11px text label. Use a decorative `svg.nz-icon[aria-hidden="true"]` directly inside each `.nz-nav-link` and a short text label. Icons are hidden in the desktop/tablet capsule. Existing text-only links still work.
+- Distribute links across the width with a 5px gap between items and 5px padding at both horizontal edges, in addition to the device safe-area insets. Keep a minimum 64px width and 44px touch height per link. Aim for three to five primary destinations; allow horizontal scrolling if more links or longer labels are necessary. Never hide destinations or substitute an unlabeled icon.
+- Keep the same route order and `aria-current="page"` for both layouts. The active link uses the shared button colors and bold text with a small radius. No duplicate navigation markup, breakpoint-dependent JavaScript or second menu is needed.
+- The shell reserves bottom space for the full navigation height and sets document scroll padding, so the end of the page and footer remain reachable. Keep the shell in the normal document scroll flow; if the application has a separate scroll container, reserve the same clearance there as well. Use `viewport-fit=cover` in the viewport meta tag and respect the device safe areas.
+- Check narrow screens, long pages, keyboard focus, both themes, and the settings disclosure. Do not move account or settings controls into the bottom bar.
 
 ## Decoration
 
