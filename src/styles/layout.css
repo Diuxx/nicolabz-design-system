@@ -106,6 +106,8 @@
   white-space: nowrap;
 }
 
+.nz-top-nav .nz-nav-link > .nz-icon { display: none; }
+
 .nz-nav-link:hover { background: var(--color-surface-muted); color: var(--color-text); }
 .nz-nav-link[aria-current="page"] {
   background: var(--color-button);
@@ -296,7 +298,46 @@
   .nz-theme-toggle { width: var(--control-height); padding-inline: 0; }
 }
 @media (max-width: 590px) {
-  .nz-top-nav { margin-inline: 0; }
+  /* Reserve the same space for scrolling and the fixed navigation, including device insets. */
+  html:has(.nz-app-shell .nz-top-nav) {
+    --nz-mobile-nav-height: var(--space-16);
+    --nz-mobile-nav-space: calc(var(--nz-mobile-nav-height) + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block-end: var(--nz-mobile-nav-space);
+  }
+  .nz-app-shell:has(.nz-top-nav) {
+    box-sizing: border-box;
+    padding-block-end: var(--nz-mobile-nav-space);
+  }
+  .nz-app-shell .nz-top-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    width: 100%;
+    max-width: none;
+    height: var(--nz-mobile-nav-space);
+    margin: 0;
+    padding: var(--space-1) env(safe-area-inset-right, 0px) calc(var(--space-1) + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+    border: 0;
+    border-block-start: 1px solid var(--color-border);
+    border-radius: 0;
+    gap: 0;
+    align-items: stretch;
+  }
+  .nz-app-shell .nz-top-nav .nz-nav-link {
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: var(--space-16);
+    min-height: var(--control-touch-height);
+    box-sizing: border-box;
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+  }
+  .nz-app-shell .nz-top-nav .nz-nav-link > .nz-icon {
+    display: block;
+    flex: none;
+  }
   .nz-header-actions { gap: var(--space-1); }
   .nz-header-actions > .nz-status-indicator { display: none; }
   .nz-kpi-grid, .nz-collection-grid { grid-template-columns: minmax(0, 1fr); }

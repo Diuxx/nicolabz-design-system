@@ -55,10 +55,22 @@ deduplicate. Do not modify the shared repository without explicit permission.
 
 Use the layout stylesheet and the canonical Pécule-inspired application shell
 and page patterns. Inspect `demo/app-shell.html` and `demo/page-patterns.html`.
-Reuse the shared 1240px frame, transparent header, left brand, center capsule
-navigation and trailing global controls. Optional status comes first, then the
+Reuse the shared 1240px frame, transparent header, left brand, responsive
+primary navigation and trailing global controls. Optional status comes first, then the
 theme switch immediately to the left of the circular profile/settings trigger.
-Keep settings in the right dropdown, not in the central domain navigation.
+Keep settings in the right dropdown, not in the primary domain navigation.
+
+**Mandatory responsive navigation:** use the same `.nz-top-nav` landmark and
+route links throughout. At 1200px and above, keep the centered capsule; from
+591px to 1199px, use its dedicated header line; at 590px and below, move the
+navigation to the fixed, full-width bottom bar provided by `layout.css`.
+Use a decorative shared icon above each short visible label on mobile,
+preserve route order and `aria-current="page"`, and retain touch targets of
+at least 44px. Keep the brand, theme and settings/profile in the header.
+Prefer three to five primary routes; allow horizontal scrolling for overflow.
+Do not duplicate the navigation or invent a mobile hamburger menu.
+Use `viewport-fit=cover` and ensure bottom clearance for the bar and safe area,
+including in any application-specific scrolling container.
 Use the shared backdrop, compact panels and page header. Document justified
 exceptions instead of inventing a different layout.
 
@@ -100,7 +112,8 @@ Verify:
 - Keyboard accessibility and contrast.
 - Correct `nz-*` usage.
 - CSS conflicts and duplication.
-- Header placement, active navigation, right-aligned settings, page compositions and mobile behavior.
+- Header placement, active navigation, right-aligned settings and page compositions.
+- At 590px and below, verify the bottom navigation stays visible while scrolling, all routes remain reachable, and no final content or footer is obscured. Verify the tablet and desktop placements and both themes.
 - Accurate root `new-element.md` entries for any genuine reusable gaps.
 - Available automated tests.
 

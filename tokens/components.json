@@ -252,21 +252,21 @@
     },
     {
       "name": "Top Navigation",
-      "description": "Horizontal capsule navigation.",
+      "description": "Responsive primary navigation: top capsule on desktop and tablet, fixed bottom bar on mobile (590px and below).",
       "source": "src/styles/layout.css",
       "selector": ".nz-top-nav",
       "variants": {},
       "states": [],
-      "usage": "Use nz-nav-link anchors with aria-current=\"page\"."
+      "usage": "Use a single navigation landmark with nz-nav-link anchors and aria-current=\"page\" for the active route."
     },
     {
       "name": "Navigation Link",
-      "description": "Current-page-aware capsule navigation link.",
+      "description": "Current-page-aware link with an optional icon displayed above its label in the mobile bar.",
       "source": "src/styles/layout.css",
       "selector": ".nz-nav-link",
       "variants": {},
       "states": [],
-      "usage": "Use inside nz-top-nav."
+      "usage": "Use inside nz-top-nav with a visible text label and a decorative nz-icon for mobile. Keep labels short."
     },
     {
       "name": "Header Actions",
