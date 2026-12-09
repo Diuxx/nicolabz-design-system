@@ -71,7 +71,7 @@ html { scroll-behavior: smooth; }
 }
 
 .sidebar-caption {
-  margin: var(--space-2) 0 34px;
+  margin: var(--space-2) 0 var(--space-3);
   color: var(--color-text-secondary);
 }
 
@@ -84,12 +84,24 @@ html { scroll-behavior: smooth; }
   color: var(--color-text-secondary);
 }
 
+.sidebar nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-1);
+  scrollbar-width: thin;
+}
+
 .gallery-nav {
   gap: 2px;
 }
 
+.story-card[id] {
+  scroll-margin-top: 84px;
+}
+
 .sidebar-note {
-  margin: auto var(--space-3) 0;
+  margin: var(--space-2) var(--space-3) 0;
   padding-top: 20px;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-secondary);
@@ -373,9 +385,16 @@ html { scroll-behavior: smooth; }
   margin-bottom: 0;
 }
 
-.story-preview[data-preview="essential"] > :not(dialog),
-.story-preview[data-preview="advanced"] > * {
-  margin-block: 0 var(--space-4);
+.story-preview[data-preview="alerts"] > .nz-alert + .nz-alert,
+.story-preview[data-preview="tables"] > .nz-table-container + .nz-table-container,
+.story-preview[data-preview="pagination"] > .nz-pagination {
+  margin-top: var(--space-3);
+}
+
+/* Reserve room for the open overlay without clipping it in its story card. */
+.story-preview[data-preview="dropdowns"] {
+  align-items: flex-start;
+  min-height: 160px;
 }
 
 .story-preview[data-preview="containers"] > .nz-panel {
@@ -508,6 +527,8 @@ html { scroll-behavior: smooth; }
 
   .sidebar nav {
     display: block;
+    overflow: visible;
+    padding: 0;
   }
 
   .gallery-nav {
@@ -539,6 +560,10 @@ html { scroll-behavior: smooth; }
 
   .category-section {
     padding-block: 30px;
+    scroll-margin-top: 68px;
+  }
+
+  .story-card[id] {
     scroll-margin-top: 68px;
   }
 }

@@ -34,23 +34,57 @@
         <nav aria-label="Sections de la bibliothèque">
           <p class="sidebar-heading">FONDATIONS</p>
           <ul class="nz-nav-list gallery-nav">
-            <li><a href="#overview">Vue d'ensemble</a></li>
+            <li><a href="#overview">Vue d’ensemble</a></li>
           </ul>
-          <p class="sidebar-heading">COMPOSANTS</p>
+          <p class="sidebar-heading">ACTIONS</p>
           <ul class="nz-nav-list gallery-nav">
-            <li><a href="#actions">Actions</a></li>
-            <li><a href="#forms">Formulaires</a></li>
-            <li><a href="#containers">Conteneurs</a></li>
-            <li><a href="#indicators">Indicateurs</a></li>
-            <li><a href="#navigation">Navigation</a></li>
-            <li><a href="#tables">Tableau</a></li>
-            <li><a href="#extended-components">Composants complémentaires</a></li>
+            <li><a href="#buttons">Boutons</a></li>
+            <li><a href="#icon-buttons">Boutons icônes</a></li>
+            <li><a href="#list-rows">Lignes interactives</a></li>
+          </ul>
+          <p class="sidebar-heading">FORMULAIRES</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#form-panel-component">Champs de formulaire</a></li>
+            <li><a href="#switches">Interrupteurs</a></li>
+            <li><a href="#radio-buttons">Boutons radio</a></li>
+            <li><a href="#segmented-control">Contrôle segmenté</a></li>
+            <li><a href="#calendar">Calendrier</a></li>
+          </ul>
+          <p class="sidebar-heading">CONTENEURS</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#panels">Panneaux</a></li>
+          </ul>
+          <p class="sidebar-heading">INDICATEURS &amp; RETOURS</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#badges-tags">Badges et tags</a></li>
+            <li><a href="#progress-bars">Barres de progression</a></li>
+            <li><a href="#alerts">Alertes</a></li>
+            <li><a href="#dialogs">Dialogues</a></li>
+            <li><a href="#toasts">Notifications</a></li>
+            <li><a href="#spinners">Indicateurs de chargement</a></li>
+            <li><a href="#skeletons">Squelettes de chargement</a></li>
+          </ul>
+          <p class="sidebar-heading">NAVIGATION</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#navigation-list">Liste de navigation</a></li>
+            <li><a href="#tabs">Onglets</a></li>
+            <li><a href="#accordions">Accordéon</a></li>
+            <li><a href="#dropdowns">Menu déroulant</a></li>
+            <li><a href="#tooltips">Infobulles</a></li>
+          </ul>
+          <p class="sidebar-heading">DONNÉES</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#tables">Tableaux</a></li>
+            <li><a href="#pagination">Pagination</a></li>
+          </ul>
+          <p class="sidebar-heading">ICÔNES</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#icons">Bibliothèque d’icônes</a></li>
           </ul>
           <p class="sidebar-heading">RESSOURCES</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="app-shell.html">Application shell</a></li>
             <li><a href="page-patterns.html">Page patterns</a></li>
-            <li><a href="#icons">Icônes</a></li>
           </ul>
         </nav>
         <p class="sidebar-note">HTML · CSS natif<br />Clair et sombre</p>
@@ -79,8 +113,8 @@
 
           <section id="actions" class="category-section" aria-labelledby="actions-title">
             <header class="category-heading">
-              <div><p class="eyebrow">01 / ACTIONS</p><h2 id="actions-title">Boutons</h2></div>
-              <p>Actions primaires, secondaires et sans bordure avec retour au survol et focus clavier.</p>
+              <div><p class="eyebrow">01 / ACTIONS</p><h2 id="actions-title">Boutons et actions</h2></div>
+              <p>Déclencher une action, y compris au clavier.</p>
             </header>
             <article id="buttons" class="story-card nz-panel" data-story="buttons" aria-labelledby="buttons-title">
               <div class="story-heading">
@@ -118,6 +152,34 @@
                 <button class="nz-button nz-button-primary" type="button" disabled aria-busy="true">Chargement…</button>
               </template>
             </article>
+            <article id="icon-buttons" class="story-card nz-panel" data-story="icon-buttons" aria-labelledby="icon-buttons-title">
+              <div class="story-heading">
+                <div><h3 id="icon-buttons-title">Icon Button</h3><p>Action compacte représentée par une icône et un nom accessible.</p></div>
+                <code class="selector-chip">.nz-icon-button</code>
+              </div>
+              <div class="story-preview" data-preview="icon-buttons" aria-label="Aperçu : Icon Button"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="icon-buttons">
+                <div class="nz-control-row">
+                  <button class="nz-button nz-button-secondary nz-icon-button nz-control-sm" type="button" aria-label="Rechercher (Small)">
+                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
+                  </button>
+                  <button class="nz-button nz-button-secondary nz-icon-button nz-control-md" type="button" aria-label="Rechercher (Medium)">
+                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
+                  </button>
+                  <button class="nz-button nz-button-secondary nz-icon-button nz-control-lg" type="button" aria-label="Rechercher (Large)">
+                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
+                  </button>
+                  <button class="nz-button nz-button-secondary nz-icon-button" type="button" aria-label="Rechercher" disabled>
+                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
+                  </button>
+                </div>
+              </template>
+            </article>
             <article id="list-rows" class="story-card nz-panel" data-story="list-rows" aria-labelledby="list-rows-title">
               <div class="story-heading">
                 <div><h3 id="list-rows-title">List Row</h3><p>Ligne de données cliquable, pleine largeur, avec état sélectionné facultatif.</p></div>
@@ -147,7 +209,7 @@
           <section id="forms" class="category-section" aria-labelledby="forms-title">
             <header class="category-heading">
               <div><p class="eyebrow">02 / SAISIE</p><h2 id="forms-title">Formulaires</h2></div>
-              <p>Menu harmonisé dans les navigateurs compatibles, natif ailleurs.</p>
+              <p>Saisir et sélectionner des valeurs avec des contrôles accessibles. Menu harmonisé dans les navigateurs compatibles, natif ailleurs.</p>
             </header>
             <article id="form-panel-component" class="story-card nz-panel" data-story="forms" aria-labelledby="form-panel-title">
               <div class="story-heading">
@@ -195,6 +257,85 @@
                 </form>
               </template>
             </article>
+            <article id="switches" class="story-card nz-panel" data-story="switches" aria-labelledby="switches-title">
+              <div class="story-heading">
+                <div><h3 id="switches-title">Switch</h3><p>Activer ou désactiver une option immédiatement.</p></div>
+                <code class="selector-chip">.nz-switch</code>
+              </div>
+              <div class="story-preview" data-preview="switches" aria-label="Aperçu : Switch"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="switches">
+                <div class="nz-control-row">
+                  <label class="nz-switch"><input type="checkbox" role="switch" /> Notifications</label>
+                  <label class="nz-switch"><input type="checkbox" role="switch" checked disabled /> Activé, indisponible</label>
+                </div>
+              </template>
+            </article>
+            <article id="radio-buttons" class="story-card nz-panel" data-story="radio-buttons" aria-labelledby="radio-buttons-title">
+              <div class="story-heading">
+                <div><h3 id="radio-buttons-title">Radio</h3><p>Choisir une seule option dans un groupe.</p></div>
+                <code class="selector-chip">.nz-radio</code>
+              </div>
+              <div class="story-preview" data-preview="radio-buttons" aria-label="Aperçu : Radio"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="radio-buttons">
+                <fieldset>
+                  <legend>Format</legend>
+                  <div class="nz-control-row">
+                    <label class="nz-choice"><input class="nz-radio" type="radio" name="demo-format" value="short" checked /> Court</label>
+                    <label class="nz-choice"><input class="nz-radio" type="radio" name="demo-format" value="long" /> Long</label>
+                    <label class="nz-choice"><input class="nz-radio" type="radio" name="demo-format" disabled /> Indisponible</label>
+                  </div>
+                </fieldset>
+              </template>
+            </article>
+            <article id="segmented-control" class="story-card nz-panel" data-story="segmented" aria-labelledby="segmented-title">
+              <div class="story-heading">
+                <div><h3 id="segmented-title">Segmented Control</h3><p>Choix unique compact, utilisable au clavier et sans JavaScript.</p></div>
+                <code class="selector-chip">.nz-segmented-control</code>
+              </div>
+              <div class="story-preview" data-preview="segmented" aria-label="Aperçu du contrôle segmenté"></div>
+              <p class="state-note"><strong>États</strong> Normal · Sélectionné · Focus clavier · Désactivé</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="segmented">
+                <fieldset class="nz-segmented-control">
+                  <legend class="nz-segmented-legend">Affichage</legend>
+                  <label><input type="radio" name="demo-display" value="list" checked><span>Liste</span></label>
+                  <label><input type="radio" name="demo-display" value="grid"><span>Grille</span></label>
+                  <label><input type="radio" name="demo-display" value="compact" disabled><span>Compact</span></label>
+                </fieldset>
+              </template>
+            </article>
+            <article id="calendar" class="story-card nz-panel" data-story="calendar" aria-labelledby="calendar-title">
+              <div class="story-heading">
+                <div><h3 id="calendar-title">Calendar</h3><p>Choisir une date, naviguer entre les semaines, les mois et les années.</p></div>
+                <code class="selector-chip">.nz-calendar</code>
+              </div>
+              <div class="story-preview" data-preview="calendar" aria-label="Aperçu du calendrier"></div>
+              <p class="state-note"><strong>Navigation</strong> Flèches · Mois/année · Aujourd’hui · Clavier (Page précédente/suivante, Maj + Page précédente/suivante)</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="calendar">
+                <div class="nz-calendar" id="demo-calendar"></div>
+                <p id="demo-calendar-result" role="status">Aucune date sélectionnée.</p>
+              </template>
+              <p class="state-note">Charger <code>calendar.js</code>, puis appeler <code>window.nicolabzCalendar.initializeCalendar(element)</code>. Écouter <code>nz-calendar-change</code> pour récupérer la date ISO.</p>
+            </article>
           </section>
 
           <section id="containers" class="category-section" aria-labelledby="containers-title">
@@ -223,8 +364,8 @@
 
           <section id="indicators" class="category-section" aria-labelledby="indicators-title">
             <header class="category-heading">
-              <div><p class="eyebrow">04 / STATUT</p><h2 id="indicators-title">Indicateurs</h2></div>
-              <p>Badges pour un statut concis et tags pour classer le contenu.</p>
+              <div><p class="eyebrow">04 / STATUT</p><h2 id="indicators-title">Indicateurs et retours</h2></div>
+              <p>Communiquer un état, un avancement ou le résultat d’une action.</p>
             </header>
             <article id="badges-tags" class="story-card nz-panel" data-story="indicators" aria-labelledby="badges-title">
               <div class="story-heading">
@@ -278,55 +419,36 @@
                 </div>
               </template>
             </article>
-          </section>
-
-          <section id="navigation" class="category-section" aria-labelledby="navigation-title">
-            <header class="category-heading">
-              <div><p class="eyebrow">05 / ORIENTATION</p><h2 id="navigation-title">Navigation</h2></div>
-              <p>Liens verticaux avec traitement du survol et indication de page courante.</p>
-            </header>
-            <article id="navigation-list" class="story-card nz-panel" data-story="navigation" aria-labelledby="navigation-list-title">
+            <article id="alerts" class="story-card nz-panel" data-story="alerts" aria-labelledby="alerts-title">
               <div class="story-heading">
-                <div><h3 id="navigation-list-title">Navigation List</h3><p>Liste de liens sémantique adaptée aux menus de section.</p></div>
-                <code class="selector-chip">.nz-nav-list</code>
+                <div><h3 id="alerts-title">Alert</h3><p>Afficher un message contextuel selon sa gravité.</p></div>
+                <code class="selector-chip">.nz-alert</code>
               </div>
-              <div class="story-preview story-preview-navigation" data-preview="navigation" aria-label="Aperçu de la liste de navigation"></div>
-              <p class="state-note"><strong>États</strong> Hover · Focus clavier · Page courante (<code>aria-current</code>)</p>
+              <div class="story-preview story-preview-form" data-preview="alerts" aria-label="Aperçu : Alert"></div>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
                 <pre><code data-code></code></pre>
               </details>
-              <template data-example="navigation">
-                <nav aria-label="Navigation de compte">
-                  <ul class="nz-nav-list">
-                    <li><a href="#overview" aria-current="page">Vue d'ensemble</a></li>
-                    <li><a href="#forms">Préférences</a></li>
-                    <li><a href="#indicators">Notifications</a></li>
-                  </ul>
-                </nav>
-              </template>
-            </article>
-          </section>
-
-          <section id="extended-components" class="category-section" aria-labelledby="extended-title">
-            <header class="category-heading">
-              <div><p class="eyebrow">06 / INTERACTIONS</p><h2 id="extended-title">Composants complémentaires</h2></div>
-              <p>Contrôles natifs et interactions accessibles pour les interfaces courantes.</p>
-            </header>
-            <article class="story-card nz-panel" data-story="essential" aria-labelledby="essential-title">
-              <div class="story-heading"><div><h3 id="essential-title">Composants essentiels</h3><p>Alertes, dialogue, notifications et contrôles.</p></div></div>
-              <div class="story-preview story-preview-form" data-preview="essential" aria-label="Composants essentiels"></div>
-              <details class="code-details">
-                <summary>Exemple HTML</summary>
-                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
-                <pre><code data-code></code></pre>
-              </details>
-              <template data-example="essential">
+              <template data-example="alerts">
                 <div class="nz-alert nz-alert-info"><strong>Information :</strong> une mise à jour est disponible.</div>
                 <div class="nz-alert nz-alert-success"><strong>Succès :</strong> les changements sont enregistrés.</div>
                 <div class="nz-alert nz-alert-warning"><strong>Attention :</strong> vérifie les informations.</div>
                 <div class="nz-alert nz-alert-error"><strong>Erreur :</strong> la sauvegarde a échoué.</div>
+              </template>
+            </article>
+            <article id="dialogs" class="story-card nz-panel" data-story="dialogs" aria-labelledby="dialogs-title">
+              <div class="story-heading">
+                <div><h3 id="dialogs-title">Dialog</h3><p>Confirmer une action ou renseigner un formulaire dans une fenêtre modale.</p></div>
+                <code class="selector-chip">.nz-dialog</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="dialogs" aria-label="Aperçu : Dialog"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="dialogs">
                 <div class="nz-control-row">
                   <button class="nz-button nz-button-secondary" type="button" data-open-dialog>Ouvrir le dialogue</button>
                   <button class="nz-button nz-button-secondary" type="button" data-open-form-dialog>Ouvrir le formulaire</button>
@@ -351,6 +473,20 @@
                   </form>
                 </dialog>
                 <p data-dialog-feedback role="status"></p>
+              </template>
+            </article>
+            <article id="toasts" class="story-card nz-panel" data-story="toasts" aria-labelledby="toasts-title">
+              <div class="story-heading">
+                <div><h3 id="toasts-title">Toast</h3><p>Afficher une notification temporaire ou persistante, en haut ou en bas.</p></div>
+                <code class="selector-chip">.nz-toast</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="toasts" aria-label="Aperçu : Toast"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="toasts">
                 <div>
                   <div class="nz-form-panel toast-controls">
                     <label class="nz-field-label" for="toast-position">Position des notifications</label>
@@ -367,79 +503,153 @@
                 <div class="nz-toast-region" data-toast-region role="status" aria-live="polite" tabindex="-1">
                   <template><div class="nz-toast"><span>Notification persistante.</span><button class="nz-button nz-button-secondary" type="button">Fermer</button></div></template>
                 </div>
-                <div class="nz-control-row">
-                  <label class="nz-switch"><input type="checkbox" role="switch" /> Notifications</label>
-                  <label class="nz-switch"><input type="checkbox" role="switch" checked disabled /> Activé, indisponible</label>
-                </div>
-                <fieldset>
-                  <legend>Format</legend>
-                  <div class="nz-control-row">
-                    <label class="nz-choice"><input class="nz-radio" type="radio" name="demo-format" value="short" checked /> Court</label>
-                    <label class="nz-choice"><input class="nz-radio" type="radio" name="demo-format" value="long" /> Long</label>
-                    <label class="nz-choice"><input class="nz-radio" type="radio" name="demo-format" disabled /> Indisponible</label>
-                  </div>
-                </fieldset>
+              </template>
+            </article>
+            <article id="spinners" class="story-card nz-panel" data-story="spinners" aria-labelledby="spinners-title">
+              <div class="story-heading">
+                <div><h3 id="spinners-title">Spinner</h3><p>Signaler le chargement d’une opération, dans plusieurs tailles.</p></div>
+                <code class="selector-chip">.nz-spinner</code>
+              </div>
+              <div class="story-preview" data-preview="spinners" aria-label="Aperçu : Spinner"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="spinners">
                 <div class="nz-control-row">
                   <span class="nz-loading" role="status"><span class="nz-spinner nz-spinner-sm" aria-hidden="true"></span> Chargement</span>
                   <span class="nz-spinner" aria-hidden="true"></span>
                   <span class="nz-spinner nz-spinner-lg" aria-hidden="true"></span>
                 </div>
+              </template>
+            </article>
+            <article id="skeletons" class="story-card nz-panel" data-story="skeletons" aria-labelledby="skeletons-title">
+              <div class="story-heading">
+                <div><h3 id="skeletons-title">Skeleton</h3><p>Réserver l’espace du contenu pendant son chargement.</p></div>
+                <code class="selector-chip">.nz-skeleton</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="skeletons" aria-label="Aperçu : Skeleton"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="skeletons">
                 <div role="status" aria-label="Chargement du contenu"><span class="nz-skeleton" aria-hidden="true"></span></div>
-                <div class="nz-control-row">
-                  <button class="nz-button nz-button-secondary nz-icon-button nz-control-sm" type="button" aria-label="Rechercher (Small)">
-                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
-                  </button>
-                  <button class="nz-button nz-button-secondary nz-icon-button nz-control-md" type="button" aria-label="Rechercher (Medium)">
-                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
-                  </button>
-                  <button class="nz-button nz-button-secondary nz-icon-button nz-control-lg" type="button" aria-label="Rechercher (Large)">
-                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
-                  </button>
-                  <button class="nz-button nz-button-secondary nz-icon-button" type="button" aria-label="Rechercher" disabled>
-                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
-                  </button>
+              </template>
+            </article>
+          </section>
+
+          <section id="navigation" class="category-section" aria-labelledby="navigation-title">
+            <header class="category-heading">
+              <div><p class="eyebrow">05 / ORIENTATION</p><h2 id="navigation-title">Navigation</h2></div>
+              <p>Se déplacer dans les contenus et accéder aux actions contextuelles.</p>
+            </header>
+            <article id="navigation-list" class="story-card nz-panel" data-story="navigation" aria-labelledby="navigation-list-title">
+              <div class="story-heading">
+                <div><h3 id="navigation-list-title">Navigation List</h3><p>Liste de liens sémantique adaptée aux menus de section.</p></div>
+                <code class="selector-chip">.nz-nav-list</code>
+              </div>
+              <div class="story-preview story-preview-navigation" data-preview="navigation" aria-label="Aperçu de la liste de navigation"></div>
+              <p class="state-note"><strong>États</strong> Hover · Focus clavier · Page courante (<code>aria-current</code>)</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="navigation">
+                <nav aria-label="Navigation de compte">
+                  <ul class="nz-nav-list">
+                    <li><a href="#overview" aria-current="page">Vue d'ensemble</a></li>
+                    <li><a href="#forms">Préférences</a></li>
+                    <li><a href="#indicators">Notifications</a></li>
+                  </ul>
+                </nav>
+              </template>
+            </article>
+            <article id="tabs" class="story-card nz-panel" data-story="tabs" aria-labelledby="tabs-title">
+              <div class="story-heading">
+                <div><h3 id="tabs-title">Tabs</h3><p>Basculer entre des panneaux de contenu associés.</p></div>
+                <code class="selector-chip">.nz-tabs</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="tabs" aria-label="Aperçu : Tabs"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="tabs">
+                <div class="nz-tabs" data-tabs>
+                  <div class="nz-tab-list" aria-label="Détails">
+                    <button class="nz-tab" id="tab-overview" type="button" aria-controls="panel-overview" aria-selected="true">Aperçu</button>
+                    <button class="nz-tab" id="tab-details" type="button" aria-controls="panel-details">Détails</button>
+                    <button class="nz-tab" id="tab-disabled" type="button" aria-controls="panel-disabled" disabled>Indisponible</button>
+                  </div>
+                  <div class="nz-tab-panel" id="panel-overview" tabindex="0">Contenu de l'aperçu.</div>
+                  <div class="nz-tab-panel" id="panel-details" tabindex="0">Contenu des détails.</div>
+                  <div class="nz-tab-panel" id="panel-disabled" tabindex="0">Contenu indisponible.</div>
                 </div>
               </template>
             </article>
-            <article id="segmented-control" class="story-card nz-panel" data-story="segmented" aria-labelledby="segmented-title">
+            <article id="accordions" class="story-card nz-panel" data-story="accordions" aria-labelledby="accordions-title">
               <div class="story-heading">
-                <div><h3 id="segmented-title">Segmented Control</h3><p>Choix unique compact, utilisable au clavier et sans JavaScript.</p></div>
-                <code class="selector-chip">.nz-segmented-control</code>
+                <div><h3 id="accordions-title">Accordion</h3><p>Déplier ou replier un contenu secondaire.</p></div>
+                <code class="selector-chip">.nz-accordion</code>
               </div>
-              <div class="story-preview" data-preview="segmented" aria-label="Aperçu du contrôle segmenté"></div>
-              <p class="state-note"><strong>États</strong> Normal · Sélectionné · Focus clavier · Désactivé</p>
+              <div class="story-preview story-preview-form" data-preview="accordions" aria-label="Aperçu : Accordion"></div>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
                 <pre><code data-code></code></pre>
               </details>
-              <template data-example="segmented">
-                <fieldset class="nz-segmented-control">
-                  <legend class="nz-segmented-legend">Affichage</legend>
-                  <label><input type="radio" name="demo-display" value="list" checked><span>Liste</span></label>
-                  <label><input type="radio" name="demo-display" value="grid"><span>Grille</span></label>
-                  <label><input type="radio" name="demo-display" value="compact" disabled><span>Compact</span></label>
-                </fieldset>
+              <template data-example="accordions">
+                <details class="nz-accordion"><summary>Plus d'informations</summary><div>Le contenu est ouvert avec un contrôle natif.</div></details>
               </template>
             </article>
-            <article id="calendar" class="story-card nz-panel" data-story="calendar" aria-labelledby="calendar-title">
+            <article id="dropdowns" class="story-card nz-panel" data-story="dropdowns" aria-labelledby="dropdowns-title">
               <div class="story-heading">
-                <div><h3 id="calendar-title">Calendar</h3><p>Choisir une date, naviguer entre les semaines, les mois et les années.</p></div>
-                <code class="selector-chip">.nz-calendar</code>
+                <div><h3 id="dropdowns-title">Dropdown</h3><p>Regrouper des actions contextuelles dans un menu.</p></div>
+                <code class="selector-chip">.nz-dropdown</code>
               </div>
-              <div class="story-preview" data-preview="calendar" aria-label="Aperçu du calendrier"></div>
-              <p class="state-note"><strong>Navigation</strong> Flèches · Mois/année · Aujourd’hui · Clavier (Page précédente/suivante, Maj + Page précédente/suivante)</p>
+              <div class="story-preview" data-preview="dropdowns" aria-label="Aperçu : Dropdown"></div>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
                 <pre><code data-code></code></pre>
               </details>
-              <template data-example="calendar">
-                <div class="nz-calendar" id="demo-calendar"></div>
-                <p id="demo-calendar-result" role="status">Aucune date sélectionnée.</p>
+              <template data-example="dropdowns">
+                <details class="nz-dropdown" data-dropdown>
+                  <summary class="nz-button nz-button-secondary">Actions</summary>
+                  <div class="nz-dropdown-panel"><a href="#overview">Vue d'ensemble</a><a href="#forms">Formulaire</a></div>
+                </details>
               </template>
-              <p class="state-note">Charger <code>calendar.js</code>, puis appeler <code>window.nicolabzCalendar.initializeCalendar(element)</code>. Écouter <code>nz-calendar-change</code> pour récupérer la date ISO.</p>
             </article>
+            <article id="tooltips" class="story-card nz-panel" data-story="tooltips" aria-labelledby="tooltips-title">
+              <div class="story-heading">
+                <div><h3 id="tooltips-title">Tooltip</h3><p>Donner un complément d’information au survol ou au focus.</p></div>
+                <code class="selector-chip">.nz-tooltip</code>
+              </div>
+              <div class="story-preview" data-preview="tooltips" aria-label="Aperçu : Tooltip"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="tooltips">
+                <span class="nz-tooltip" data-tooltip>
+                  <button class="nz-button nz-button-secondary" type="button" aria-describedby="demo-tooltip">Aide</button>
+                  <span class="nz-tooltip-text" id="demo-tooltip" role="tooltip">Informations complémentaires.</span>
+                </span>
+              </template>
+            </article>
+          </section>
+
+          <section id="data" class="category-section" aria-labelledby="data-title">
+            <header class="category-heading">
+              <div><p class="eyebrow">06 / DONNÉES</p><h2 id="data-title">Données</h2></div>
+              <p>Présenter et parcourir des informations structurées.</p>
+            </header>
             <article id="tables" class="story-card nz-panel" data-story="tables" aria-labelledby="tables-title">
               <div class="story-heading">
                 <div><h3 id="tables-title">Tableau</h3><p>Présentation de données structurées avec défilement accessible et en-têtes explicites.</p></div>
@@ -464,35 +674,6 @@
                     </tbody>
                   </table>
                 </div>
-              </template>
-            </article>
-            <article class="story-card nz-panel" data-story="advanced" aria-labelledby="advanced-title">
-              <div class="story-heading"><div><h3 id="advanced-title">Navigation et contenu</h3><p>Onglets, accordéon, tableau et actions contextuelles.</p></div></div>
-              <div class="story-preview story-preview-form" data-preview="advanced" aria-label="Composants avancés"></div>
-              <details class="code-details">
-                <summary>Exemple HTML</summary>
-                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
-                <pre><code data-code></code></pre>
-              </details>
-              <template data-example="advanced">
-                <div class="nz-tabs" data-tabs>
-                  <div class="nz-tab-list" aria-label="Détails">
-                    <button class="nz-tab" id="tab-overview" type="button" aria-controls="panel-overview" aria-selected="true">Aperçu</button>
-                    <button class="nz-tab" id="tab-details" type="button" aria-controls="panel-details">Détails</button>
-                    <button class="nz-tab" id="tab-disabled" type="button" aria-controls="panel-disabled" disabled>Indisponible</button>
-                  </div>
-                  <div class="nz-tab-panel" id="panel-overview" tabindex="0">Contenu de l'aperçu.</div>
-                  <div class="nz-tab-panel" id="panel-details" tabindex="0">Contenu des détails.</div>
-                  <div class="nz-tab-panel" id="panel-disabled" tabindex="0">Contenu indisponible.</div>
-                </div>
-                <details class="nz-accordion"><summary>Plus d'informations</summary><div>Le contenu est ouvert avec un contrôle natif.</div></details>
-                <div class="nz-table-container" role="region" aria-label="Projets récents" tabindex="0">
-                  <table class="nz-table">
-                    <caption>Projets récents</caption>
-                    <thead><tr><th scope="col">Projet</th><th scope="col">Statut</th></tr></thead>
-                    <tbody><tr data-page="1"><td>Design system</td><td>Actif</td></tr><tr data-page="2" hidden><td>Documentation</td><td>En cours</td></tr></tbody>
-                  </table>
-                </div>
                 <div class="nz-table-container" role="region" aria-label="Suivi des tâches" tabindex="0" style="max-height: 12rem">
                   <table class="nz-table nz-table-compact nz-table-sticky">
                     <caption>Suivi des tâches</caption>
@@ -506,26 +687,35 @@
                     </tbody>
                   </table>
                 </div>
+              </template>
+            </article>
+            <article id="pagination" class="story-card nz-panel" data-story="pagination" aria-labelledby="pagination-title">
+              <div class="story-heading">
+                <div><h3 id="pagination-title">Pagination</h3><p>Parcourir plusieurs pages d’un jeu de données.</p></div>
+                <code class="selector-chip">.nz-pagination</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="pagination" aria-label="Aperçu : Pagination"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="pagination">
+                <div class="nz-table-container" role="region" aria-label="Projets récents" tabindex="0">
+                  <table class="nz-table">
+                    <caption>Projets récents</caption>
+                    <thead><tr><th scope="col">Projet</th><th scope="col">Statut</th></tr></thead>
+                    <tbody><tr data-page="1"><td>Design system</td><td>Actif</td></tr><tr data-page="2" hidden><td>Documentation</td><td>En cours</td></tr></tbody>
+                  </table>
+                </div>
                 <nav class="nz-pagination" aria-label="Pagination">
-                  <a class="nz-button nz-button-secondary" href="#advanced-title" data-page-link="1" aria-current="page" aria-label="Page 1">1</a>
-                  <a class="nz-button nz-button-secondary" href="#advanced-title" data-page-link="2" aria-label="Page 2">2</a>
+                  <a class="nz-button nz-button-secondary" href="#pagination" data-page-link="1" aria-current="page" aria-label="Page 1">1</a>
+                  <a class="nz-button nz-button-secondary" href="#pagination" data-page-link="2" aria-label="Page 2">2</a>
                 </nav>
-                <details class="nz-dropdown" data-dropdown>
-                  <summary class="nz-button nz-button-secondary">Actions</summary>
-                  <div class="nz-dropdown-panel"><a href="#overview">Vue d'ensemble</a><a href="#forms">Formulaire</a></div>
-                </details>
-                <span class="nz-tooltip" data-tooltip>
-                  <button class="nz-button nz-button-secondary" type="button" aria-describedby="demo-tooltip">Aide</button>
-                  <span class="nz-tooltip-text" id="demo-tooltip" role="tooltip">Informations complémentaires.</span>
-                </span>
               </template>
             </article>
           </section>
 
-          <footer class="gallery-footer">
-            <span>© nicolabz.dev</span>
-            <span>Tokens · CSS natif · Sans dépendances</span>
-          </footer>
           <section id="icons" class="category-section" aria-labelledby="icons-title">
             <header class="category-heading">
               <div><p class="eyebrow">07 / FONDATIONS</p><h2 id="icons-title">Icônes</h2></div>
@@ -659,6 +849,11 @@
               </template>
             </article>
           </section>
+
+          <footer class="gallery-footer">
+            <span>© nicolabz.dev</span>
+            <span>Tokens · CSS natif · Sans dépendances</span>
+          </footer>
 
         </main>
       </div>

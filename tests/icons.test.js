@@ -104,6 +104,9 @@ test("gallery navigation links resolve to content", () => {
   assert.ok(navigation);
   const targets = new Set(Array.from(main[1].matchAll(/\bid="([^"]+)"/g), (match) => match[1]));
   const links = Array.from(navigation[1].matchAll(/<a href="#([^"]+)"/g), (match) => match[1]);
-  assert.ok(links.includes("icons"));
   for (const link of links) assert.ok(targets.has(link), "Missing navigation target: " + link);
+  const componentIds = Array.from(main[1].matchAll(/<article id="([^"]+)" class="story-card\b/g), (match) => match[1]);
+  // The icon library is linked through its enclosing section.
+  const expectedLinks = ["overview", ...componentIds.map((id) => id === "icon-library" ? "icons" : id)];
+  assert.deepEqual(links, expectedLinks, "Every component must be reachable in page order");
 });
