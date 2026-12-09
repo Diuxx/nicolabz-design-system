@@ -42,6 +42,15 @@ Document installation and update procedures.
 - Do not invent public `nz-*` components or variants.
 - Keep application-specific styles local.
 - Use design tokens instead of hardcoded values.
+- Use the shared `.nz-control-sm` (32px), `.nz-control-md` (40px, default),
+  or `.nz-control-lg` (48px) modifier directly on buttons or icon buttons,
+  or on single-line inputs and selects inside `.nz-form-panel`. Choose small for
+  dense controls, medium for standard workflows, and large for prominent
+  actions or inputs. Align related controls at the same size, preserve
+  native states and allow the shared CSS to enforce a 44px minimum touch
+  target on coarse pointers without shrinking large controls. Do not define
+  custom control heights or apply these modifiers to textareas, radios or
+  checkboxes.
 
 If a required component is missing, compose existing components where possible.
 Otherwise, implement it locally using existing tokens and application-specific
@@ -110,7 +119,7 @@ Verify:
 - Successful asset imports and builds.
 - Existing functionality and interactions.
 - Light/dark themes.
-- Responsive behavior.
+- Responsive behavior, matching control sizes and minimum touch targets.
 - Keyboard accessibility and contrast.
 - Correct `nz-*` usage.
 - CSS conflicts and duplication.

@@ -3,12 +3,12 @@
 .nz-button,
 .button {
   box-sizing: border-box;
-  min-height: var(--control-height);
+  min-height: var(--nz-control-min-height, var(--control-height));
   display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--nz-control-padding-block, var(--space-2)) var(--nz-control-padding-inline, var(--space-3));
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-family: inherit;
@@ -17,6 +17,22 @@
   text-decoration: none;
   cursor: pointer;
   transition: transform 150ms, background-color 150ms;
+}
+
+.nz-control-sm {
+  --nz-control-min-height: var(--control-height-sm);
+  --nz-control-padding-inline: var(--space-2);
+  --nz-control-padding-block: calc(var(--space-1) / 2);
+}
+
+.nz-control-md {
+  --nz-control-min-height: var(--control-height);
+  --nz-control-padding-inline: var(--space-3);
+}
+
+.nz-control-lg {
+  --nz-control-min-height: var(--control-height-lg);
+  --nz-control-padding-inline: var(--space-4);
 }
 
 .nz-button:hover:not(:disabled),
@@ -128,8 +144,8 @@
 .form-panel textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: var(--space-1) var(--space-3);
-  min-height: var(--control-height);
+  padding: var(--nz-control-padding-block, var(--space-1)) var(--nz-control-padding-inline, var(--space-3));
+  min-height: var(--nz-control-min-height, var(--control-height));
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-control-border);
   background: var(--color-background);
@@ -536,9 +552,11 @@
 }
 @keyframes nz-skeleton-pulse { 50% { opacity: 0.55; } }
 
-.nz-icon-button {
-  width: var(--control-height);
-  padding: var(--space-2);
+.nz-icon-button,
+.nz-form-panel .nz-icon-button,
+.form-panel .nz-icon-button {
+  width: var(--nz-control-min-height, var(--control-height));
+  padding: var(--nz-control-padding-block, var(--space-2));
 }
 
 .nz-tabs { min-width: 0; }
@@ -625,7 +643,7 @@
   .nz-form-panel input:not([type="checkbox"]):not([type="radio"]),
   .form-panel input:not([type="checkbox"]):not([type="radio"]),
   .nz-form-panel select, .form-panel select {
-    min-height: var(--control-touch-height);
+    min-height: max(var(--control-touch-height), var(--nz-control-min-height, var(--control-height)));
   }
-  .nz-icon-button { width: var(--control-touch-height); }
+  .nz-icon-button, .nz-form-panel .nz-icon-button, .form-panel .nz-icon-button { width: max(var(--control-touch-height), var(--nz-control-min-height, var(--control-height))); }
 }

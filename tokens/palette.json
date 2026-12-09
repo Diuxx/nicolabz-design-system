@@ -61,6 +61,8 @@
   },
   "controls": {
     "height": "40px",
+    "heightSm": "32px",
+    "heightLg": "48px",
     "touchHeight": "44px"
   },
   "spacing": {

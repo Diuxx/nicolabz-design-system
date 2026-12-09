@@ -8,7 +8,10 @@
       "selector": ".nz-button",
       "variants": {
         "primary": ".nz-button-primary",
-        "secondary": ".nz-button-secondary"
+        "secondary": ".nz-button-secondary",
+        "small": ".nz-control-sm",
+        "medium": ".nz-control-md",
+        "large": ".nz-control-lg"
       },
       "states": [
         "hover",
@@ -16,7 +19,7 @@
         "disabled",
         "loading"
       ],
-      "usage": "Combine .nz-button with .nz-button-primary or .nz-button-secondary. Use disabled to prevent actions, aria-busy=\"true\" with a visible progress label for loading."
+      "usage": "Combine .nz-button with .nz-button-primary or .nz-button-secondary. Choose at most one size modifier: nz-control-sm, nz-control-md (default), or nz-control-lg. Use disabled to prevent actions, aria-busy=\"true\" with a visible progress label for loading."
     },
     {
       "name": "Panel",
@@ -62,8 +65,8 @@
         "readonly",
         "invalid"
       ],
-      "variants": { "compact": ".nz-form-panel-compact" },
-      "usage": "Use .nz-form-panel; associate labels using for/id. Add .nz-field-label for grouped labels, and .nz-form-panel-compact for short fields. For errors set aria-invalid=\"true\" and aria-describedby to a .nz-field-error element."
+      "variants": { "compact": ".nz-form-panel-compact", "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
+      "usage": "Use .nz-form-panel; associate labels using for/id. Apply one size modifier directly to a single-line input or select, not to the panel, textarea, checkbox or radio. Add .nz-field-label for grouped labels, and .nz-form-panel-compact for short fields. For errors set aria-invalid=\"true\" and aria-describedby to a .nz-field-error element."
     },
     {
       "name": "Navigation List",
@@ -174,8 +177,9 @@
       "name": "Icon Button",
       "description": "Compact labeled action using an icon.",
       "selector": ".nz-icon-button",
-      "variants": {},
-      "states": []
+      "variants": { "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
+      "states": [],
+      "usage": "Combine with nz-button and a color variant; give the button an accessible name. The size modifier also controls its width."
     },
     {
       "name": "Tabs",
