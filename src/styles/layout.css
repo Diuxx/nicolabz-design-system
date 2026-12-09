@@ -309,6 +309,7 @@
     padding-block-end: var(--nz-mobile-nav-space);
   }
   .nz-app-shell .nz-top-nav {
+    --nz-mobile-nav-gap: 5px;
     position: fixed;
     inset-inline: 0;
     inset-block-end: 0;
@@ -316,11 +317,13 @@
     max-width: none;
     height: var(--nz-mobile-nav-space);
     margin: 0;
-    padding: var(--space-1) env(safe-area-inset-right, 0px) calc(var(--space-1) + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+    padding-block: var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(var(--nz-mobile-nav-gap) + env(safe-area-inset-left, 0px));
+    padding-right: calc(var(--nz-mobile-nav-gap) + env(safe-area-inset-right, 0px));
     border: 0;
     border-block-start: 1px solid var(--color-border);
     border-radius: 0;
-    gap: 0;
+    gap: var(--nz-mobile-nav-gap);
     align-items: stretch;
   }
   .nz-app-shell .nz-top-nav .nz-nav-link {

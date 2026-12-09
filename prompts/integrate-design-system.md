@@ -67,6 +67,8 @@ navigation to the fixed, full-width bottom bar provided by `layout.css`.
 Use a decorative shared icon above each short visible label on mobile,
 preserve route order and `aria-current="page"`, and retain touch targets of
 at least 44px. Keep the brand, theme and settings/profile in the header.
+Keep a 5px gap between navigation items and 5px padding at both horizontal
+edges, in addition to the device safe-area insets.
 Prefer three to five primary routes; allow horizontal scrolling for overflow.
 Do not duplicate the navigation or invent a mobile hamburger menu.
 Use `viewport-fit=cover` and ensure bottom clearance for the bar and safe area,
