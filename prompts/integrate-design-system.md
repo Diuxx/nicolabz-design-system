@@ -12,7 +12,7 @@
 Before modifying the project:
 
 - Identify the frontend stack, architecture, and styling conventions.
-- Review the design system's `README.md`, `AGENTS.md`, `docs/PROJECT.md`, `docs/DESIGN.md`, `tokens/components.json`, `package.json`, and available CSS/JS resources.
+- Review the design system's `README.md`, `AGENTS.md`, `docs/PROJECT.md`, `docs/DESIGN.md`, `docs/APP-SHELL.md`, `docs/PAGE-PATTERNS.md`, `tokens/components.json`, `package.json`, and available CSS/JS resources.
 - Inspect `demo/` for visual references.
 - Verify the actual package name, exports, and available Git versions.
 - Never invent components, tokens, or unsupported features.
@@ -43,9 +43,24 @@ Document installation and update procedures.
 - Keep application-specific styles local.
 - Use design tokens instead of hardcoded values.
 
-If a required component is missing, compose existing components where possible. Otherwise, implement it locally and report the limitation.
+If a required component is missing, compose existing components where possible.
+Otherwise, implement it locally using existing tokens and application-specific
+class names. Create or update `new-element.md` at the consuming project's root,
+in English, recording each verified reusable gap: purpose, rationale, path,
+reused components/tokens, variants/states, both themes, accessibility,
+responsive behavior and proposed shared API. Preserve existing entries and
+deduplicate. Do not modify the shared repository without explicit permission.
 
 ## 4. Migrate the UI
+
+Use the layout stylesheet and the canonical Pécule-inspired application shell
+and page patterns. Inspect `demo/app-shell.html` and `demo/page-patterns.html`.
+Reuse the shared 1240px frame, transparent header, left brand, center capsule
+navigation and trailing global controls. Optional status comes first, then the
+theme switch immediately to the left of the circular profile/settings trigger.
+Keep settings in the right dropdown, not in the central domain navigation.
+Use the shared backdrop, compact panels and page header. Document justified
+exceptions instead of inventing a different layout.
 
 Apply the design system consistently:
 
@@ -70,7 +85,7 @@ Reuse the existing theme mechanism:
 - Accessible theme toggle.
 - Early initialization to minimize theme flashing.
 
-Use `window.nicolabzTheme` when available.
+Use `window.nicolabzTheme.initializeToggle(button)` for the canonical theme action and the existing dropdown helper for settings.
 
 Avoid duplicate theme managers or multiple script initializations.
 
@@ -85,6 +100,8 @@ Verify:
 - Keyboard accessibility and contrast.
 - Correct `nz-*` usage.
 - CSS conflicts and duplication.
+- Header placement, active navigation, right-aligned settings, page compositions and mobile behavior.
+- Accurate root `new-element.md` entries for any genuine reusable gaps.
 - Available automated tests.
 
 Never claim checks were performed unless actually executed.
@@ -96,7 +113,7 @@ After implementing the integration, provide:
 1. **Integration:** Detected stack, installed design system version, integration method, modified files, and update command.
 2. **Reused components:** List Nicolabz components integrated into the application.
 3. **Validation:** Tests performed, results, and unverified areas.
-4. **Missing components and limitations:** End with this table.
+4. **Missing components and limitations:** End with this table and ensure the verified gaps are also recorded in `new-element.md`.
 
 | Missing component | Application need | Current workaround | Suggested addition | Priority |
 |---|---|---|---|---|

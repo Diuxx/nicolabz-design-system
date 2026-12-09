@@ -222,6 +222,204 @@
       "selector": ".nz-tooltip",
       "variants": {},
       "states": []
+    },
+    {
+      "name": "Application Shell",
+      "description": "Centered, responsive application frame.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-app-shell",
+      "variants": {},
+      "states": [],
+      "usage": "Use direct nz-header, nz-main and nz-footer children; optional nz-app-decoration with existing nz-spectrum."
+    },
+    {
+      "name": "Header",
+      "description": "Transparent three-region top bar.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-header",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-brand, nz-top-nav and nz-header-actions."
+    },
+    {
+      "name": "Brand",
+      "description": "Application home link and identity.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-brand",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-brand-mark for a 34px icon or image."
+    },
+    {
+      "name": "Top Navigation",
+      "description": "Horizontal capsule navigation.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-top-nav",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-nav-link anchors with aria-current=\"page\"."
+    },
+    {
+      "name": "Navigation Link",
+      "description": "Current-page-aware capsule navigation link.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-nav-link",
+      "variants": {},
+      "states": [],
+      "usage": "Use inside nz-top-nav."
+    },
+    {
+      "name": "Header Actions",
+      "description": "Trailing global controls.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-header-actions",
+      "variants": {},
+      "states": [],
+      "usage": "Optional status, then theme toggle, then settings/profile."
+    },
+    {
+      "name": "Theme Toggle",
+      "description": "Responsive pill theme action.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-theme-toggle",
+      "variants": {},
+      "states": [],
+      "usage": "Combine nz-button nz-button-secondary; initialize via nicolabzTheme.initializeToggle."
+    },
+    {
+      "name": "Profile Menu",
+      "description": "Trailing aligned account/settings disclosure.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-profile-menu",
+      "variants": {},
+      "states": [],
+      "usage": "Combine nz-dropdown with nz-profile-trigger summary and nz-dropdown-panel."
+    },
+    {
+      "name": "Profile Trigger",
+      "description": "Circular settings or avatar control.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-profile-trigger",
+      "variants": {},
+      "states": [],
+      "usage": "Use as summary with an accessible name."
+    },
+    {
+      "name": "Status Indicator",
+      "description": "Compact textual status with dot.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-status-indicator",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-status-dot and data-state success or error when applicable."
+    },
+    {
+      "name": "Main",
+      "description": "Main landmark in shared frame.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-main",
+      "variants": {},
+      "states": [],
+      "usage": "Use on main with an accessible page heading."
+    },
+    {
+      "name": "Page Header",
+      "description": "Heading, description and contextual actions.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-page-header",
+      "variants": {},
+      "states": [],
+      "usage": "Use h1, optional paragraph and nz-page-actions."
+    },
+    {
+      "name": "Compact Panel",
+      "description": "Compact opt-in panel variant.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-panel-compact",
+      "variants": {},
+      "states": [],
+      "usage": "Combine with nz-panel."
+    },
+    {
+      "name": "Panel Header",
+      "description": "Panel heading and actions.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-panel-header",
+      "variants": {},
+      "states": [],
+      "usage": "Use optional leading icon, h2 and trailing action."
+    },
+    {
+      "name": "KPI Grid",
+      "description": "Responsive four-to-one metric grid.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-kpi-grid",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-kpi-card children."
+    },
+    {
+      "name": "KPI Card",
+      "description": "Metric label, value and caption.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-kpi-card",
+      "variants": {},
+      "states": [],
+      "usage": "Combine nz-panel nz-panel-compact; use nz-kpi-label, nz-kpi-value, nz-kpi-caption."
+    },
+    {
+      "name": "Overview Grid",
+      "description": "Responsive pair of summary panels.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-overview-grid",
+      "variants": {},
+      "states": [],
+      "usage": "Use with panel children."
+    },
+    {
+      "name": "Collection Grid",
+      "description": "Responsive collection layout.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-collection-grid",
+      "variants": {},
+      "states": [],
+      "usage": "Use with panel children."
+    },
+    {
+      "name": "Settings Grid",
+      "description": "Two-region settings layout.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-settings-grid",
+      "variants": {},
+      "states": [],
+      "usage": "Use with panels and shared form controls."
+    },
+    {
+      "name": "View Toolbar",
+      "description": "Wrapping context controls for a page.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-view-toolbar",
+      "variants": {},
+      "states": [],
+      "usage": "Use for filters and secondary actions."
+    },
+    {
+      "name": "Empty State",
+      "description": "Centered empty content state.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-empty-state",
+      "variants": {},
+      "states": [],
+      "usage": "Combine with nz-panel; include heading, explanation and optional action."
+    },
+    {
+      "name": "Footer",
+      "description": "Low-emphasis application footer.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-footer",
+      "variants": {},
+      "states": [],
+      "usage": "Use as direct shell child."
     }
   ]
 }

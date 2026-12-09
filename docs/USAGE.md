@@ -16,7 +16,7 @@ npm install "github:Diuxx/nicolabz-design-system#REF"
 
 Replace `REF` with a verified tag or commit SHA. The package exports
 `theme.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
-`icons.svg`, `theme.js`, and `components.js`.
+`icons.svg`, `theme.js`, `components.js`, and `layout.css`.
 
 ## CSS and Theme
 
@@ -33,6 +33,29 @@ styles through the build configuration rather than importing them per
 component. `theme.js` accesses `window` and `document`; run it only in the
 browser. For static HTML, load it synchronously in `<head>` if the theme should
 be applied before first paint.
+
+## Application layout
+
+To adopt the Pécule-inspired application layout, also load the following
+after theme and component styles:
+
+```js
+import "@nicolabz/design-system/typography.css";
+import "@nicolabz/design-system/decorations.css";
+import "@nicolabz/design-system/layout.css";
+```
+
+Use `class="nz-base"` on the body and the shared shell, navigation,
+profile/settings disclosure and page structures described in
+[APP-SHELL.md](APP-SHELL.md) and [PAGE-PATTERNS.md](PAGE-PATTERNS.md).
+The [shell demo](../demo/app-shell.html) and [pattern demo](../demo/page-patterns.html)
+show real markup with no framework dependency. The layout stylesheet is opt-in;
+existing applications are unaffected unless they adopt its classes.
+
+Initialize the theme action with
+`window.nicolabzTheme.initializeToggle(button)` after mounting the markup;
+call the returned cleanup function on unmount. Load `theme.js` once before paint.
+Initialize the settings disclosure using the existing dropdown helper.
 
 ## Using Icons
 

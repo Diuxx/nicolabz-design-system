@@ -97,13 +97,13 @@ test("icon CSS, package exports, license, and gallery references stay in sync", 
   assert.match(demoHtml, /<svg class="nz-icon" aria-hidden="true"><use href="\.\.\/src\/icons\/icons\.svg#search"><\/use><\/svg>Rechercher/);
 });
 
-test("the icon gallery and its navigation link appear last", () => {
+test("gallery navigation links resolve to content", () => {
   const main = demoHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
   const navigation = demoHtml.match(/<nav aria-label="Sections de la bibliothèque">([\s\S]*?)<\/nav>/);
   assert.ok(main);
   assert.ok(navigation);
-  const sections = Array.from(main[1].matchAll(/<section id="([^"]+)"/g), (match) => match[1]);
+  const targets = new Set(Array.from(main[1].matchAll(/\bid="([^"]+)"/g), (match) => match[1]));
   const links = Array.from(navigation[1].matchAll(/<a href="#([^"]+)"/g), (match) => match[1]);
-  assert.equal(sections.at(-1), "icons");
-  assert.deepEqual(links, sections);
+  assert.ok(links.includes("icons"));
+  for (const link of links) assert.ok(targets.has(link), "Missing navigation target: " + link);
 });

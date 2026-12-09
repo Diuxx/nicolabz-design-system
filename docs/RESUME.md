@@ -18,8 +18,10 @@ component gallery.
   in the shared stylesheets.
 - `src/styles/tables.css` provides table styles separately and is imported by
   `components.css` for the complete component bundle.
+- `src/styles/layout.css` provides the opt-in application shell and page patterns inspired by Pécule.
+- `demo/app-shell.html` and `demo/page-patterns.html` show canonical layouts using shared CSS, icons and helpers.
 - `src/theme.js` applies the selected theme, tracks system preferences, and
-  exposes `window.nicolabzTheme`.
+  exposes `window.nicolabzTheme`, including an accessible toggle initializer.
 - `src/components.js` exposes optional dependency-free helpers for tabs,
   toasts, tooltips, and dropdown disclosures; other components use native HTML.
 - `demo/index.html` and `demo/demo.css` organize the gallery. Templates provide

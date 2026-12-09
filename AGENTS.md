@@ -172,3 +172,18 @@ Treat PROJECT.md as the reference for project-specific architecture, technologie
 Follow relevant documentation referenced by PROJECT.md.
 Prefer project-specific instructions when they are more precise than these general principles.
 Do not introduce changes that conflict with the project's established conventions without explicit justification.
+
+## UI and Design System
+
+For every UI task, follow [docs/DESIGN.md](docs/DESIGN.md),
+[docs/APP-SHELL.md](docs/APP-SHELL.md) and
+[docs/PAGE-PATTERNS.md](docs/PAGE-PATTERNS.md). Use the component catalog,
+actual exported styles and reference demos before creating or restyling an
+element. Preserve shared tokens, themes, responsive behavior and accessibility.
+Never duplicate existing components or introduce an unrelated visual language.
+
+In consuming applications, use existing components first, compose them second,
+and implement genuine missing reusable elements locally only when necessary.
+Document each verified gap in the consuming project's root `new-element.md`
+in English (preserve existing entries). Do not invent public `nz-*` classes
+or change the shared repository without explicit authorization.
