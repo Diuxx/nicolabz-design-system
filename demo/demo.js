@@ -65,6 +65,13 @@
   }
 
   initializeExamples();
+  for (const row of document.querySelectorAll("[data-demo-row-toggle]")) {
+    row.addEventListener("click", () => {
+      const selected = row.getAttribute("aria-pressed") !== "true";
+      row.setAttribute("aria-pressed", String(selected));
+      row.querySelector("[data-row-indicator]").textContent = selected ? "Sélectionné" : "Non sélectionné";
+    });
+  }
   const toastRegion = document.querySelector("[data-toast-region]");
   document.body.append(toastRegion);
   for (const table of document.querySelectorAll("table.nz-table[data-sortable], table.nz-table[data-filterable]")) {

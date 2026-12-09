@@ -9,6 +9,7 @@
       "variants": {
         "primary": ".nz-button-primary",
         "secondary": ".nz-button-secondary",
+        "ghost": ".nz-button-ghost",
         "small": ".nz-control-sm",
         "medium": ".nz-control-md",
         "large": ".nz-control-lg"
@@ -19,7 +20,23 @@
         "disabled",
         "loading"
       ],
-      "usage": "Combine .nz-button with .nz-button-primary or .nz-button-secondary. Choose at most one size modifier: nz-control-sm, nz-control-md (default), or nz-control-lg. Use disabled to prevent actions, aria-busy=\"true\" with a visible progress label for loading."
+      "usage": "Combine .nz-button with .nz-button-primary, .nz-button-secondary or .nz-button-ghost. Choose at most one size modifier: nz-control-sm, nz-control-md (default), or nz-control-lg. Use disabled to prevent actions, aria-busy=\"true\" with a visible progress label for loading."
+    },
+    {
+      "name": "List Row",
+      "description": "Full-width interactive data row, independent of navigation.",
+      "selector": ".nz-list-row",
+      "variants": { "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
+      "states": ["hover", "focus-visible"],
+      "usage": "Combine with nz-button and nz-button-secondary; use a native button. Use aria-pressed only for toggleable rows, native disabled for unavailable actions, and a visible selection indicator. Never nest interactive controls."
+    },
+    {
+      "name": "Progress",
+      "description": "Determinate progress with a native simple bar or an overlaid forecast.",
+      "selector": ".nz-progress",
+      "variants": { "dual": ".nz-progress-dual" },
+      "states": [],
+      "usage": "Use a labelled native progress element with value/max for simple progress. For dual progress, combine nz-progress and nz-progress-dual on a role=progressbar element with aria-valuemin, aria-valuemax, aria-valuenow and an accessible name; include decorative nz-progress-forecast and nz-progress-fill spans. Set --nz-progress-forecast and --nz-progress-value as percentages, and provide both values visibly outside the bar, with aria-valuetext for the combined meaning."
     },
     {
       "name": "Panel",
@@ -35,10 +52,13 @@
       "description": "Compact status or information indicator.",
       "selector": ".nz-badge",
       "variants": {
-        "success": ".nz-badge-success"
+        "success": ".nz-badge-success",
+        "warning": ".nz-badge-warning",
+        "error": ".nz-badge-error",
+        "info": ".nz-badge-info"
       },
       "states": [],
-      "usage": "Combine .nz-badge with .nz-badge-success for positive status."
+      "usage": "Combine .nz-badge with a success, warning, error or info modifier; use explicit visible status text."
     },
     {
       "name": "Tag",

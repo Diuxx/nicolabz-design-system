@@ -79,7 +79,7 @@
           <section id="actions" class="category-section" aria-labelledby="actions-title">
             <header class="category-heading">
               <div><p class="eyebrow">01 / ACTIONS</p><h2 id="actions-title">Boutons</h2></div>
-              <p>Actions primaires et secondaires avec retour au survol et focus clavier.</p>
+              <p>Actions primaires, secondaires et sans bordure avec retour au survol et focus clavier.</p>
             </header>
             <article id="buttons" class="story-card nz-panel" data-story="buttons" aria-labelledby="buttons-title">
               <div class="story-heading">
@@ -87,7 +87,7 @@
                 <code class="selector-chip">.nz-button</code>
               </div>
               <div class="story-preview" data-preview="buttons" aria-label="Aperçu des variantes de bouton"></div>
-              <p class="state-note"><strong>Variantes</strong> Primary · Secondary · Small · Medium · Large (hauteurs minimales sur ordinateur) <span aria-hidden="true">/</span> <strong>États</strong> Hover · Focus clavier · Disabled · Loading</p>
+              <p class="state-note"><strong>Variantes</strong> Primary · Secondary · Ghost · Small · Medium · Large (hauteurs minimales sur ordinateur) <span aria-hidden="true">/</span> <strong>États</strong> Hover · Focus clavier · Disabled · Loading</p>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
@@ -104,8 +104,41 @@
                   <button class="nz-button nz-button-secondary nz-control-md" type="button">Medium</button>
                   <button class="nz-button nz-button-secondary nz-control-lg" type="button">Large</button>
                 </div>
+                <div class="nz-control-row">
+                  <button class="nz-button nz-button-ghost nz-control-sm" type="button">Small</button>
+                  <button class="nz-button nz-button-ghost nz-control-md" type="button">Medium</button>
+                  <button class="nz-button nz-button-ghost nz-control-lg" type="button">Large</button>
+                  <button class="nz-button nz-button-ghost nz-icon-button nz-control-sm" type="button" aria-label="Ajouter">
+                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#plus"></use></svg>
+                  </button>
+                  <button class="nz-button nz-button-ghost" type="button" disabled>Indisponible</button>
+                </div>
                 <button class="nz-button nz-button-primary" type="button" disabled>Indisponible</button>
                 <button class="nz-button nz-button-primary" type="button" disabled aria-busy="true">Chargement…</button>
+              </template>
+            </article>
+            <article id="list-rows" class="story-card nz-panel" data-story="list-rows" aria-labelledby="list-rows-title">
+              <div class="story-heading">
+                <div><h3 id="list-rows-title">List Row</h3><p>Ligne de données cliquable, pleine largeur, avec état sélectionné facultatif.</p></div>
+                <code class="selector-chip">.nz-list-row</code>
+              </div>
+              <div class="story-preview" data-preview="list-rows" aria-label="Aperçu des lignes cliquables"></div>
+              <p class="state-note"><strong>États</strong> Normal · Sélectionné (<code>aria-pressed</code>) · Disabled · Focus clavier</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="list-rows">
+                <button class="nz-button nz-button-secondary nz-list-row nz-control-sm" type="button">
+                  <span>Documents</span><span>12 fichiers</span>
+                </button>
+                <button class="nz-button nz-button-secondary nz-list-row nz-control-md" type="button" aria-pressed="true" data-demo-row-toggle>
+                  <span>Rapports</span><span data-row-indicator aria-hidden="true">Sélectionné</span>
+                </button>
+                <button class="nz-button nz-button-secondary nz-list-row nz-control-lg" type="button" disabled>
+                  <span>Archives</span><span>Indisponible</span>
+                </button>
               </template>
             </article>
           </section>
@@ -198,7 +231,7 @@
                 <code class="selector-chip">.nz-badge · .nz-tag</code>
               </div>
               <div class="story-preview" data-preview="indicators" aria-label="Aperçu des badges et tags"></div>
-              <p class="state-note"><strong>Badge</strong> Default · Success <span aria-hidden="true">/</span> <strong>Tag</strong> Default</p>
+              <p class="state-note"><strong>Badge</strong> Default · Success · Warning · Error · Info <span aria-hidden="true">/</span> <strong>Tag</strong> Default</p>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
@@ -207,8 +240,41 @@
               <template data-example="indicators">
                 <span class="nz-badge">En attente</span>
                 <span class="nz-badge nz-badge-success">En ligne</span>
+                <span class="nz-badge nz-badge-warning">Attention</span>
+                <span class="nz-badge nz-badge-error">Erreur</span>
+                <span class="nz-badge nz-badge-info">Information</span>
                 <span class="nz-tag">Documentation</span>
                 <span class="nz-tag">Version 1.0</span>
+              </template>
+            </article>
+            <article id="progress-bars" class="story-card nz-panel" data-story="progress" aria-labelledby="progress-title">
+              <div class="story-heading">
+                <div><h3 id="progress-title">Progress</h3><p>Avancement simple ou comparaison entre réalisé et prévisionnel.</p></div>
+                <code class="selector-chip">.nz-progress</code>
+              </div>
+              <div class="story-preview" data-preview="progress" aria-label="Aperçu des barres de progression"></div>
+              <p class="state-note"><strong>Variantes</strong> Simple · Double segment (prévision hachurée)</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="progress">
+                <div class="progress-example">
+                  <div class="nz-control-row"><label for="demo-progress">Import de fichiers</label><span>6 / 10</span></div>
+                  <progress class="nz-progress" id="demo-progress" value="6" max="10">60 %</progress>
+                </div>
+                <div class="progress-example">
+                  <div class="nz-control-row"><span id="demo-progress-dual-label">Avancement du projet</span></div>
+                  <div class="nz-progress nz-progress-dual" role="progressbar"
+                    aria-labelledby="demo-progress-dual-label" aria-valuemin="0" aria-valuemax="100"
+                    aria-valuenow="45" aria-valuetext="45 % réalisé, 75 % prévisionnel"
+                    style="--nz-progress-value: 45%; --nz-progress-forecast: 75%;">
+                    <span class="nz-progress-forecast" aria-hidden="true"></span>
+                    <span class="nz-progress-fill" aria-hidden="true"></span>
+                  </div>
+                  <div class="nz-control-row">Réalisé : 45 % · Prévisionnel : 75 % · Objectif : 100 %</div>
+                </div>
               </template>
             </article>
           </section>

@@ -17,6 +17,11 @@
       "buttonText": "#FFFFFF",
       "success": "#3E7855",
       "successSurface": "#EAF3EA",
+      "warning": "#845216",
+      "warningSurface": "#FFF2D8",
+      "info": "#315D79",
+      "infoSurface": "#E9F1F7",
+      "errorSurface": "#FBEDEF",
       "focus": "#455E50",
       "art": {
         "lavender": "#D7C7F5",
@@ -42,6 +47,11 @@
       "buttonText": "#111513",
       "success": "#A5BDA9",
       "successSurface": "#26372C",
+      "warning": "#F2C276",
+      "warningSurface": "#382C1A",
+      "info": "#B0D1EA",
+      "infoSurface": "#263642",
+      "errorSurface": "#3B252A",
       "focus": "#A5BDA9",
       "art": {
         "lavender": "#526052",

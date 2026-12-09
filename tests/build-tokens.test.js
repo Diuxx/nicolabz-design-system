@@ -44,6 +44,8 @@ test("génère tous les tokens des deux thèmes de manière déterministe", () =
 test("rejette les valeurs manquantes, mal formées et les tokens inconnus", () => {
   for (const mutate of [
     (p) => { delete p.themes.dark.accent; },
+    (p) => { delete p.themes.light.warningSurface; },
+    (p) => { p.themes.dark.info = "blue"; },
     (p) => { p.themes.light.art.blue = "red"; },
     (p) => { p.themes.dark.art.opacity = "1.5"; },
     (p) => { p.themes.light.art.blur = "-2px"; },

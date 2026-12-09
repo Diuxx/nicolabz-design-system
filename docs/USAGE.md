@@ -96,6 +96,71 @@ in the [component gallery](../demo/index.html). Associate form labels with
 their controls, use native `disabled` and `readonly` attributes, and connect
 validation messages using `aria-invalid` and `aria-describedby`.
 
+### Ghost buttons, list rows and badges
+
+Use one appearance modifier with `.nz-button`: primary, secondary, or
+`.nz-button-ghost`. Ghost buttons have no resting border or background; they
+are suited to low-emphasis actions, including icon buttons. They retain the
+shared focus, disabled, loading and size behavior.
+
+Compose a full-width data row with
+`.nz-button.nz-button-secondary.nz-list-row`. Contents are left-aligned and
+distributed between the two edges. Add a shared size modifier if necessary.
+Use a native button for an action, `disabled` when unavailable, and
+`aria-pressed="true|false"` only when the row actually toggles selection.
+Keep the accessible name stable and provide a visible selection indicator.
+Update the pressed state in the consuming application. Do not nest buttons,
+links or other interactive elements inside the row; use separate controls
+when a data item has independent actions.
+
+```html
+<button class="nz-button nz-button-ghost nz-control-sm" type="button">Today</button>
+<button class="nz-button nz-button-secondary nz-list-row" type="button" aria-pressed="true">
+  <span>Reports</span><span aria-hidden="true">Selected</span>
+</button>
+<span class="nz-badge nz-badge-warning">Attention required</span>
+```
+
+Badges are static indicators: use `.nz-badge` alone for neutral status or
+combine it with `.nz-badge-success`, `.nz-badge-warning`, `.nz-badge-error`,
+or `.nz-badge-info`. Use meaningful visible text; do not communicate status
+through color alone. Warning and error have separate semantic theme tokens.
+
+### Progress
+
+For a single determinate value, use native `<progress class="nz-progress">`
+with a label and valid `value` and `max`. Show the value in visible text.
+
+```html
+<label for="upload-progress">Files imported (6/10)</label>
+<progress class="nz-progress" id="upload-progress" value="6" max="10">60%</progress>
+```
+
+For two values on the same scale, use `.nz-progress.nz-progress-dual`. The
+hatched forecast is behind the solid actual fill, so the two are distinguishable
+without relying on color alone. Both start at zero; they are overlaid, not added.
+
+```html
+<span id="project-progress-label">Project completion</span>
+<div class="nz-progress nz-progress-dual" role="progressbar"
+     aria-labelledby="project-progress-label" aria-valuemin="0" aria-valuemax="100"
+     aria-valuenow="45" aria-valuetext="45% complete, 75% forecast"
+     style="--nz-progress-value: 45%; --nz-progress-forecast: 75%;">
+  <span class="nz-progress-forecast" aria-hidden="true"></span>
+  <span class="nz-progress-fill" aria-hidden="true"></span>
+</div>
+<p>Complete: 45% · Forecast: 75% · Target: 100%</p>
+```
+
+Set the two custom properties to percentages calculated from the same
+positive maximum. The stylesheet clips visual fills to 0–100%; the actual
+fill is always in front, including when actual exceeds forecast. If forecast
+is below actual, its value remains available in the text. Do not use the visual
+clamp as input validation: the application must validate numeric values,
+keep `aria-valuenow` in range, and update the CSS, accessible value text and
+visible labels together. This component does not compute forecasts or domain
+metrics itself. Use the existing spinner for indeterminate loading.
+
 ### Alerts, dialogs and notifications
 
 Combine `.nz-alert` with `.nz-alert-info`, `.nz-alert-success`,
@@ -145,7 +210,7 @@ increase the rendered height.
 
 Apply one optional size modifier directly to a button or icon button, or to a
 single-line input or select inside `.nz-form-panel`. Sizes use shared height and spacing
-tokens; primary/secondary colors, states and form semantics remain unchanged.
+tokens; button colors, states and form semantics remain unchanged.
 
 | Modifier | Minimum height | Intended use |
 | --- | --- | --- |

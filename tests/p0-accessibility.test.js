@@ -42,3 +42,15 @@ test('les styles globaux sont opt-in, le focus reste ciblé', () => {
   assert.match(componentsCss, /outline:\s*none;\s*box-shadow:\s*inset 0 0 0 1px var\(--color-accent\);/);
   assert.match(componentsCss, /input\[aria-invalid="true"\]:focus-visible:enabled[\s\S]*?box-shadow:\s*inset 0 0 0 1px var\(--color-error\);/);
 });
+
+
+test('semantic badges have readable text in both themes and distinct warning and error roles', () => {
+  for (const [name, theme] of Object.entries(palette.themes)) {
+    for (const status of ['success', 'warning', 'error', 'info']) {
+      assert.ok(contrast(theme[status], theme[status + 'Surface']) >= 4.5,
+        name + ': ' + status + ' badge contrast < 4.5:1');
+    }
+    assert.notEqual(theme.warning, theme.error);
+    assert.ok(contrast(theme.text, theme.surfaceMuted) >= 4.5, name + ': ghost hover text');
+  }
+});

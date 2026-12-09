@@ -295,6 +295,17 @@ html { scroll-behavior: smooth; }
   background: var(--color-background);
 }
 
+.progress-example {
+  width: 100%;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.progress-example > .nz-control-row {
+  justify-content: space-between;
+  font-size: 13px;
+}
+
 .story-preview-form {
   display: block;
 }

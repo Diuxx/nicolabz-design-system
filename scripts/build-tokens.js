@@ -6,7 +6,8 @@ const palettePath = path.join(root, "tokens", "palette.json");
 const cssPath = path.join(root, "src", "styles", "theme.css");
 const colorNames = [
   "background", "surface", "surfaceMuted", "text", "textSecondary", "border", "controlBorder",
-  "accent", "accentContrast", "button", "buttonText", "success", "successSurface", "focus", "error"
+  "accent", "accentContrast", "button", "buttonText", "success", "successSurface",
+  "warning", "warningSurface", "info", "infoSurface", "errorSurface", "focus", "error"
 ];
 const artNames = ["lavender", "blue", "peach", "mint"];
 const artDimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;

@@ -12,7 +12,7 @@
 Before modifying the project:
 
 - Identify the frontend stack, architecture, and styling conventions.
-- Review the design system's `README.md`, `AGENTS.md`, `docs/PROJECT.md`, `docs/DESIGN.md`, `docs/APP-SHELL.md`, `docs/PAGE-PATTERNS.md`, `tokens/components.json`, `package.json`, and available CSS/JS resources.
+- Review the design system's `README.md`, `AGENTS.md`, `docs/PROJECT.md`, `docs/DESIGN.md`, `docs/USAGE.md`, `docs/APP-SHELL.md`, `docs/PAGE-PATTERNS.md`, `tokens/components.json`, `package.json`, and available CSS/JS resources.
 - Inspect `demo/` for visual references.
 - Verify the actual package name, exports, and available Git versions.
 - Never invent components, tokens, or unsupported features.
@@ -51,6 +51,20 @@ Document installation and update procedures.
   target on coarse pointers without shrinking large controls. Do not define
   custom control heights or apply these modifiers to textareas, radios or
   checkboxes.
+
+- Prefer `.nz-button-ghost` for low-emphasis borderless actions, combined
+  with the shared button and optional size/icon modifiers.
+- Use `.nz-badge-warning`, `.nz-badge-error`, `.nz-badge-info` or
+  `.nz-badge-success` for semantic statuses, with visible status text.
+  Never substitute error colors for warning.
+- Compose full-width actionable data rows using
+  `.nz-button.nz-button-secondary.nz-list-row`. Use native disabled and
+  `aria-pressed` for true toggles; keep selection visible and avoid nested
+  interactive controls.
+- Use `.nz-progress` on native progress for one determinate value, or
+  `.nz-progress.nz-progress-dual` for actual versus forecast on one scale.
+  Use the documented fill classes and custom properties, with synchronized
+  accessible and visible values. Keep business-specific calculations local.
 
 If a required component is missing, compose existing components where possible.
 Otherwise, implement it locally using existing tokens and application-specific
