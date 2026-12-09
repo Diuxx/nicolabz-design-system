@@ -16,7 +16,7 @@ npm install "github:Diuxx/nicolabz-design-system#REF"
 
 Replace `REF` with a verified tag or commit SHA. The package exports
 `theme.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
-`icons.svg`, `theme.js`, `components.js`, and `layout.css`.
+`icons.svg`, `theme.js`, `components.js`, `calendar.js`, and `layout.css`.
 
 ## CSS and Theme
 
@@ -253,6 +253,76 @@ disable spinner animation.
 Combine `.nz-button`, a button variant, and `.nz-icon-button`; provide an
 accessible name on the button and hide its decorative SVG from assistive
 technology. Native `disabled` is supported.
+
+### Segmented control and calendar
+
+Use a segmented control for a small group of mutually exclusive choices,
+not for navigating unrelated pages. It uses native radio buttons and needs
+no script. Each group has a unique radio name and an accessible legend.
+
+```html
+<fieldset class="nz-segmented-control">
+  <legend class="nz-segmented-legend">Display</legend>
+  <label><input type="radio" name="display" value="list" checked><span>List</span></label>
+  <label><input type="radio" name="display" value="grid"><span>Grid</span></label>
+</fieldset>
+```
+
+The optional calendar helper generates a standalone date selector from an
+empty container. It does not own application state or require a dialog.
+Load the shared theme and component CSS, then load `calendar.js` as a
+browser script (or import `@nicolabz/design-system/calendar.js` in the
+browser).
+
+```html
+<div class="nz-calendar" id="date-picker"></div>
+<script src="/assets/nicolabz/calendar.js" defer></script>
+```
+
+Initialize after the DOM and script are ready:
+
+```js
+const element = document.querySelector("#date-picker");
+const picker = window.nicolabzCalendar.initializeCalendar(element, {
+  locale: "en-GB",
+  mode: "week",
+  value: "2026-12-09",
+  min: "1900-01-01",
+  max: "2100-12-31"
+});
+element.addEventListener("nz-calendar-change", (event) => {
+  // event.detail.value is a civil ISO date, not a UTC timestamp.
+  console.log(event.detail.value);
+});
+```
+
+- Default view is week; month view uses six Monday-first rows to keep the
+  layout stable. Previous/next moves by the visible period. Month and year
+  selectors jump directly without changing the selected value; the day
+  is clamped when the target month is shorter. Today selects the current
+  local civil date.
+- `value` is an ISO date (YYYY-MM-DD) or null. If omitted there is no
+  selection; browsing starts today (clamped to bounds). Set `min`/`max`
+  to valid ordered ISO dates in years 0002–9998; defaults are 1900–2100.
+  Dates outside bounds are disabled. `today` can be overridden with an ISO
+  date for deterministic tests.
+- Labels are localized in French/English by default from `locale`; use
+  `labels` to override week, month, year, today, previous, next and view.
+  Weekday, month and full date names follow the locale using Gregorian
+  dates. The selected date, today and adjacent-month dates are distinct.
+- The grid uses a single tab stop. Arrow keys move by day/week, Home/End
+  move to the start/end of the week, Page Up/Down moves by month, and
+  Shift+Page Up/Down moves by year. Enter/Space selects the focused day.
+  Native radio/select keyboard interaction remains available.
+- `getValue()`, `setValue(isoOrNull)`, `getMode()`, `setMode("week"|"month")`
+  and `destroy()` are returned. Programmatic changes do not emit user-selection
+  events; user selection emits only when the value changes. Reinitializing
+  the same container returns its existing instance. Call `destroy()` when
+  unmounting if the container will be reused.
+- The calendar is fluid; on exceptionally narrow touch containers the grid
+  scrolls locally to preserve 44px targets. The consuming application
+  controls selection persistence, business rules and optional dialog opening
+  or closing. Do not copy date logic into each consuming app.
 
 ### Tabs and disclosure controls
 

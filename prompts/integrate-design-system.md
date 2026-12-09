@@ -66,6 +66,13 @@ Document installation and update procedures.
   Use the documented fill classes and custom properties, with synchronized
   accessible and visible values. Keep business-specific calculations local.
 
+- Prefer `.nz-segmented-control` for small mutually exclusive view choices
+  using native radios; use `.nz-calendar` and the optional `calendar.js`
+  helper for week/month date selection. Preserve direct month/year jumps,
+  Today, civil ISO dates, date bounds, keyboard access and touch targets.
+  Keep date selection distinct from browsing and business persistence in
+  the consuming application; do not reimplement the calendar.
+
 If a required component is missing, compose existing components where possible.
 Otherwise, implement it locally using existing tokens and application-specific
 class names. Create or update `new-element.md` at the consuming project's root,

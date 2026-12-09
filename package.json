@@ -8,7 +8,8 @@
   "sideEffects": [
     "**/*.css",
     "./src/theme.js",
-    "./src/components.js"
+    "./src/components.js",
+    "./src/calendar.js"
   ],
   "exports": {
     "./theme.css": "./src/styles/theme.css",
@@ -20,6 +21,7 @@
     "./icons.css": "./src/styles/icons.css",
     "./icons.svg": "./src/icons/icons.svg",
     "./components.js": "./src/components.js",
+    "./calendar.js": "./src/calendar.js",
     "./theme.js": "./src/theme.js"
   },
   "scripts": {

@@ -65,6 +65,11 @@
   }
 
   initializeExamples();
+  const calendar = document.querySelector("#demo-calendar");
+  window.nicolabzCalendar.initializeCalendar(calendar);
+  calendar.addEventListener("nz-calendar-change", (event) => {
+    document.querySelector("#demo-calendar-result").textContent = "Date sélectionnée : " + event.detail.value;
+  });
   for (const row of document.querySelectorAll("[data-demo-row-toggle]")) {
     row.addEventListener("click", () => {
       const selected = row.getAttribute("aria-pressed") !== "true";

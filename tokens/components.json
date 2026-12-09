@@ -202,6 +202,22 @@
       "usage": "Combine with nz-button and a color variant; give the button an accessible name. The size modifier also controls its width."
     },
     {
+      "name": "Segmented Control",
+      "description": "Compact single-choice control based on native radio buttons.",
+      "selector": ".nz-segmented-control",
+      "variants": {},
+      "states": ["focus-visible", "disabled"],
+      "usage": "Use a fieldset with a nz-segmented-legend and labels containing same-name native radio inputs followed by text spans; use unique group names per control. The checked radio is the selected segment. No JavaScript required."
+    },
+    {
+      "name": "Calendar",
+      "description": "Monday-first civil-date selection with week and month views, direct month/year navigation and keyboard support.",
+      "selector": ".nz-calendar",
+      "variants": {},
+      "states": [],
+      "usage": "Load calendar.js and call window.nicolabzCalendar.initializeCalendar(container, {value, mode, min, max, locale}); markup is generated. ISO date strings (YYYY-MM-DD) or null; listen for nz-calendar-change (detail.value) for user selections. Set options and release resources using the returned getValue, setValue, getMode, setMode and destroy methods. See docs/USAGE.md."
+    },
+    {
       "name": "Tabs",
       "description": "Keyboard-accessible tabbed content.",
       "selector": ".nz-tabs",

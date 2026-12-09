@@ -9,6 +9,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <script src="../src/theme.js"></script>
     <script src="../src/components.js" defer></script>
+    <script src="../src/calendar.js" defer></script>
     <link rel="stylesheet" href="../src/styles/theme.css" />
     <link rel="stylesheet" href="../src/styles/typography.css" />
     <link rel="stylesheet" href="../src/styles/components.css" />
@@ -399,6 +400,45 @@
                   </button>
                 </div>
               </template>
+            </article>
+            <article id="segmented-control" class="story-card nz-panel" data-story="segmented" aria-labelledby="segmented-title">
+              <div class="story-heading">
+                <div><h3 id="segmented-title">Segmented Control</h3><p>Choix unique compact, utilisable au clavier et sans JavaScript.</p></div>
+                <code class="selector-chip">.nz-segmented-control</code>
+              </div>
+              <div class="story-preview" data-preview="segmented" aria-label="Aperçu du contrôle segmenté"></div>
+              <p class="state-note"><strong>États</strong> Normal · Sélectionné · Focus clavier · Désactivé</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="segmented">
+                <fieldset class="nz-segmented-control">
+                  <legend class="nz-segmented-legend">Affichage</legend>
+                  <label><input type="radio" name="demo-display" value="list" checked><span>Liste</span></label>
+                  <label><input type="radio" name="demo-display" value="grid"><span>Grille</span></label>
+                  <label><input type="radio" name="demo-display" value="compact" disabled><span>Compact</span></label>
+                </fieldset>
+              </template>
+            </article>
+            <article id="calendar" class="story-card nz-panel" data-story="calendar" aria-labelledby="calendar-title">
+              <div class="story-heading">
+                <div><h3 id="calendar-title">Calendar</h3><p>Choisir une date, naviguer entre les semaines, les mois et les années.</p></div>
+                <code class="selector-chip">.nz-calendar</code>
+              </div>
+              <div class="story-preview" data-preview="calendar" aria-label="Aperçu du calendrier"></div>
+              <p class="state-note"><strong>Navigation</strong> Flèches · Mois/année · Aujourd’hui · Clavier (Page précédente/suivante, Maj + Page précédente/suivante)</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="calendar">
+                <div class="nz-calendar" id="demo-calendar"></div>
+                <p id="demo-calendar-result" role="status">Aucune date sélectionnée.</p>
+              </template>
+              <p class="state-note">Charger <code>calendar.js</code>, puis appeler <code>window.nicolabzCalendar.initializeCalendar(element)</code>. Écouter <code>nz-calendar-change</code> pour récupérer la date ISO.</p>
             </article>
             <article id="tables" class="story-card nz-panel" data-story="tables" aria-labelledby="tables-title">
               <div class="story-heading">

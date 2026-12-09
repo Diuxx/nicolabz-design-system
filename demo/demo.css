@@ -295,6 +295,11 @@ html { scroll-behavior: smooth; }
   background: var(--color-background);
 }
 
+.story-preview[data-preview="calendar"] {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .progress-example {
   width: 100%;
   display: grid;
@@ -566,6 +571,11 @@ html { scroll-behavior: smooth; }
   .story-preview {
     margin-inline: 18px;
     padding: var(--space-4);
+  }
+
+  .story-preview[data-preview="calendar"] {
+    margin-inline: var(--space-1);
+    padding: var(--space-1);
   }
 
   .state-note {
