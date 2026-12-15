@@ -13,6 +13,7 @@ const artNames = ["lavender", "blue", "peach", "mint"];
 const artDimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;
 const radiusNames = ["sm", "md", "lg"];
 const spacingNames = ["1", "2", "3", "4", "6", "8", "12", "16"];
+const layerNames = ["base", "sticky", "dropdown", "header", "overlay", "modal", "toast"];
 const controlNames = ["height", "heightSm", "heightLg", "touchHeight"];
 
 function requireKeys(value, keys, location) {
@@ -67,6 +68,15 @@ function generate(palette) {
       throw new Error(`themes.${theme}.art.blur possède une valeur invalide.`);
     }
   }
+  requireKeys(palette.layers, layerNames, "layers");
+  let previous = -1;
+  for (const name of layerNames) {
+    const value = palette.layers[name];
+    if (!Number.isSafeInteger(value) || value <= previous) {
+      throw new Error(`Invalid stacking order at layers.${name}`);
+    }
+    previous = value;
+  }
   const dimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;
   validateValues(palette.radii, radiusNames, "radii", dimension);
   validateValues(palette.spacing, spacingNames, "spacing", dimension);
@@ -88,6 +98,7 @@ function generate(palette) {
     lines.push(`  --art-opacity: ${values.art.opacity};`);
     lines.push(`  --art-blur: ${values.art.blur};`);
     if (theme === "light") {
+      for (const name of layerNames) lines.push(`  --z-${name}: ${palette.layers[name]};`);
       for (const name of radiusNames) lines.push(`  --radius-${name}: ${palette.radii[name]};`);
       for (const name of spacingNames) lines.push(`  --space-${name}: ${palette.spacing[name]};`);
       for (const name of controlNames) lines.push(`  --control-${kebab(name)}: ${palette.controls[name]};`);

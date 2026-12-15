@@ -28,6 +28,13 @@
   --color-art-mint: #c7e5d2;
   --art-opacity: 0.87;
   --art-blur: 3px;
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-header: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 1000;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;

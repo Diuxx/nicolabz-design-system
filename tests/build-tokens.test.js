@@ -135,3 +135,9 @@ test("check détecte une désynchronisation sans modifier le fichier", (t) => {
   assert.notEqual(run().status, 0);
   assert.equal(fs.readFileSync(cssPath, "utf8"), stale);
 });
+
+test("the header stays above sticky controls and below overlays", () => {
+  const invalid = structuredClone(palette);
+  invalid.layers.header = invalid.layers.sticky;
+  assert.throws(() => generate(invalid), /stacking order/);
+});

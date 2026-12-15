@@ -13,6 +13,11 @@
   font-size: 14px;
 }
 
+/* The isolated shell also needs to outrank sticky siblings outside the app. */
+.nz-app-shell:has(> .nz-header .nz-profile-menu[open]) {
+  z-index: var(--z-header, 30);
+}
+
 .nz-app-decoration {
   position: absolute;
   inset: 0;
@@ -41,7 +46,7 @@
 
 .nz-header {
   position: relative;
-  z-index: 2;
+  z-index: var(--z-header, 30);
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
   align-items: center;
@@ -153,7 +158,7 @@
   inset-block-start: calc(100% + var(--space-2));
   width: min(260px, calc(100vw - 2 * var(--nz-layout-gutter, 12px)));
   box-sizing: border-box;
-  z-index: 3;
+  z-index: var(--z-dropdown, 20);
   padding: var(--space-2);
   border-radius: var(--radius-md);
   box-shadow: 0 8px 24px rgb(0 0 0 / 10%);

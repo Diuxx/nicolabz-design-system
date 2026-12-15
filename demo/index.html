@@ -9,6 +9,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <script src="../src/theme.js"></script>
     <script src="../src/components.js" defer></script>
+    <script src="../src/controls.js" defer></script>
     <script src="../src/calendar.js" defer></script>
     <link rel="stylesheet" href="../src/styles/theme.css" />
     <link rel="stylesheet" href="../src/styles/typography.css" />
@@ -45,6 +46,11 @@
           <p class="sidebar-heading">FORMULAIRES</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#form-panel-component">Champs de formulaire</a></li>
+            <li><a href="#stepper">Saisie numérique</a></li>
+            <li><a href="#input-group">Champs groupés</a></li>
+            <li><a href="#combobox">Recherche et sélection</a></li>
+            <li><a href="#image-picker">Sélecteur d’image</a></li>
+            <li><a href="#dropzone">Zone de dépôt</a></li>
             <li><a href="#switches">Interrupteurs</a></li>
             <li><a href="#radio-buttons">Boutons radio</a></li>
             <li><a href="#segmented-control">Contrôle segmenté</a></li>
@@ -202,6 +208,15 @@
                 <button class="nz-button nz-button-secondary nz-list-row nz-control-lg" type="button" disabled>
                   <span>Archives</span><span>Indisponible</span>
                 </button>
+                <div class="nz-row-actions">
+                  <button type="button" class="nz-button nz-button-secondary nz-list-row nz-list-row-detail" data-demo-detail>
+                    <img src="favicon.svg" alt="">
+                    <span class="nz-row-copy"><strong>Documents</strong><small>Mis à jour hier</small></span>
+                    <span class="nz-badge">12 fichiers</span>
+                  </button>
+                  <button type="button" class="nz-button nz-button-secondary nz-icon-button" data-demo-favorite aria-label="Favori" aria-pressed="false"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg></button>
+                </div>
+                <span role="status" data-row-status></span>
               </template>
             </article>
           </section>
@@ -256,6 +271,127 @@
                   <p id="form-feedback" class="form-feedback" role="status" aria-live="polite">Démo locale, aucune donnée envoyée.</p>
                 </form>
               </template>
+            </article>
+            <article id="stepper" class="story-card nz-panel" data-story="stepper" aria-labelledby="stepper-title">
+              <div class="story-heading">
+                <div><h3 id="stepper-title">Stepper</h3><p>Ajuster une quantité au demi-point près ou saisir une valeur plus précise.</p></div>
+                <code class="selector-chip">.nz-stepper</code>
+              </div>
+              <div class="story-preview" data-preview="stepper" aria-label="Saisie numérique"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="stepper">
+                <div class="nz-form-panel">
+                  <label class="nz-field-label" for="demo-quantity">Quantité de 0 à 10</label>
+                  <div class="nz-stepper">
+                    <button class="nz-button nz-button-secondary nz-icon-button" type="button" aria-label="Diminuer" data-decrement>−</button>
+                    <input id="demo-quantity" type="number" min="0" max="10" value="2.5" step="any" data-step="0.5" inputmode="decimal">
+                    <button class="nz-button nz-button-secondary nz-icon-button" type="button" aria-label="Augmenter" data-increment>+</button>
+                  </div>
+                </div>
+              </template>
+              <p class="state-note">Initialisation avec <code>nicolabzControls.initializeStepper</code> · <a href="../docs/USAGE.md">Guide d’intégration</a></p>
+            </article>
+            <article id="input-group" class="story-card nz-panel" data-story="input-group" aria-labelledby="input-group-title">
+              <div class="story-heading">
+                <div><h3 id="input-group-title">Input Group</h3><p>Associer une valeur et son unité dans un même contrôle.</p></div>
+                <code class="selector-chip">.nz-input-group</code>
+              </div>
+              <div class="story-preview" data-preview="input-group" aria-label="Champs groupés"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="input-group">
+                <div class="nz-form-panel">
+                  <label class="nz-field-label" for="demo-mass">Masse</label>
+                  <div class="nz-input-group">
+                    <input id="demo-mass" type="number" min="0" value="250">
+                    <select aria-label="Unité de masse"><option>g</option><option>kg</option></select>
+                  </div>
+                </div>
+                <div class="nz-form-panel">
+                  <label class="nz-field-label" for="demo-price">Prix en euros</label>
+                  <div class="nz-input-group">
+                    <input id="demo-price" type="number" min="0" step="0.01" value="12.50">
+                    <span aria-hidden="true">€</span>
+                  </div>
+                </div>
+              </template>
+            </article>
+            <article id="combobox" class="story-card nz-panel" data-story="combobox" aria-labelledby="combobox-title">
+              <div class="story-heading">
+                <div><h3 id="combobox-title">Combobox</h3><p>Rechercher un lieu par mots-clés, puis valider avec Entrée ou au toucher.</p></div>
+                <code class="selector-chip">.nz-combobox</code>
+              </div>
+              <div class="story-preview" data-preview="combobox" aria-label="Recherche et sélection"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="combobox">
+                <div class="nz-form-panel">
+                  <label class="nz-field-label" for="demo-city">Destination</label>
+                  <div class="nz-combobox">
+                    <input id="demo-city" role="combobox" autocomplete="off" aria-expanded="false" aria-controls="city-list" placeholder="Essayer « sete »">
+                    <input type="hidden" name="city">
+                    <ul role="listbox" id="city-list" aria-label="Destinations" hidden></ul>
+                    <div role="status"></div>
+                  </div>
+                </div>
+              </template>
+              <p class="state-note">Initialisation avec <code>nicolabzControls.initializeCombobox</code> · <a href="../docs/USAGE.md">Guide d’intégration</a></p>
+            </article>
+            <article id="image-picker" class="story-card nz-panel" data-story="image-picker" aria-labelledby="image-picker-title">
+              <div class="story-heading">
+                <div><h3 id="image-picker-title">Image Picker</h3><p>Prévisualiser, remplacer ou retirer une image locale de 5 Mio maximum.</p></div>
+                <code class="selector-chip">.nz-image-picker</code>
+              </div>
+              <div class="story-preview" data-preview="image-picker" aria-label="Sélecteur d’image"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="image-picker">
+                <div class="nz-image-picker">
+                  <input type="file" accept="image/*" hidden>
+                  <input type="file" accept="image/*" capture="environment" hidden>
+                  <img alt="Aperçu de la sélection" hidden>
+                  <button type="button" class="nz-dropzone"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#upload"></use></svg>Déposer une image ou parcourir les fichiers</button>
+                  <div class="nz-control-row">
+                    <button type="button" class="nz-button nz-button-secondary" data-capture>Prendre une photo</button>
+                    <button type="button" class="nz-button nz-button-ghost" data-clear disabled>Retirer</button>
+                  </div>
+                  <div role="status"></div>
+                </div>
+              </template>
+              <p class="state-note">Initialisation avec <code>nicolabzControls.initializeImagePicker</code> · <a href="../docs/USAGE.md">Guide d’intégration</a></p>
+            </article>
+            <article id="dropzone" class="story-card nz-panel" data-story="dropzone" aria-labelledby="dropzone-title">
+              <div class="story-heading">
+                <div><h3 id="dropzone-title">Drop Zone</h3><p>Déposer un fichier ou utiliser le bouton pour le choisir au clavier.</p></div>
+                <code class="selector-chip">.nz-dropzone</code>
+              </div>
+              <div class="story-preview" data-preview="dropzone" aria-label="Zone de dépôt"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="dropzone">
+                <div class="nz-drop-example">
+                  <input type="file" id="demo-drop-input" hidden>
+                  <button type="button" class="nz-dropzone" id="demo-drop"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#folder"></use></svg>Déposer un fichier ou choisir sur cet appareil</button>
+                  <div role="status" id="demo-drop-result"></div>
+                </div>
+              </template>
+              <p class="state-note">Initialisation avec <code>nicolabzControls.initializeDropzone</code> · <a href="../docs/USAGE.md">Guide d’intégration</a></p>
             </article>
             <article id="switches" class="story-card nz-panel" data-story="switches" aria-labelledby="switches-title">
               <div class="story-heading">
@@ -315,6 +451,12 @@
                   <label><input type="radio" name="demo-display" value="list" checked><span>Liste</span></label>
                   <label><input type="radio" name="demo-display" value="grid"><span>Grille</span></label>
                   <label><input type="radio" name="demo-display" value="compact" disabled><span>Compact</span></label>
+                </fieldset>
+                <fieldset class="nz-segmented-control nz-segmented-tiles">
+                  <legend class="nz-segmented-legend">Type de contenu</legend>
+                  <label><input type="radio" name="content" value="file" checked><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file"></use></svg>Fichiers<small>24</small></span></label>
+                  <label><input type="radio" name="content" value="folder"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#folder"></use></svg>Dossiers<small>6</small></span></label>
+                  <label><input type="radio" name="content" value="heart"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg>Favoris<small>3</small></span></label>
                 </fieldset>
               </template>
             </article>
@@ -496,6 +638,7 @@
                       <button class="nz-button nz-button-secondary" type="button" data-toast-variant="success">Succès</button>
                       <button class="nz-button nz-button-secondary" type="button" data-toast-variant="warning">Attention</button>
                       <button class="nz-button nz-button-secondary" type="button" data-toast-variant="error">Erreur</button>
+                      <button class="nz-button nz-button-secondary" type="button" data-show-action-toast>Archiver avec annulation</button>
                       <button class="nz-button nz-button-secondary" type="button" data-show-timed-toast>Notification temporaire</button>
                     </div>
                   </div>

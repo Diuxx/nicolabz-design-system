@@ -617,3 +617,7 @@ html { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.story-card[data-story="combobox"] { overflow: visible; }
+.story-preview[data-preview="dropzone"] > div { width: 100%; }
+[data-demo-favorite][aria-pressed="true"] .nz-icon { fill: currentColor; }

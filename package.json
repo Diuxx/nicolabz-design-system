@@ -9,6 +9,7 @@
     "**/*.css",
     "./src/theme.js",
     "./src/components.js",
+    "./src/controls.js",
     "./src/calendar.js"
   ],
   "exports": {
@@ -21,6 +22,7 @@
     "./icons.css": "./src/styles/icons.css",
     "./icons.svg": "./src/icons/icons.svg",
     "./components.js": "./src/components.js",
+    "./controls.js": "./src/controls.js",
     "./calendar.js": "./src/calendar.js",
     "./theme.js": "./src/theme.js"
   },

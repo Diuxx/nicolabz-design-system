@@ -64,6 +64,15 @@
       "error": "#FF9AA0"
     }
   },
+  "layers": {
+    "base": 0,
+    "sticky": 10,
+    "dropdown": 20,
+    "header": 30,
+    "overlay": 40,
+    "modal": 50,
+    "toast": 1000
+  },
   "radii": {
     "sm": "8px",
     "md": "14px",

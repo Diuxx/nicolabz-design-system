@@ -16,7 +16,7 @@ npm install "github:Diuxx/nicolabz-design-system#REF"
 
 Replace `REF` with a verified tag or commit SHA. The package exports
 `theme.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
-`icons.svg`, `theme.js`, `components.js`, `calendar.js`, and `layout.css`.
+`icons.svg`, `theme.js`, `components.js`, `controls.js`, `calendar.js`, and `layout.css`.
 
 ## CSS and Theme
 
@@ -56,6 +56,13 @@ Initialize the theme action with
 `window.nicolabzTheme.initializeToggle(button)` after mounting the markup;
 call the returned cleanup function on unmount. Load `theme.js` once before paint.
 Initialize the settings disclosure using the existing dropdown helper.
+
+Use the generated stacking tokens in ascending order: `--z-base`,
+`--z-sticky`, `--z-dropdown`, `--z-header`, `--z-overlay`, `--z-modal` and
+`--z-toast`. The header creates its own stacking context above sticky content.
+An open profile menu raises its isolated shell to the header layer as well.
+These values order sibling contexts. Native modal dialogs occupy the browser
+top layer regardless of these values.
 
 ## Using Icons
 
@@ -200,6 +207,83 @@ dismissed. The helper adds a dismissal button and treats the message as text.
 Use a persistent toast for important information or actions so users have
 enough time to read it. The live region must exist before a toast is inserted
 and be focusable to receive focus if its dismissal button had focus.
+
+For a one-shot action, pass `action: { label: "Undo", onClick: undo }`.
+The toast is dismissed before the callback runs. The application owns the
+operation, concurrency checks and error reporting. Set `replace: true` to
+remove previous helper-created toasts in the same region immediately and
+invalidate their actions. By default messages stack.
+
+### Compound fields and file selection
+
+Copy the markup from each linked gallery example. Load `controls.js` after
+the HTML or use a deferred script. The examples below use the browser global
+`const controls = window.nicolabzControls`. Initializers bind only the supplied
+root and return the same instance until `destroy()` is called. Destroy before
+unmounting. Use unique label and control IDs in repeated forms.
+
+**[Stepper](../demo/index.html#stepper).** Call
+`controls.initializeStepper(root)` on `.nz-stepper`. Use a labelled number
+input between two `type="button"` elements with `data-decrement` and
+`data-increment`. Native min, max and step apply. With `step="any"` use
+`data-step="0.5"` for half-unit increments while allowing finer manual input.
+Buttons emit bubbling input and change events on the field when its value
+changes. Call `refresh()` after changing values, bounds, disabled or readOnly
+programmatically.
+
+**[Input group](../demo/index.html#input-group).** Inside `.nz-form-panel`,
+wrap the input and adjacent select, button or affix span in `.nz-input-group`.
+Keep the label outside the group. Label every control, including units.
+Only hide decorative affixes from assistive technology.
+
+**[Combobox](../demo/index.html#combobox).** Put the submitted name on the
+hidden input only. Give the search input a label and give the listbox its own
+accessible name. The hidden value can preselect an item at initialization.
+
+```js
+const city = controls.initializeCombobox(document.querySelector(".nz-combobox"), {
+  items: [{ id: "set", label: "Sète" }, { id: "tls", label: "Toulouse" }],
+  limit: 50, empty: "No matches", loading: "Loading…", invalid: "Choose a city."
+});
+```
+
+Use unique nonempty string IDs. Search ignores accents and case, matches
+words in any order and ranks prefixes first. Arrows highlight, Enter selects,
+and Escape closes. Editing clears the old ID and unmatched text blocks native
+form submission. Listen for change on the hidden field. Use `clear()`,
+`setItems(items)` and `setLoading(boolean)` for application-driven updates.
+Replacing the list clears a selection no longer present. The list is positioned
+inside its parent, so avoid clipping ancestors.
+
+**[Drop zone](../demo/index.html#dropzone).** Initialize a native button,
+including an equivalent keyboard and touch action. For internal drags, set
+`type` to the same MIME type used by the source and validate the transferred
+value in your handler. File drops use `"Files"` by default.
+
+```js
+controls.initializeDropzone(button, {
+  onActivate: () => fileInput.click(),
+  onDrop: transfer => handleFiles(transfer.files)
+});
+fileInput.addEventListener("change", () => handleFiles(fileInput.files));
+```
+
+**[Image picker](../demo/index.html#image-picker).** Call
+`controls.initializeImagePicker(root, { maxBytes: 5242880 })`. It initializes
+its own drop zone. Optional `loading` and `invalid` strings localize feedback.
+Include both the capture input and its button or omit both. Camera availability
+depends on the device. A valid local image replaces the preview after decoding.
+Listen for `nz-image-change` on the root. Read `event.detail.file` or
+`getFile()` and append it to your own FormData. The native input is cleared
+so the same image can be reselected. `clear()` reports null and `destroy()`
+releases preview URLs. The component performs no upload, compression or storage.
+
+**[Detailed rows](../demo/index.html#list-rows)** use `.nz-list-row-detail`
+with a leading icon or image, `.nz-row-copy` and trailing metadata. Put a
+secondary action beside the row inside `.nz-row-actions` so both remain
+independent focus targets. **[Segmented tiles](../demo/index.html#segmented-control)**
+add `.nz-segmented-tiles` to a radio group. Place an icon, label and count
+inside each radio's adjacent span.
 
 ### Form controls, loading and icon buttons
 

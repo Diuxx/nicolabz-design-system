@@ -26,9 +26,9 @@
       "name": "List Row",
       "description": "Full-width interactive data row, independent of navigation.",
       "selector": ".nz-list-row",
-      "variants": { "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
+      "variants": { "detail": ".nz-list-row-detail", "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
       "states": ["hover", "focus-visible"],
-      "usage": "Combine with nz-button and nz-button-secondary; use a native button. Use aria-pressed only for toggleable rows, native disabled for unavailable actions, and a visible selection indicator. Never nest interactive controls."
+      "usage": "Combine with nz-button and nz-button-secondary; use a native button. Use aria-pressed only for toggleable rows, native disabled for unavailable actions, and a visible selection indicator. Place a secondary button beside the main row in nz-row-actions. Never nest interactive controls."
     },
     {
       "name": "Progress",
@@ -135,7 +135,7 @@
       "selector": ".nz-toast",
       "variants": {},
       "states": [],
-      "usage": "Place a focusable live region directly under body. Call showToast(region, message, { variant, duration, dismissLabel }); variant is info, success, warning or error. Add .nz-toast-region-bottom for bottom placement."
+      "usage": "Place a focusable live region directly under body. Call showToast(region, message, { variant, duration, dismissLabel, action, replace }); variant is info, success, warning or error. Add .nz-toast-region-bottom for bottom placement."
     },
     {
       "name": "Switch",
@@ -202,10 +202,50 @@
       "usage": "Combine with nz-button and a color variant; give the button an accessible name. The size modifier also controls its width."
     },
     {
+      "name": "Stepper",
+      "description": "Bounded numeric entry with decrement and increment buttons.",
+      "selector": ".nz-stepper",
+      "variants": {},
+      "states": ["focus-visible"],
+      "usage": "Use a labelled number input and two type=button controls with data-decrement and data-increment. Call initializeStepper."
+    },
+    {
+      "name": "Input Group",
+      "description": "A compound field with prefixes, suffixes or unit selectors.",
+      "selector": ".nz-input-group",
+      "variants": {},
+      "states": ["focus-visible"],
+      "usage": "Combine native inputs, selects, text affixes or buttons in an nz-form-panel. Label each interactive field."
+    },
+    {
+      "name": "Combobox",
+      "description": "Searchable single selection with a separate submitted value.",
+      "selector": ".nz-combobox",
+      "variants": {},
+      "states": ["focus-visible"],
+      "usage": "Initialize with items containing id and label. Only a selected ID is submitted. Include a live status and a labelled listbox."
+    },
+    {
+      "name": "Image Picker",
+      "description": "Local image selection and preview with optional capture.",
+      "selector": ".nz-image-picker",
+      "variants": {},
+      "states": ["focus-visible"],
+      "usage": "Initialize with an optional maxBytes limit. Listen to nz-image-change and release preview URLs by calling destroy."
+    },
+    {
+      "name": "Drop Zone",
+      "description": "Keyboard-accessible drop destination.",
+      "selector": ".nz-dropzone",
+      "variants": {},
+      "states": ["focus-visible"],
+      "usage": "Use a native button. Supply onDrop and an equivalent onActivate, with an optional transfer type."
+    },
+    {
       "name": "Segmented Control",
       "description": "Compact single-choice control based on native radio buttons.",
       "selector": ".nz-segmented-control",
-      "variants": {},
+      "variants": { "tiles": ".nz-segmented-tiles" },
       "states": ["focus-visible", "disabled"],
       "usage": "Use a fieldset with a nz-segmented-legend and labels containing same-name native radio inputs followed by text spans; use unique group names per control. The checked radio is the selected segment. No JavaScript required."
     },
@@ -279,7 +319,7 @@
       "selector": ".nz-header",
       "variants": {},
       "states": [],
-      "usage": "Use nz-brand, nz-top-nav and nz-header-actions."
+      "usage": "Use nz-brand, nz-top-nav and nz-header-actions. Keep sticky content below --z-header."
     },
     {
       "name": "Brand",

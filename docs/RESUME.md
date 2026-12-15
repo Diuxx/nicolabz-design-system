@@ -6,7 +6,7 @@ component gallery.
 
 ## Architecture
 
-- `tokens/palette.json` is the source of truth for theme colors, radii, spacing,
+- `tokens/palette.json` is the source of truth for theme colors, radii, spacing, stacking order,
   and decoration settings. `scripts/build-tokens.js` generates
   `src/styles/theme.css`.
 - `tokens/icons.json` groups the curated icon names; `scripts/build-icons.js`
@@ -23,7 +23,10 @@ component gallery.
 - `src/theme.js` applies the selected theme, tracks system preferences, and
   exposes `window.nicolabzTheme`, including an accessible toggle initializer.
 - `src/components.js` exposes optional dependency-free helpers for tabs,
-  toasts, tooltips, and dropdown disclosures; other components use native HTML.
+  actionable toasts, tooltips and dropdown disclosures.
+- `src/controls.js` exposes `window.nicolabzControls` for explicitly mounted
+  steppers, comboboxes, drop zones and image pickers. Each returns a destroy
+  method to release event listeners and local previews.
 - `demo/index.html` and `demo/demo.css` organize the gallery. Templates provide
   both previews and copyable examples; `demo/demo.js` renders them and handles
   local interactions.

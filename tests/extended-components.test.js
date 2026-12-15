@@ -249,3 +249,22 @@ test("tables with opt-in attributes initialize automatically and only once", () 
   api.initializeTable(configured.table);
   assert.equal(configured.parent.children.length, 2);
 });
+
+test("replacing a toast invalidates old actions and allows the new action only once", () => {
+  const { api } = setup();
+  const region = new Element();
+  const calls = [];
+  const action = (label) => ({ label, onClick: () => calls.push(label) });
+  api.showToast(region, "First", { action: action("Old") });
+  const old = region.children[0].children[1];
+  assert.throws(() => api.showToast(region, "Invalid", { replace: true, action: {} }), /label/);
+  assert.equal(region.children.length, 1);
+  api.showToast(region, "Second", { replace: true, action: action("Undo") });
+  assert.equal(region.children.length, 1);
+  old.emit("click", {});
+  const undo = region.children[0].children[1];
+  undo.emit("click", {});
+  undo.emit("click", {});
+  assert.deepEqual(calls, ["Undo"]);
+  assert.equal(region.children.length, 0);
+});

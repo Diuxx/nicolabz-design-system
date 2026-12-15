@@ -65,6 +65,46 @@
   }
 
   initializeExamples();
+  const controls = window.nicolabzControls;
+  controls.initializeStepper(document.querySelector(".nz-stepper"));
+  controls.initializeCombobox(document.querySelector(".nz-combobox"), {
+    items: [
+      { id: "tls", label: "Toulouse · Centre" },
+      { id: "set", label: "Sète · Port" },
+      { id: "mpl", label: "Montpellier · Gare" },
+      { id: "par", label: "Paris · Gare de Lyon" },
+      { id: "lys", label: "Lyon · Part-Dieu" }
+    ],
+    empty: "Aucune destination trouvée.",
+    loading: "Chargement…",
+    invalid: "Sélectionner une destination de la liste."
+  });
+  controls.initializeImagePicker(document.querySelector(".nz-image-picker"), {
+    maxBytes: 5 * 1024 * 1024,
+    loading: "Lecture de l’image…",
+    invalid: "Choisir une image valide de 5 Mio maximum."
+  });
+  const dropInput = document.querySelector("#demo-drop-input");
+  const dropResult = document.querySelector("#demo-drop-result");
+  function describeFiles(files) {
+    dropResult.textContent = files.length === 1 ? files[0].name : "Choisir un seul fichier.";
+  }
+  controls.initializeDropzone(document.querySelector("#demo-drop"), {
+    onActivate: () => dropInput.click(),
+    onDrop: (transfer) => describeFiles(transfer.files),
+    onInvalid: () => describeFiles([])
+  });
+  dropInput.addEventListener("change", () => describeFiles(dropInput.files));
+  const rowStatus = document.querySelector("[data-row-status]");
+  document.querySelector("[data-demo-detail]").addEventListener("click", () => {
+    rowStatus.textContent = "Dossier Documents · 12 fichiers.";
+  });
+  document.querySelector("[data-demo-favorite]").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const favorite = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(favorite));
+    rowStatus.textContent = favorite ? "Ajouté aux favoris." : "Retiré des favoris.";
+  });
   const calendar = document.querySelector("#demo-calendar");
   window.nicolabzCalendar.initializeCalendar(calendar);
   calendar.addEventListener("nz-calendar-change", (event) => {
@@ -79,6 +119,20 @@
   }
   const toastRegion = document.querySelector("[data-toast-region]");
   document.body.append(toastRegion);
+  document.querySelector("[data-show-action-toast]").addEventListener("click", () => {
+    window.nicolabzComponents.showToast(toastRegion, "Document archivé.", {
+      replace: true,
+      dismissLabel: "Fermer",
+      action: {
+        label: "Annuler",
+        onClick() {
+          window.nicolabzComponents.showToast(toastRegion, "Document restauré.", {
+            replace: true, duration: 4000, dismissLabel: "Fermer"
+          });
+        }
+      }
+    });
+  });
   for (const table of document.querySelectorAll("table.nz-table[data-sortable], table.nz-table[data-filterable]")) {
     window.nicolabzComponents.initializeTable(table);
   }
