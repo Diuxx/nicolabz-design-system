@@ -831,7 +831,6 @@
   display: grid;
   gap: var(--space-3);
   width: 100%;
-  max-width: 420px;
   min-width: 0;
 }
 
@@ -869,8 +868,15 @@
 }
 
 .nz-calendar-jump select {
-  display: block;
   margin: var(--space-1) 0 0;
+}
+
+/* Customizable selects align their value with flexbox in supporting browsers. */
+@supports (appearance: base-select) {
+  .nz-calendar-jump select {
+    display: flex;
+    align-items: center;
+  }
 }
 
 .nz-calendar-scroll {
@@ -881,6 +887,7 @@
 
 .nz-calendar-grid {
   display: grid;
+  min-width: calc(7 * var(--control-height-sm) + 6 * var(--space-1));
   gap: var(--space-1);
 }
 
@@ -897,11 +904,15 @@
 }
 
 .nz-calendar-cell {
+  display: grid;
+  place-items: center;
   min-width: 0;
 }
 
-.nz-calendar-day {
-  width: 100%;
+.nz-calendar .nz-calendar-day {
+  width: var(--control-height-sm);
+  aspect-ratio: 1;
+  border-radius: 50%;
   min-width: 0;
   padding-inline: 0;
   transform: none;
@@ -934,6 +945,7 @@
 @media (pointer: coarse) {
   .nz-segmented-control label > span { min-height: var(--control-touch-height); }
   /* Keep a real touch target even when a narrow container needs local scrolling. */
+  .nz-calendar .nz-calendar-day { width: var(--control-touch-height); }
   .nz-calendar-grid { min-width: calc(7 * var(--control-touch-height)); }
   .nz-calendar-grid-row { column-gap: 0; }
 }
