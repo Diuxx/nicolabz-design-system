@@ -21,6 +21,8 @@ const artDimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;
 const radiusNames = ["sm", "md", "lg"];
 const spacingNames = ["1", "2", "3", "4", "6", "8", "12", "16"];
 const layerNames = ["base", "sticky", "dropdown", "header", "overlay", "modal", "toast"];
+const durationNames = ["durationFast", "durationBase", "durationSlow"];
+const easeNames = ["easeStandard", "easeEnter", "easeEmphasized"];
 const controlNames = ["height", "heightSm", "heightLg", "touchHeight"];
 const banner = "/* Généré par scripts/build-tokens.js : ne pas modifier manuellement. */";
 
@@ -140,6 +142,13 @@ function generate(palette) {
     throw new Error("Les dimensions des contrôles sont insuffisantes.");
   }
 
+  requireKeys(palette.motion, [...durationNames, ...easeNames], "motion");
+  const pick = (names) => Object.fromEntries(names.map((name) => [name, palette.motion[name]]));
+  validateValues(pick(durationNames), durationNames, "motion", /^[1-9]\d*ms$/);
+  validateValues(pick(easeNames), easeNames, "motion", /^cubic-bezier\((?:0|1|0?\.\d+), -?\d*\.?\d+, (?:0|1|0?\.\d+), -?\d*\.?\d+\)$/);
+  const [fast, base, slow] = durationNames.map((name) => parseInt(palette.motion[name], 10));
+  if (fast >= base || base >= slow) throw new Error("Les durées d'animation doivent être croissantes.");
+
   const lines = [banner];
   for (const theme of ["light", "dark"]) {
     const values = themes[theme];
@@ -151,6 +160,7 @@ function generate(palette) {
       for (const name of radiusNames) lines.push(`  --radius-${name}: ${palette.radii[name]};`);
       for (const name of spacingNames) lines.push(`  --space-${name}: ${palette.spacing[name]};`);
       for (const name of controlNames) lines.push(`  --control-${kebab(name)}: ${palette.controls[name]};`);
+      for (const name of [...durationNames, ...easeNames]) lines.push(`  --${kebab(name)}: ${palette.motion[name]};`);
     }
     lines.push("}");
   }

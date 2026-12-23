@@ -11,7 +11,8 @@
     "./src/components.js",
     "./src/controls.js",
     "./src/calendar.js",
-    "./src/month-picker.js"
+    "./src/month-picker.js",
+    "./src/motion.js"
   ],
   "exports": {
     "./theme.css": "./src/styles/theme.css",
@@ -27,6 +28,8 @@
     "./components.js": "./src/components.js",
     "./controls.js": "./src/controls.js",
     "./calendar.js": "./src/calendar.js",
+    "./motion.css": "./src/styles/motion.css",
+    "./motion.js": "./src/motion.js",
     "./month-picker.js": "./src/month-picker.js",
     "./landscape.svg": "./src/illustrations/landscape.svg",
     "./theme.js": "./src/theme.js"

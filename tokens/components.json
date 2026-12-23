@@ -644,6 +644,110 @@
       "variants": {},
       "states": [],
       "usage": "Use as direct shell child."
+    },
+    {
+      "name": "Reveal",
+      "description": "Fade-and-rise entrance on scroll.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-reveal",
+      "variants": {
+        "group": ".nz-reveal-group",
+        "bars": ".nz-reveal-bars"
+      },
+      "states": [],
+      "usage": "Call nicolabzMotion.reveal(root). Groups stagger their children; nz-reveal-bars grows a nz-bar-chart. Content stays visible without JavaScript."
+    },
+    {
+      "name": "Title Reveal",
+      "description": "Heading revealed by word or line.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-title-reveal",
+      "variants": {},
+      "states": [],
+      "usage": "Call nicolabzMotion.revealTitle(heading, { by: \"word\" | \"line\" }). Use once per page."
+    },
+    {
+      "name": "Halo",
+      "description": "Glow following the pointer or the finger.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-halo",
+      "variants": {
+        "border": ".nz-halo-border"
+      },
+      "states": [],
+      "usage": "Add to a panel and call nicolabzMotion.halo(root). Set the color with a nz-tone class."
+    },
+    {
+      "name": "Press",
+      "description": "Pressed feedback for buttons.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-press",
+      "variants": {},
+      "states": [],
+      "usage": "CSS only."
+    },
+    {
+      "name": "Lift",
+      "description": "Raised feedback for clickable cards.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-lift",
+      "variants": {},
+      "states": [],
+      "usage": "CSS only. Use only on interactive cards."
+    },
+    {
+      "name": "Icon Swap",
+      "description": "Morph between two icons.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-icon-swap",
+      "variants": {},
+      "states": [],
+      "usage": "Place two icons; the second shows when the parent has aria-pressed, aria-expanded or data-state=\"done\"."
+    },
+    {
+      "name": "Fluid Accordion",
+      "description": "Animated height for the accordion.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-accordion-fluid",
+      "variants": {},
+      "states": [],
+      "usage": "Combine with nz-accordion. Falls back to an instant change."
+    },
+    {
+      "name": "Loading Swap",
+      "description": "Cross-fade from placeholder to content.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-loading-swap",
+      "variants": {},
+      "states": [],
+      "usage": "First child: aria-hidden placeholder; last child: content. Toggle aria-busy."
+    },
+    {
+      "name": "Check Draw",
+      "description": "Check mark drawn on success.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-check-draw",
+      "variants": {},
+      "states": [],
+      "usage": "Inline svg with a path using pathLength=\"1\". Pair with text. Use nicolabzMotion.play(field, \"nz-shake\") for errors."
+    },
+    {
+      "name": "Pinned Section",
+      "description": "Sticky visual changing with scrolled steps.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-pinned",
+      "variants": {},
+      "states": [],
+      "usage": "Provide as many nz-pinned-frame as nz-pinned-step elements and call nicolabzMotion.pinned(section). Ancestors must not hide overflow."
+    },
+    {
+      "name": "Aurora",
+      "description": "Slow gradient background.",
+      "source": "src/styles/motion.css",
+      "selector": ".nz-aurora",
+      "variants": {},
+      "states": [],
+      "usage": "Provide a visible pause control toggling data-paused. Use once per page."
     }
   ]
 }

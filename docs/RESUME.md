@@ -31,12 +31,14 @@ component gallery.
   method to release event listeners and local previews.
 - `src/month-picker.js` exposes `window.nicolabzMonthPicker` for ISO month
   navigation and emits `nz-month-change`.
+- `src/styles/motion.css` and `src/motion.js` (`window.nicolabzMotion`) provide
+  opt-in animations driven by the `motion` tokens; `demo/animations.html` shows them.
 - `src/illustrations/landscape.svg` is the scene card artwork. It is referenced with
   `<use>` so it inherits theme colors, and a CSS mask blends it into the card; `--color-scene-*`, `--color-level-*` and
   `--color-data*` tokens color scenes, levels and data series.
 - `demo/index.html` and `demo/demo.css` organize the gallery. Templates provide
-  both previews and copyable examples; `demo/demo.js` renders them and handles
-  local interactions.
+  both previews and copyable examples; `demo/gallery.js` renders them on both
+  gallery pages; `demo/demo.js` and `demo/animations.js` handle local interactions.
 - `npm run build` generates both theme tokens and the icon sprite. `npm run
   check` checks generated assets, and the Node test suite validates catalog,
   sprite, and demo consistency.

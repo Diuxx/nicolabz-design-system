@@ -11,7 +11,8 @@ const componentStyles = fs.readFileSync(path.join(__dirname, "..", "src", "style
 const tableStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "tables.css"), "utf8");
 const iconStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "icons.css"), "utf8");
 const baseStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "typography.css"), "utf8");
-const demoMarkup = ["index.html", "app-shell.html", "page-patterns.html"].map((name) => fs.readFileSync(path.join(__dirname, "..", "demo", name), "utf8")).join("\n");
+const demoMarkup = ["index.html", "app-shell.html", "page-patterns.html", "animations.html"].map((name) => fs.readFileSync(path.join(__dirname, "..", "demo", name), "utf8")).join("\n");
+const motionStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "motion.css"), "utf8");
 const layoutStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "layout.css"), "utf8");
 const decorationStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "decorations.css"), "utf8");
 
@@ -57,6 +58,8 @@ test("rejette les valeurs manquantes, mal formées et les tokens inconnus", () =
     (p) => { p.controls.heightLg = p.controls.height; },
     (p) => { p.controls.height = "50px"; },
     (p) => { delete p.controls.height; },
+    (p) => { p.motion.durationFast = p.motion.durationSlow; },
+    (p) => { p.motion.easeEnter = "bouncy"; },
     (p) => { p.themes.light.extra = "#FFFFFF"; }
   ]) {
     const copy = structuredClone(palette);
@@ -66,7 +69,7 @@ test("rejette les valeurs manquantes, mal formées et les tokens inconnus", () =
 });
 
 test("le catalogue décrit les composants CSS effectivement présentés dans la démo", () => {
-  const componentStylesheets = `${componentStyles}\n${tableStyles}\n${iconStyles}\n${layoutStyles}`;
+  const componentStylesheets = `${componentStyles}\n${tableStyles}\n${iconStyles}\n${layoutStyles}\n${motionStyles}`;
   const selectors = Array.from(componentStylesheets.matchAll(/([^{}]+)\{/g))
     .flatMap((match) => match[1].split(",").map((selector) => selector.trim()));
   const allStyles = `${componentStylesheets}\n${baseStyles}`;
@@ -157,7 +160,7 @@ test("aucune couleur n'est écrite en dur hors des fichiers de thème", () => {
   // Masks only use black as an opacity value.
   const withoutMasks = (css) => css.replace(/(?:-webkit-)?mask-image:[^;]+;/g, "");
   const illustration = fs.readFileSync(path.join(__dirname, "..", "src", "illustrations", "landscape.svg"), "utf8").replaceAll("#landscape", "");
-  for (const css of [componentStyles, tableStyles, layoutStyles, decorationStyles, baseStyles, iconStyles, illustration]) {
+  for (const css of [componentStyles, tableStyles, layoutStyles, motionStyles, decorationStyles, baseStyles, iconStyles, illustration]) {
     assert.doesNotMatch(withoutMasks(css), /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i);
   }
 });

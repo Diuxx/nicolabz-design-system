@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="" />
+    <title>Animations — Nicolabz Design System</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="../src/theme.js"></script>
+    <script src="../src/motion.js" defer></script>
+    <link rel="stylesheet" href="../src/styles/theme.css" />
+    <link rel="stylesheet" href="../src/styles/themes.css" />
+    <link rel="stylesheet" href="../src/styles/typography.css" />
+    <link rel="stylesheet" href="../src/styles/components.css" />
+    <link rel="stylesheet" href="../src/styles/motion.css" />
+    <link rel="stylesheet" href="../src/styles/icons.css" />
+    <link rel="stylesheet" href="../src/styles/decorations.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="gallery.js" defer></script>
+    <script src="animations.js" defer></script>
+  </head>
+  <body class="nz-base">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="gallery-shell">
+      <aside class="sidebar" aria-label="Navigation des animations">
+        <a class="brand" href="index.html" aria-label="Nicolabz Design System, accueil">
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span>nicolabz<span class="brand-dot">.</span>dev</span>
+        </a>
+        <p class="sidebar-caption">DESIGN SYSTEM <span>·</span> ANIMATIONS</p>
+        <nav aria-label="Animations">
+          <p class="sidebar-heading">ENTRÉES</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#reveal">Apparition au scroll</a></li>
+            <li><a href="#title-reveal">Titre révélé</a></li>
+            <li><a href="#data-reveal">Données animées</a></li>
+          </ul>
+          <p class="sidebar-heading">INTERACTIONS</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#halo">Halo au curseur</a></li>
+            <li><a href="#press-lift">Clic et survol</a></li>
+            <li><a href="#icon-swap">Icône qui se transforme</a></li>
+          </ul>
+          <p class="sidebar-heading">ÉTATS</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#loading-swap">Chargement</a></li>
+            <li><a href="#accordion-fluid">Accordéon fluide</a></li>
+            <li><a href="#form-feedback">Validation de formulaire</a></li>
+          </ul>
+          <p class="sidebar-heading">EFFET WAOUH</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="#shared-transition">Transition partagée</a></li>
+            <li><a href="#pinned">Section épinglée</a></li>
+            <li><a href="#aurora">Fond dégradé animé</a></li>
+          </ul>
+          <p class="sidebar-heading">RESSOURCES</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="index.html">Composants</a></li>
+          </ul>
+        </nav>
+        <p class="sidebar-note">CSS natif · JavaScript facultatif</p>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <p class="breadcrumb"><span>Bibliothèque</span><span aria-hidden="true">/</span> Animations</p>
+          <div class="nz-form-panel palette-control">
+            <label for="palette-select">Thème</label>
+            <select id="palette-select" class="nz-control-sm" data-palette-select>
+              <option value="forest">Forêt</option>
+              <option value="ocean">Océan</option>
+              <option value="indigo">Indigo</option>
+              <option value="plum">Prune</option>
+              <option value="terracotta">Terracotta</option>
+              <option value="honey">Miel</option>
+              <option value="monochrome">Monochrome</option>
+            </select>
+          </div>
+          <button class="nz-button nz-button-secondary theme-toggle" type="button" data-theme-toggle aria-label="Activer le thème sombre" aria-pressed="false">
+            <span data-theme-icon aria-hidden="true">☾</span>
+            <span data-theme-label>Mode sombre</span>
+          </button>
+        </header>
+
+        <main id="main-content" class="gallery-content">
+          <section id="overview" class="intro-section" aria-labelledby="page-title">
+            <p class="eyebrow"><span class="status-dot"></span> NICOLABZ DESIGN SYSTEM</p>
+            <h1 id="page-title" class="nz-title-reveal">Des animations prêtes à réutiliser<span>.</span></h1>
+            <p class="intro-copy">Douze animations pour tous les sites qui utilisent le design system. Essaie-les, rejoue-les, puis copie leur HTML.</p>
+            <div class="intro-meta">
+              <span><span class="meta-dot"></span> 150 ms · survol et clic</span>
+              <span>250 ms · composants</span>
+              <span>500 ms · entrées</span>
+            </div>
+            <p class="nz-alert nz-alert-info" data-reduced-notice hidden>Ton appareil demande de réduire les animations : les effets sont donc désactivés ici, comme ils le seront sur tes sites.</p>
+          </section>
+
+          <section id="entrees" class="category-section" aria-labelledby="entrees-heading">
+            <header class="category-heading">
+              <div><p class="eyebrow">01 / ENTRÉES</p><h2 id="entrees-heading">Apparitions</h2></div>
+              <p>Faire entrer les contenus au bon moment.</p>
+            </header>
+            <article id="reveal" class="story-card nz-panel" data-story="reveal" aria-labelledby="reveal-title">
+              <div class="story-heading">
+                <div><h3 id="reveal-title">Reveal</h3><p>Les blocs montent de 18 px en fondu, avec un léger décalage.</p></div>
+                <div class="nz-control-row"><button class="nz-button nz-button-secondary nz-control-sm" type="button" data-replay="reveal"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#refresh-cw"></use></svg>Rejouer</button><code class="selector-chip">.nz-reveal-group</code></div>
+              </div>
+              <div class="story-preview motion-preview " data-preview="reveal" aria-label="Aperçu : Apparition au scroll"></div>
+              <p class="state-note"><strong>JavaScript</strong> <code>nicolabzMotion.reveal()</code> anime aussi les éléments <code>.nz-reveal</code> isolés.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="reveal">
+                <p class="nz-reveal">Un élément seul, puis un groupe en cascade.</p>
+                <div class="nz-reveal-group motion-cards">
+                  <div class="nz-panel"><span class="nz-icon-badge nz-tone-1"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#wallet"></use></svg></span><strong>Budget</strong><p>Suivre ses dépenses du mois.</p></div>
+                  <div class="nz-panel"><span class="nz-icon-badge nz-tone-4"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#calendar"></use></svg></span><strong>Calendrier</strong><p>Voir les échéances à venir.</p></div>
+                  <div class="nz-panel"><span class="nz-icon-badge nz-tone-6"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg></span><strong>Favoris</strong><p>Retrouver ce qui compte.</p></div>
+                </div>
+              </template>
+            </article>
+            <article id="title-reveal" class="story-card nz-panel" data-story="title-reveal" aria-labelledby="title-reveal-title">
+              <div class="story-heading">
+                <div><h3 id="title-reveal-title">Title Reveal</h3><p>Le titre arrive mot par mot, ou ligne par ligne.</p></div>
+                <div class="nz-control-row"><button class="nz-button nz-button-secondary nz-control-sm" type="button" data-replay="title-reveal"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#refresh-cw"></use></svg>Rejouer</button><code class="selector-chip">.nz-title-reveal</code></div>
+              </div>
+              <div class="story-preview motion-preview " data-preview="title-reveal" aria-label="Aperçu : Titre révélé"></div>
+              <p class="state-note"><strong>JavaScript</strong> <code>nicolabzMotion.revealTitle(titre, { by: "word" })</code> ou <code>"line"</code></p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="title-reveal">
+                <h2 class="nz-title-reveal motion-title">Un budget clair, des projets qui avancent.</h2>
+              </template>
+            </article>
+            <article id="data-reveal" class="story-card nz-panel" data-story="data-reveal" aria-labelledby="data-reveal-title">
+              <div class="story-heading">
+                <div><h3 id="data-reveal-title">Data Reveal</h3><p>Le chiffre défile et les barres poussent quand elles deviennent visibles.</p></div>
+                <div class="nz-control-row"><button class="nz-button nz-button-secondary nz-control-sm" type="button" data-replay="data-reveal"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#refresh-cw"></use></svg>Rejouer</button><code class="selector-chip">.nz-reveal-bars</code></div>
+              </div>
+              <div class="story-preview motion-preview motion-stack" data-preview="data-reveal" aria-label="Aperçu : Données animées"></div>
+              <p class="state-note"><strong>JavaScript</strong> <code>nicolabzMotion.countUp(chiffre)</code> et <code>nicolabzMotion.reveal()</code></p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="data-reveal">
+                <p class="motion-number"><span data-value="1340">1 340</span> €</p>
+                <ul class="nz-bar-chart nz-reveal-bars" aria-label="Dépenses sur huit mois">
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 62%" aria-label="Mois 1 : 620 €">1</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 48%" aria-label="Mois 2 : 480 €">2</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 71%" aria-label="Mois 3 : 710 €">3</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 55%" aria-label="Mois 4 : 550 €">4</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 80%" aria-label="Mois 5 : 800 €">5</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 66%" aria-label="Mois 6 : 660 €">6</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 92%" aria-label="Mois 7 : 920 €">7</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 58%" aria-label="Mois 8 : 580 €">8</button></li>
+                </ul>
+              </template>
+            </article>
+          </section>
+
+          <section id="interactions" class="category-section" aria-labelledby="interactions-heading">
+            <header class="category-heading">
+              <div><p class="eyebrow">02 / INTERACTIONS</p><h2 id="interactions-heading">Micro-interactions</h2></div>
+              <p>Répondre au survol, au clic et au toucher.</p>
+            </header>
+            <article id="halo" class="story-card nz-panel" data-story="halo" aria-labelledby="halo-title">
+              <div class="story-heading">
+                <div><h3 id="halo-title">Halo</h3><p>Une lueur suit le curseur sur la carte et sa bordure, ou le doigt sur mobile.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">.nz-halo</code></div>
+              </div>
+              <div class="story-preview motion-preview " data-preview="halo" aria-label="Aperçu : Halo au curseur"></div>
+              <p class="state-note"><strong>JavaScript</strong> <code>nicolabzMotion.halo()</code> <span aria-hidden="true">/</span> <strong>Variante</strong> Bordure seule</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="halo">
+                <div class="motion-cards">
+                  <div class="nz-panel nz-halo"><strong>Lueur et bordure</strong><p>Survole ou touche cette carte.</p></div>
+                  <div class="nz-panel nz-halo nz-tone-3"><strong>Avec une teinte</strong><p>Couleur choisie avec nz-tone-3.</p></div>
+                  <div class="nz-panel nz-halo nz-halo-border"><strong>Bordure seule</strong><p>Une version plus discrète.</p></div>
+                </div>
+              </template>
+            </article>
+            <article id="press-lift" class="story-card nz-panel" data-story="press-lift" aria-labelledby="press-lift-title">
+              <div class="story-heading">
+                <div><h3 id="press-lift-title">Press &amp; Lift</h3><p>Le bouton s’enfonce au clic, la carte se soulève au survol.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">.nz-press</code></div>
+              </div>
+              <div class="story-preview motion-preview " data-preview="press-lift" aria-label="Aperçu : Clic et survol"></div>
+              <p class="state-note"><strong>JavaScript</strong> Aucun, CSS seul</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="press-lift">
+                <button type="button" class="nz-button nz-button-primary nz-press">Appuie ici</button>
+                <a class="nz-panel nz-lift motion-link" href="#press-lift"><strong>Carte cliquable</strong><p>Elle se soulève au survol.</p></a>
+              </template>
+            </article>
+            <article id="icon-swap" class="story-card nz-panel" data-story="icon-swap" aria-labelledby="icon-swap-title">
+              <div class="story-heading">
+                <div><h3 id="icon-swap-title">Icon Swap</h3><p>Passer d’une icône à l’autre selon l’état du bouton.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">.nz-icon-swap</code></div>
+              </div>
+              <div class="story-preview motion-preview " data-preview="icon-swap" aria-label="Aperçu : Icône qui se transforme"></div>
+              <p class="state-note"><strong>États</strong> <code>aria-expanded</code> · <code>aria-pressed</code> · <code>data-state="done"</code></p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="icon-swap">
+                <button type="button" class="nz-button nz-button-secondary nz-icon-button" aria-label="Menu" aria-expanded="false" data-demo-menu>
+                  <span class="nz-icon-swap"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#menu"></use></svg><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#x"></use></svg></span>
+                </button>
+                <button type="button" class="nz-button nz-button-secondary" data-demo-copy>
+                  <span class="nz-icon-swap"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#copy"></use></svg><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></span><span data-copy-label aria-live="polite">Copier</span>
+                </button>
+                <button type="button" class="nz-button nz-button-secondary nz-icon-button" aria-label="Notifications" aria-pressed="false" data-demo-bell>
+                  <span class="nz-icon-swap"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#bell"></use></svg><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#circle-check"></use></svg></span>
+                </button>
+              </template>
+            </article>
+          </section>
+
+          <section id="etats" class="category-section" aria-labelledby="etats-heading">
+            <header class="category-heading">
+              <div><p class="eyebrow">03 / ÉTATS</p><h2 id="etats-heading">Transitions d’état</h2></div>
+              <p>Rendre un changement compréhensible.</p>
+            </header>
+            <article id="loading-swap" class="story-card nz-panel" data-story="loading-swap" aria-labelledby="loading-swap-title">
+              <div class="story-heading">
+                <div><h3 id="loading-swap-title">Loading Swap</h3><p>Le squelette laisse place au contenu en fondu, sans saut de page.</p></div>
+                <div class="nz-control-row"><button class="nz-button nz-button-secondary nz-control-sm" type="button" data-replay="loading-swap"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#refresh-cw"></use></svg>Recharger</button><code class="selector-chip">.nz-loading-swap</code></div>
+              </div>
+              <div class="story-preview motion-preview " data-preview="loading-swap" aria-label="Aperçu : Chargement"></div>
+              <p class="state-note"><strong>État</strong> <code>aria-busy="true"</code> pendant le chargement</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="loading-swap">
+                <div class="nz-loading-swap" aria-busy="false">
+                  <div class="motion-lines" aria-hidden="true"><span class="nz-skeleton"></span><span class="nz-skeleton"></span><span class="nz-skeleton"></span></div>
+                  <div><strong>Budget de décembre</strong><p>12 opérations, dont 8 déjà pointées.</p></div>
+                </div>
+              </template>
+            </article>
+            <article id="accordion-fluid" class="story-card nz-panel" data-story="accordion-fluid" aria-labelledby="accordion-fluid-title">
+              <div class="story-heading">
+                <div><h3 id="accordion-fluid-title">Fluid Accordion</h3><p>La hauteur s’anime à l’ouverture et à la fermeture.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">.nz-accordion-fluid</code></div>
+              </div>
+              <div class="story-preview motion-preview " data-preview="accordion-fluid" aria-label="Aperçu : Accordéon fluide"></div>
+              <p class="state-note"><strong>JavaScript</strong> Aucun, CSS seul. Ouverture immédiate dans les navigateurs plus anciens.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="accordion-fluid">
+                <details class="nz-accordion nz-accordion-fluid">
+                  <summary>Comment sont calculés les seuils ?</summary>
+                  <div>Le solde passe à l’orange sous le premier seuil, puis au vert à partir du second. Entre les deux, il reste neutre.</div>
+                </details>
+              </template>
+            </article>
+            <article id="form-feedback" class="story-card nz-panel" data-story="form-feedback" aria-labelledby="form-feedback-title">
+              <div class="story-heading">
+                <div><h3 id="form-feedback-title">Form Feedback</h3><p>Le champ tremble en cas d’erreur, une coche se dessine en cas de succès.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">.nz-check-draw</code></div>
+              </div>
+              <div class="story-preview motion-preview motion-stack" data-preview="form-feedback" aria-label="Aperçu : Validation de formulaire"></div>
+              <p class="state-note"><strong>JavaScript</strong> <code>nicolabzMotion.play(champ, "nz-shake")</code> ou <code>"nz-pop"</code></p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="form-feedback">
+                <form class="nz-form-panel" novalidate data-demo-validation>
+                  <label class="nz-field-label" for="motion-email">Adresse e-mail</label>
+                  <input id="motion-email" name="email" type="email" required placeholder="nom@exemple.fr" aria-describedby="motion-email-status">
+                  <button type="submit" class="nz-button nz-button-primary nz-press">Valider</button>
+                  <p id="motion-email-status" class="motion-status" role="status"></p>
+                </form>
+                <template data-demo-success><svg class="nz-check-draw" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></template>
+              </template>
+            </article>
+          </section>
+
+          <section id="waouh" class="category-section" aria-labelledby="waouh-heading">
+            <header class="category-heading">
+              <div><p class="eyebrow">04 / EFFET WAOUH</p><h2 id="waouh-heading">Moments forts</h2></div>
+              <p>Une ou deux par page, pas plus.</p>
+            </header>
+            <article id="shared-transition" class="story-card nz-panel" data-story="shared-transition" aria-labelledby="shared-transition-title">
+              <div class="story-heading">
+                <div><h3 id="shared-transition-title">Shared Transition</h3><p>La vignette cliquée s’agrandit pour devenir la page de détail.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">view-transition-name</code></div>
+              </div>
+              <div class="story-preview motion-preview motion-stack" data-preview="shared-transition" aria-label="Aperçu : Transition partagée"></div>
+              <p class="state-note"><strong>JavaScript</strong> <code>nicolabzMotion.transition(() =&gt; afficherDetail())</code>. Changement immédiat si le navigateur ne la prend pas en charge.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="shared-transition">
+                <div data-demo-shared>
+                  <div class="motion-cards" data-shared-list>
+                    <button type="button" class="nz-panel nz-press motion-thumb" data-shared-item="Budget" data-shared-text="Suivre ses dépenses du mois."><span class="motion-tile nz-tone-1"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#wallet"></use></svg></span><strong>Budget</strong></button>
+                    <button type="button" class="nz-panel nz-press motion-thumb" data-shared-item="Calendrier" data-shared-text="Voir les échéances à venir."><span class="motion-tile nz-tone-4"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#calendar"></use></svg></span><strong>Calendrier</strong></button>
+                    <button type="button" class="nz-panel nz-press motion-thumb" data-shared-item="Favoris" data-shared-text="Retrouver ce qui compte."><span class="motion-tile nz-tone-6"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg></span><strong>Favoris</strong></button>
+                  </div>
+                  <div class="motion-detail" data-shared-detail hidden>
+                    <span class="motion-tile"></span>
+                    <h4 tabindex="-1"></h4>
+                    <p></p>
+                    <button type="button" class="nz-button nz-button-secondary" data-shared-back><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#arrow-left"></use></svg>Retour</button>
+                  </div>
+                </div>
+              </template>
+            </article>
+            <article id="pinned" class="story-card nz-panel" data-story="pinned" aria-labelledby="pinned-title">
+              <div class="story-heading">
+                <div><h3 id="pinned-title">Pinned Section</h3><p>Le visuel reste fixe et change pendant que le texte défile.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">.nz-pinned</code></div>
+              </div>
+              <div class="story-preview motion-preview motion-stack" data-preview="pinned" aria-label="Aperçu : Section épinglée"></div>
+              <p class="state-note"><strong>JavaScript</strong> <code>nicolabzMotion.pinned(section)</code>. Émet <code>nz-step-change</code>.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="pinned">
+                <section class="nz-pinned" aria-label="Le mois en trois étapes">
+                  <div class="nz-pinned-visual">
+                    <div class="nz-pinned-frame">
+                      <div class="nz-scene">
+                        <svg class="nz-scene-art" aria-hidden="true"><use href="../src/illustrations/landscape.svg#landscape"></use></svg>
+                        <p class="nz-scene-label">Reste disponible</p>
+                        <p class="nz-scene-value">2 700 €</p>
+                        <span class="nz-scene-level" data-level="neutral"><span class="nz-dot" aria-hidden="true"></span>Début de mois</span>
+                      </div>
+                    </div>
+                    <div class="nz-pinned-frame">
+                      <div class="nz-scene">
+                        <svg class="nz-scene-art" aria-hidden="true"><use href="../src/illustrations/landscape.svg#landscape"></use></svg>
+                        <p class="nz-scene-label">Reste disponible</p>
+                        <p class="nz-scene-value">42 €</p>
+                        <span class="nz-scene-level" data-level="warning"><span class="nz-dot" aria-hidden="true"></span>Vigilance</span>
+                      </div>
+                    </div>
+                    <div class="nz-pinned-frame">
+                      <div class="nz-scene">
+                        <svg class="nz-scene-art" aria-hidden="true"><use href="../src/illustrations/landscape.svg#landscape"></use></svg>
+                        <p class="nz-scene-label">Reste disponible</p>
+                        <p class="nz-scene-value">1 340 €</p>
+                        <span class="nz-scene-level" data-level="positive"><span class="nz-dot" aria-hidden="true"></span>Confortable</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="nz-pinned-steps">
+                    <div class="nz-pinned-step"><h4>1. Le salaire arrive</h4><p>Le mois démarre avec tous les revenus.</p></div>
+                    <div class="nz-pinned-step"><h4>2. Les charges tombent</h4><p>Le solde baisse et passe en vigilance.</p></div>
+                    <div class="nz-pinned-step"><h4>3. Le budget s’ajuste</h4><p>Les dépenses sont réparties, le solde remonte.</p></div>
+                  </div>
+                </section>
+              </template>
+            </article>
+            <article id="aurora" class="story-card nz-panel" data-story="aurora" aria-labelledby="aurora-title">
+              <div class="story-heading">
+                <div><h3 id="aurora-title">Aurora</h3><p>Un dégradé très lent, derrière un titre d’accueil.</p></div>
+                <div class="nz-control-row"><code class="selector-chip">.nz-aurora</code></div>
+              </div>
+              <div class="story-preview motion-preview motion-stack" data-preview="aurora" aria-label="Aperçu : Fond dégradé animé"></div>
+              <p class="state-note"><strong>État</strong> <code>data-paused</code>. Prévoir un bouton pause, car le mouvement est continu.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="aurora">
+                <section class="nz-aurora motion-hero" data-demo-aurora>
+                  <h4>Bienvenue</h4>
+                  <p>Un fond vivant, sans gêner la lecture.</p>
+                  <button type="button" class="nz-button nz-button-secondary" data-aurora-toggle aria-pressed="false">Mettre en pause</button>
+                </section>
+              </template>
+            </article>
+          </section>
+
+          <footer class="gallery-footer">
+            <span>© nicolabz.dev</span>
+            <span><a href="index.html">Bibliothèque de composants</a></span>
+          </footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

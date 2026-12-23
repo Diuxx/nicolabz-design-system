@@ -11,6 +11,9 @@ const demoHtml = fs.readFileSync(path.join(root, "demo/index.html"), "utf8");
 const catalog = require("../tokens/components.json");
 const layoutDemos = ["app-shell.html", "page-patterns.html"].map((name) => fs.readFileSync(path.join(root, "demo", name), "utf8")).join("\n");
 
+const motionDemo = fs.readFileSync(path.join(root, "demo/animations.html"), "utf8");
+const demoBySource = { "src/styles/layout.css": layoutDemos, "src/styles/motion.css": motionDemo };
+
 const aliases = ["button", "button-primary", "button-secondary", "panel", "panel-muted", "badge", "badge-success", "tag", "form-panel", "nav-list"];
 
 test("les classes publiques sont préfixées et leurs anciens alias restent fonctionnels", () => {
@@ -20,7 +23,7 @@ test("les classes publiques sont préfixées et leurs anciens alias restent fonc
   }
   for (const component of catalog.components) {
     assert.ok(component.selector.startsWith(".nz-"));
-    assert.ok((component.source === "src/styles/layout.css" ? layoutDemos : demoHtml).includes(component.selector.slice(1)));
+    assert.ok((demoBySource[component.source] || demoHtml).includes(component.selector.slice(1)));
   }
 });
 

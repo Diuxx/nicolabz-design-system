@@ -1,7 +1,7 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "name": "nicolabz-ui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "theme": "forest",
   "layers": {
     "base": 0,
@@ -32,5 +32,13 @@
     "8": "32px",
     "12": "48px",
     "16": "64px"
+  },
+  "motion": {
+    "durationFast": "150ms",
+    "durationBase": "250ms",
+    "durationSlow": "500ms",
+    "easeStandard": "cubic-bezier(0.2, 0, 0, 1)",
+    "easeEnter": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "easeEmphasized": "cubic-bezier(0.34, 1.56, 0.64, 1)"
   }
 }

@@ -17,7 +17,7 @@ npm install "github:Diuxx/nicolabz-design-system#REF"
 Replace `REF` with a verified tag or commit SHA. The package exports
 `theme.css`, `themes.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
 `icons.svg`, `landscape.svg`, `theme.js`, `components.js`, `controls.js`,
-`calendar.js`, `month-picker.js`, and `layout.css`.
+`calendar.js`, `month-picker.js`, `motion.css`, `motion.js`, and `layout.css`.
 
 ## CSS and Theme
 
@@ -502,6 +502,37 @@ Add `.nz-scene-compact` for previews inside a panel. Optional parts are
 Opt-in variants: `.nz-segmented-surface`, `.nz-progress-slim`,
 `.nz-accordion-plain`, `.nz-dialog-sheet` (a bottom sheet at 590px and below)
 and `.nz-top-nav-icons`.
+
+### Animations
+
+Animations are opt-in. Load `motion.css` after `components.css`, and `motion.js`
+for scroll and pointer effects. The [animation gallery](../demo/animations.html)
+shows each one with its markup.
+
+```js
+const motion = window.nicolabzMotion;
+motion.reveal();                         // .nz-reveal, .nz-reveal-group, .nz-reveal-bars
+motion.revealTitle(title, { by: "word" });
+motion.halo();                           // .nz-halo
+motion.pinned(section);                  // .nz-pinned
+motion.countUp(element, { to: 1340 });   // or a data-value attribute
+motion.play(field, "nz-shake");          // or "nz-pop"
+await motion.transition(() => showDetail());
+```
+
+`reveal`, `revealTitle`, `halo`, `pinned` and `countUp` return a cleanup function;
+call it when unmounting. `.nz-press`, `.nz-lift`, `.nz-icon-swap`,
+`.nz-accordion-fluid`, `.nz-loading-swap` and `.nz-check-draw` need no script.
+
+- Durations: `--duration-fast` (hover and press), `--duration-base` (components)
+  and `--duration-slow` (entrances). Easings: `--ease-standard`, `--ease-enter`
+  and `--ease-emphasized`. Change them under `motion` in `tokens/palette.json`.
+- With `prefers-reduced-motion`, content appears in its final state.
+- Use one or two of title reveal, pinned section, shared transition and aurora
+  per page. Aurora moves continuously, so give users a pause control.
+- For a shared transition, give the same unique `view-transition-name` to the
+  thumbnail before the update and to the detail after it. Browsers without View
+  Transitions apply the update immediately.
 
 ### Tabs and disclosure controls
 
