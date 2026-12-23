@@ -307,9 +307,15 @@ html { scroll-behavior: smooth; }
   background: var(--color-background);
 }
 
-.story-preview[data-preview="calendar"] {
+.story-preview[data-preview="calendar"],
+.story-preview[data-preview="month-picker"] {
   flex-direction: column;
   align-items: flex-start;
+}
+
+/* Keep room for the open month panel. */
+.story-preview[data-preview="month-picker"] {
+  min-height: 360px;
 }
 
 .progress-example {

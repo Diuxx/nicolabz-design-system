@@ -110,6 +110,35 @@
   calendar.addEventListener("nz-calendar-change", (event) => {
     document.querySelector("#demo-calendar-result").textContent = "Date sélectionnée : " + event.detail.value;
   });
+  const monthPicker = document.querySelector("#demo-month-picker");
+  window.nicolabzMonthPicker.initializeMonthPicker(monthPicker);
+  monthPicker.addEventListener("nz-month-change", (event) => {
+    document.querySelector("#demo-month-result").textContent = "Mois sélectionné : " + event.detail.value;
+  });
+  for (const toggle of document.querySelectorAll("[data-demo-check]")) {
+    toggle.addEventListener("click", () => toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true")));
+  }
+  const scene = document.querySelector("[data-demo-scene]");
+  function describeLevel(amount) {
+    if (amount < 0) return ["negative", "Déficit"];
+    if (amount <= 50) return ["warning", "Vigilance"];
+    return amount < 100 ? ["neutral", "Neutre"] : ["positive", "Confortable"];
+  }
+  scene.querySelector("input").addEventListener("input", (event) => {
+    const [level, label] = describeLevel(Number(event.target.value));
+    scene.querySelector("[data-scene-value]").textContent = `${event.target.value} €`;
+    scene.querySelector("[data-level]").dataset.level = level;
+    scene.querySelector("[data-scene-level]").textContent = label;
+  });
+  const bars = document.querySelectorAll("[data-demo-bar]");
+  for (const bar of bars) {
+    bar.addEventListener("click", () => {
+      for (const item of bars) item.setAttribute("aria-pressed", String(item === bar));
+      document.querySelector("[data-bar-result]").textContent = bar.getAttribute("aria-label");
+    });
+  }
+  const sheet = document.querySelector("#demo-sheet");
+  document.querySelector("[data-open-sheet]").addEventListener("click", () => sheet.showModal());
   for (const row of document.querySelectorAll("[data-demo-row-toggle]")) {
     row.addEventListener("click", () => {
       const selected = row.getAttribute("aria-pressed") !== "true";

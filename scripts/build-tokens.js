@@ -7,7 +7,10 @@ const cssPath = path.join(root, "src", "styles", "theme.css");
 const colorNames = [
   "background", "surface", "surfaceMuted", "text", "textSecondary", "border", "controlBorder",
   "accent", "accentContrast", "button", "buttonText", "success", "successSurface",
-  "warning", "warningSurface", "info", "infoSurface", "errorSurface", "focus", "error"
+  "warning", "warningSurface", "info", "infoSurface", "errorSurface", "focus", "error",
+  "data1", "data2", "data3", "data4", "data5", "data6", "data7", "data8",
+  "sceneBackground", "sceneText", "sceneTextSecondary", "sceneAccent",
+  "levelNegative", "levelWarning", "levelNeutral", "levelPositive"
 ];
 const artNames = ["lavender", "blue", "peach", "mint"];
 const artDimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;

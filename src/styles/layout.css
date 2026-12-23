@@ -120,6 +120,11 @@
   font-weight: 700;
 }
 
+/* Optional icon-and-label navigation with a soft current-page state. */
+.nz-top-nav-icons .nz-nav-link { gap: 7px; }
+.nz-top-nav-icons .nz-nav-link > .nz-icon { display: block; }
+.nz-top-nav-icons .nz-nav-link[aria-current="page"] { background: var(--color-success-surface); color: var(--color-accent); }
+
 .nz-header-actions {
   display: flex;
   align-items: center;

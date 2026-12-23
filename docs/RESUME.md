@@ -27,6 +27,11 @@ component gallery.
 - `src/controls.js` exposes `window.nicolabzControls` for explicitly mounted
   steppers, comboboxes, drop zones and image pickers. Each returns a destroy
   method to release event listeners and local previews.
+- `src/month-picker.js` exposes `window.nicolabzMonthPicker` for ISO month
+  navigation and emits `nz-month-change`.
+- `src/illustrations/landscape.svg` is the scene card artwork. Alpha masks blend
+  it into the card background; `--color-scene-*`, `--color-level-*` and
+  `--color-data*` tokens color scenes, levels and data series.
 - `demo/index.html` and `demo/demo.css` organize the gallery. Templates provide
   both previews and copyable examples; `demo/demo.js` renders them and handles
   local interactions.

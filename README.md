@@ -9,6 +9,7 @@ across applications, with a Minimalist Monochrome / Soft Spectrum visual style.
 - Reusable, accessible CSS components with compact controls and touch-friendly
   targets, plus a curated Lucide SVG icon sprite.
 - Framework-independent HTML and CSS with no runtime dependencies.
+- Illustrated key-figure cards, lightweight charts and month navigation.
 - Pécule-inspired application shell and responsive page patterns.
 
 ## Quick Start

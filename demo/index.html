@@ -11,6 +11,7 @@
     <script src="../src/components.js" defer></script>
     <script src="../src/controls.js" defer></script>
     <script src="../src/calendar.js" defer></script>
+    <script src="../src/month-picker.js" defer></script>
     <link rel="stylesheet" href="../src/styles/theme.css" />
     <link rel="stylesheet" href="../src/styles/typography.css" />
     <link rel="stylesheet" href="../src/styles/components.css" />
@@ -42,6 +43,8 @@
             <li><a href="#buttons">Boutons</a></li>
             <li><a href="#icon-buttons">Boutons icônes</a></li>
             <li><a href="#list-rows">Lignes interactives</a></li>
+            <li><a href="#row-list">Liste de lignes</a></li>
+            <li><a href="#check-toggles">Pointage</a></li>
           </ul>
           <p class="sidebar-heading">FORMULAIRES</p>
           <ul class="nz-nav-list gallery-nav">
@@ -55,14 +58,20 @@
             <li><a href="#radio-buttons">Boutons radio</a></li>
             <li><a href="#segmented-control">Contrôle segmenté</a></li>
             <li><a href="#calendar">Calendrier</a></li>
+            <li><a href="#month-picker">Sélecteur de mois</a></li>
+            <li><a href="#icon-picker">Sélecteur d’icône</a></li>
+            <li><a href="#range">Curseur</a></li>
           </ul>
           <p class="sidebar-heading">CONTENEURS</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#panels">Panneaux</a></li>
+            <li><a href="#scene">Carte illustrée</a></li>
+            <li><a href="#service-row">Service connecté</a></li>
           </ul>
           <p class="sidebar-heading">INDICATEURS &amp; RETOURS</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#badges-tags">Badges et tags</a></li>
+            <li><a href="#icon-badges">Pastilles d’icône</a></li>
             <li><a href="#progress-bars">Barres de progression</a></li>
             <li><a href="#alerts">Alertes</a></li>
             <li><a href="#dialogs">Dialogues</a></li>
@@ -82,6 +91,10 @@
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#tables">Tableaux</a></li>
             <li><a href="#pagination">Pagination</a></li>
+            <li><a href="#summary-list">Liste de valeurs</a></li>
+            <li><a href="#legend">Légende</a></li>
+            <li><a href="#ring">Graphique en anneau</a></li>
+            <li><a href="#bar-chart">Graphique en barres</a></li>
           </ul>
           <p class="sidebar-heading">ICÔNES</p>
           <ul class="nz-nav-list gallery-nav">
@@ -217,6 +230,82 @@
                   <button type="button" class="nz-button nz-button-secondary nz-icon-button" data-demo-favorite aria-label="Favori" aria-pressed="false"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg></button>
                 </div>
                 <span role="status" data-row-status></span>
+              </template>
+            </article>
+            <article id="row-list" class="story-card nz-panel" data-story="row-list" aria-labelledby="row-list-title">
+              <div class="story-heading">
+                <div><h3 id="row-list-title">Row List</h3><p>Lignes à plat séparées par un filet, avec pastille, montant et action secondaire.</p></div>
+                <code class="selector-chip">.nz-row-list</code>
+              </div>
+              <div class="story-preview" data-preview="row-list" aria-label="Aperçu : Row List"></div>
+              <p class="state-note"><strong>Composition</strong> List Row · Icon Badge · Check Toggle</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="row-list">
+                <ul class="nz-row-list">
+                  <li class="nz-row-actions">
+                    <button type="button" class="nz-button nz-list-row nz-list-row-detail">
+                      <span class="nz-icon-badge nz-tone-3"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shopping-basket"></use></svg></span>
+                      <span class="nz-row-copy"><strong>Courses du marché</strong><small>22 déc. · Alimentation</small></span>
+                      <strong class="nz-row-amount">− 52,40 €</strong>
+                    </button>
+                    <button type="button" class="nz-check-toggle" data-demo-check aria-label="Pointer Courses du marché" aria-pressed="false"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button>
+                  </li>
+                  <li class="nz-row-actions">
+                    <button type="button" class="nz-button nz-list-row nz-list-row-detail">
+                      <span class="nz-icon-badge nz-tone-4"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#train-front"></use></svg></span>
+                      <span class="nz-row-copy"><strong>Pass transport</strong><small>15 déc. · Transport</small></span>
+                      <strong class="nz-row-amount">− 46 €</strong>
+                    </button>
+                    <button type="button" class="nz-check-toggle" data-demo-check aria-label="Pointer Pass transport" aria-pressed="true"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button>
+                  </li>
+                  <li class="nz-row-actions">
+                    <button type="button" class="nz-button nz-list-row nz-list-row-detail">
+                      <span class="nz-icon-badge nz-tone-1"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#briefcase-business"></use></svg></span>
+                      <span class="nz-row-copy"><strong>Salaire</strong><small>1 déc. · Revenus</small></span>
+                      <strong class="nz-row-amount nz-row-amount-positive">+ 2 700 €</strong>
+                    </button>
+                    <button type="button" class="nz-check-toggle" data-demo-check aria-label="Pointer Salaire" aria-pressed="true"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button>
+                  </li>
+                </ul>
+                <ul class="nz-row-list">
+                  <li>
+                    <button type="button" class="nz-button nz-list-row nz-list-row-detail">
+                      <span class="nz-icon-badge nz-tone-1"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#house"></use></svg></span>
+                      <span class="nz-row-copy">Logement</span>
+                      <span class="nz-row-meta">2 opérations</span>
+                      <svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-right"></use></svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="nz-button nz-list-row nz-list-row-detail">
+                      <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#download"></use></svg>
+                      <span class="nz-row-copy"><strong>Exporter</strong><small>Sauvegarde JSON ou tableau Excel</small></span>
+                      <svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-right"></use></svg>
+                    </button>
+                  </li>
+                </ul>
+              </template>
+            </article>
+            <article id="check-toggles" class="story-card nz-panel" data-story="check-toggles" aria-labelledby="check-toggles-title">
+              <div class="story-heading">
+                <div><h3 id="check-toggles-title">Check Toggle</h3><p>Bouton rond pour pointer ou dépointer un élément.</p></div>
+                <code class="selector-chip">.nz-check-toggle</code>
+              </div>
+              <div class="story-preview" data-preview="check-toggles" aria-label="Aperçu : Check Toggle"></div>
+              <p class="state-note"><strong>États</strong> Non pointé · Pointé (<code>aria-pressed</code>) · Focus clavier · Désactivé</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="check-toggles">
+                <button type="button" class="nz-check-toggle" data-demo-check aria-label="Pointer Électricité" aria-pressed="false"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button>
+                <button type="button" class="nz-check-toggle" data-demo-check aria-label="Pointer Loyer" aria-pressed="true"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button>
+                <button type="button" class="nz-check-toggle" aria-label="Pointer Internet" aria-pressed="false" disabled><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button>
               </template>
             </article>
           </section>
@@ -458,6 +547,11 @@
                   <label><input type="radio" name="content" value="folder"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#folder"></use></svg>Dossiers<small>6</small></span></label>
                   <label><input type="radio" name="content" value="heart"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg>Favoris<small>3</small></span></label>
                 </fieldset>
+                <fieldset class="nz-segmented-control nz-segmented-surface">
+                  <legend class="nz-segmented-legend">Liste à modifier</legend>
+                  <label><input type="radio" name="demo-list" value="expenses" checked><span>Dépenses <span class="nz-count">10</span></span></label>
+                  <label><input type="radio" name="demo-list" value="income"><span>Revenus <span class="nz-count">7</span></span></label>
+                </fieldset>
               </template>
             </article>
             <article id="calendar" class="story-card nz-panel" data-story="calendar" aria-labelledby="calendar-title">
@@ -477,6 +571,70 @@
                 <p id="demo-calendar-result" role="status">Aucune date sélectionnée.</p>
               </template>
               <p class="state-note">Charger <code>calendar.js</code>, puis appeler <code>window.nicolabzCalendar.initializeCalendar(element)</code>. Écouter <code>nz-calendar-change</code> pour récupérer la date ISO.</p>
+            </article>
+            <article id="month-picker" class="story-card nz-panel" data-story="month-picker" aria-labelledby="month-picker-title">
+              <div class="story-heading">
+                <div><h3 id="month-picker-title">Month Picker</h3><p>Passer d’un mois à l’autre, ou choisir directement un mois ou une année.</p></div>
+                <code class="selector-chip">.nz-month-picker</code>
+              </div>
+              <div class="story-preview" data-preview="month-picker" aria-label="Aperçu : Month Picker"></div>
+              <p class="state-note">Charger <code>month-picker.js</code>, puis appeler <code>window.nicolabzMonthPicker.initializeMonthPicker(element)</code>. Écouter <code>nz-month-change</code> pour récupérer le mois ISO.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="month-picker">
+                <div class="nz-month-picker" id="demo-month-picker"></div>
+                <p id="demo-month-result" role="status">Aucun changement de mois.</p>
+              </template>
+            </article>
+            <article id="icon-picker" class="story-card nz-panel" data-story="icon-picker" aria-labelledby="icon-picker-title">
+              <div class="story-heading">
+                <div><h3 id="icon-picker-title">Icon Picker</h3><p>Choisir une icône parmi une grille, sans JavaScript.</p></div>
+                <code class="selector-chip">.nz-icon-picker</code>
+              </div>
+              <div class="story-preview" data-preview="icon-picker" aria-label="Aperçu : Icon Picker"></div>
+              <p class="state-note"><strong>États</strong> Normal · Sélectionné · Focus clavier · Désactivé</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="icon-picker">
+                <fieldset class="nz-icon-picker">
+                  <legend>Icône</legend>
+                  <label><input type="radio" name="category-icon" value="house" aria-label="Maison" checked><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#house"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="shopping-basket" aria-label="Panier"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shopping-basket"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="train-front" aria-label="Train"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#train-front"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="headphones" aria-label="Casque"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#headphones"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="zap" aria-label="Éclair"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#zap"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="heart" aria-label="Cœur"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="receipt" aria-label="Reçu"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#receipt"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="wallet" aria-label="Portefeuille"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#wallet"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="gift" aria-label="Cadeau"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#gift"></use></svg></span></label>
+                  <label><input type="radio" name="category-icon" value="coffee" aria-label="Café"><span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#coffee"></use></svg></span></label>
+                </fieldset>
+              </template>
+            </article>
+            <article id="range" class="story-card nz-panel" data-story="range" aria-labelledby="range-title">
+              <div class="story-heading">
+                <div><h3 id="range-title">Range</h3><p>Curseur natif pour tester ou régler une valeur.</p></div>
+                <code class="selector-chip">.nz-range</code>
+              </div>
+              <div class="story-preview" data-preview="range" aria-label="Aperçu : Range"></div>
+              <p class="state-note"><strong>États</strong> Normal · Focus clavier · Désactivé</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="range">
+                <div class="nz-form-panel">
+                  <label class="nz-field-label" for="demo-range">Montant à tester</label>
+                  <input class="nz-range" id="demo-range" type="range" min="-50" max="200" value="120">
+                </div>
+              </template>
             </article>
           </section>
 
@@ -500,6 +658,59 @@
               <template data-example="containers">
                 <div class="nz-panel">Surface standard</div>
                 <div class="nz-panel nz-panel-muted">Surface atténuée</div>
+              </template>
+            </article>
+            <article id="scene" class="story-card nz-panel" data-story="scene" aria-labelledby="scene-title">
+              <div class="story-heading">
+                <div><h3 id="scene-title">Scene Card</h3><p>Carte illustrée pour mettre en avant un chiffre clé.</p></div>
+                <code class="selector-chip">.nz-scene</code>
+              </div>
+              <div class="story-preview" data-preview="scene" aria-label="Aperçu : Scene Card"></div>
+              <p class="state-note"><strong>Variantes</strong> Default · Compact. L’illustration <code>landscape.svg</code> est décorative et identique dans les deux thèmes.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="scene">
+                <section class="nz-scene" aria-label="Reste disponible">
+                  <img class="nz-scene-art" src="../src/illustrations/landscape.svg" alt="">
+                  <button type="button" class="nz-button nz-button-ghost nz-icon-button nz-scene-action" aria-label="Masquer les montants"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#eye"></use></svg></button>
+                  <p class="nz-scene-label">Reste disponible en fin de mois</p>
+                  <p class="nz-scene-value">1 340,80 €</p>
+                  <dl class="nz-scene-metrics">
+                    <div><dt>Revenus</dt><dd>2 700 €</dd></div>
+                    <div><dt>Dépenses</dt><dd>1 009,20 €</dd></div>
+                    <div><dt>Épargne</dt><dd>350 €</dd></div>
+                  </dl>
+                </section>
+                <section class="nz-scene nz-scene-compact" aria-label="Exemple de seuil" data-demo-scene>
+                  <img class="nz-scene-art" src="../src/illustrations/landscape.svg" alt="">
+                  <p class="nz-scene-label">Exemple de reste disponible</p>
+                  <p class="nz-scene-value" data-scene-value>120 €</p>
+                  <span class="nz-scene-level" data-level="positive"><span class="nz-dot" aria-hidden="true"></span><span data-scene-level>Confortable</span></span>
+                  <input class="nz-range" type="range" min="-50" max="200" value="120" aria-label="Tester un montant">
+                </section>
+              </template>
+            </article>
+            <article id="service-row" class="story-card nz-panel" data-story="service-row" aria-labelledby="service-row-title">
+              <div class="story-heading">
+                <div><h3 id="service-row-title">Service Row</h3><p>État d’un service connecté et action associée.</p></div>
+                <code class="selector-chip">.nz-service-row</code>
+              </div>
+              <div class="story-preview" data-preview="service-row" aria-label="Aperçu : Service Row"></div>
+              <p class="state-note">Aucun état interactif : l’action est un bouton distinct.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="service-row">
+                <div class="nz-service-row">
+                  <svg class="nz-icon nz-icon-lg" aria-hidden="true"><use href="../src/icons/icons.svg#cloud"></use></svg>
+                  <span class="nz-row-copy"><strong>Google Drive</strong><small>Synchronisé il y a 5 minutes</small></span>
+                  <button type="button" class="nz-button nz-button-secondary">Gérer</button>
+                </div>
               </template>
             </article>
           </section>
@@ -531,13 +742,36 @@
                 <span class="nz-tag">Version 1.0</span>
               </template>
             </article>
+            <article id="icon-badges" class="story-card nz-panel" data-story="icon-badges" aria-labelledby="icon-badges-title">
+              <div class="story-heading">
+                <div><h3 id="icon-badges-title">Icon Badge</h3><p>Pastille d’icône colorée selon une catégorie.</p></div>
+                <code class="selector-chip">.nz-icon-badge</code>
+              </div>
+              <div class="story-preview" data-preview="icon-badges" aria-label="Aperçu : Icon Badge"></div>
+              <p class="state-note"><strong>Variantes</strong> Huit teintes, de <code>nz-tone-1</code> à <code>nz-tone-8</code>. Toujours accompagner la couleur d’un libellé.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="icon-badges">
+                <span class="nz-icon-badge nz-tone-1"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#house"></use></svg></span>
+                <span class="nz-icon-badge nz-tone-2"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#zap"></use></svg></span>
+                <span class="nz-icon-badge nz-tone-3"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shopping-basket"></use></svg></span>
+                <span class="nz-icon-badge nz-tone-4"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#train-front"></use></svg></span>
+                <span class="nz-icon-badge nz-tone-5"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#gift"></use></svg></span>
+                <span class="nz-icon-badge nz-tone-6"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#headphones"></use></svg></span>
+                <span class="nz-icon-badge nz-tone-7"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#coffee"></use></svg></span>
+                <span class="nz-icon-badge nz-tone-8"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shield-check"></use></svg></span>
+              </template>
+            </article>
             <article id="progress-bars" class="story-card nz-panel" data-story="progress" aria-labelledby="progress-title">
               <div class="story-heading">
                 <div><h3 id="progress-title">Progress</h3><p>Avancement simple ou comparaison entre réalisé et prévisionnel.</p></div>
                 <code class="selector-chip">.nz-progress</code>
               </div>
               <div class="story-preview" data-preview="progress" aria-label="Aperçu des barres de progression"></div>
-              <p class="state-note"><strong>Variantes</strong> Simple · Double segment (prévision hachurée)</p>
+              <p class="state-note"><strong>Variantes</strong> Simple · Double segment (prévision hachurée) · Fine</p>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
@@ -558,6 +792,10 @@
                     <span class="nz-progress-fill" aria-hidden="true"></span>
                   </div>
                   <div class="nz-control-row">Réalisé : 45 % · Prévisionnel : 75 % · Objectif : 100 %</div>
+                </div>
+                <div class="progress-example">
+                  <div class="nz-control-row"><label for="demo-progress-slim">Pointage du mois</label><span>8 / 12</span></div>
+                  <progress class="nz-progress nz-progress-slim" id="demo-progress-slim" value="8" max="12">8 sur 12</progress>
                 </div>
               </template>
             </article>
@@ -615,6 +853,14 @@
                   </form>
                 </dialog>
                 <p data-dialog-feedback role="status"></p>
+                <button class="nz-button nz-button-secondary" type="button" data-open-sheet>Ouvrir la feuille</button>
+                <dialog class="nz-dialog nz-dialog-sheet" aria-labelledby="demo-sheet-title" id="demo-sheet">
+                  <form method="dialog" class="nz-dialog-header">
+                    <h3 id="demo-sheet-title">Filtrer les opérations</h3>
+                    <button class="nz-button nz-button-ghost nz-icon-button" aria-label="Fermer"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#x"></use></svg></button>
+                  </form>
+                  <p>Fenêtre centrée sur grand écran, feuille ancrée en bas sur mobile.</p>
+                </dialog>
               </template>
             </article>
             <article id="toasts" class="story-card nz-panel" data-story="toasts" aria-labelledby="toasts-title">
@@ -748,6 +994,10 @@
               </details>
               <template data-example="accordions">
                 <details class="nz-accordion"><summary>Plus d'informations</summary><div>Le contenu est ouvert avec un contrôle natif.</div></details>
+                <details class="nz-accordion nz-accordion-plain">
+                  <summary>Options avancées</summary>
+                  <div>Variante sans cadre, pour l’intérieur d’un panneau.</div>
+                </details>
               </template>
             </article>
             <article id="dropdowns" class="story-card nz-panel" data-story="dropdowns" aria-labelledby="dropdowns-title">
@@ -857,6 +1107,101 @@
                 </nav>
               </template>
             </article>
+            <article id="summary-list" class="story-card nz-panel" data-story="summary-list" aria-labelledby="summary-list-title">
+              <div class="story-heading">
+                <div><h3 id="summary-list-title">Summary List</h3><p>Paires libellé et valeur alignées.</p></div>
+                <code class="selector-chip">.nz-summary-list</code>
+              </div>
+              <div class="story-preview" data-preview="summary-list" aria-label="Aperçu : Summary List"></div>
+              <p class="state-note">Liste de description native (<code>dl</code>).</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="summary-list">
+                <dl class="nz-summary-list">
+                  <div><dt>Épargne constituée</dt><dd>1 000 €</dd></div>
+                  <div><dt>Objectif</dt><dd>3 500 €</dd></div>
+                  <div><dt>Reste à atteindre</dt><dd>2 500 €</dd></div>
+                </dl>
+              </template>
+            </article>
+            <article id="legend" class="story-card nz-panel" data-story="legend" aria-labelledby="legend-title">
+              <div class="story-heading">
+                <div><h3 id="legend-title">Legend</h3><p>Légende de seuils ou de séries.</p></div>
+                <code class="selector-chip">.nz-legend</code>
+              </div>
+              <div class="story-preview" data-preview="legend" aria-label="Aperçu : Legend"></div>
+              <p class="state-note"><strong>Niveaux</strong> <code>data-level</code> : negative · warning · neutral · positive</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="legend">
+                <ul class="nz-legend">
+                  <li data-level="negative"><span class="nz-dot" aria-hidden="true"></span><strong>Déficit</strong><span>&lt; 0 €</span></li>
+                  <li data-level="warning"><span class="nz-dot" aria-hidden="true"></span><strong>Vigilance</strong><span>0 à 50 €</span></li>
+                  <li data-level="neutral"><span class="nz-dot" aria-hidden="true"></span><strong>Neutre</strong><span>&gt; 50 € et &lt; 100 €</span></li>
+                  <li data-level="positive"><span class="nz-dot" aria-hidden="true"></span><strong>Confort</strong><span>≥ 100 €</span></li>
+                </ul>
+              </template>
+            </article>
+            <article id="ring" class="story-card nz-panel" data-story="ring" aria-labelledby="ring-title">
+              <div class="story-heading">
+                <div><h3 id="ring-title">Ring Chart</h3><p>Répartition en anneau, détaillée par une liste de valeurs.</p></div>
+                <code class="selector-chip">.nz-ring</code>
+              </div>
+              <div class="story-preview" data-preview="ring" aria-label="Aperçu : Ring Chart"></div>
+              <p class="state-note">Fournir le dégradé dans <code>--nz-ring</code> et toutes les valeurs en texte.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="ring">
+                <div class="nz-ring" style="--nz-ring: conic-gradient(var(--color-data1) 0 65%, var(--color-data3) 65% 79%, var(--color-data2) 79% 90%, var(--color-data6) 90%)">
+                  <div><small>Dépenses</small><strong>1 000 €</strong></div>
+                </div>
+                <dl class="nz-summary-list">
+                  <div><dt><span class="nz-dot nz-tone-1" aria-hidden="true"></span>Logement</dt><dd>650 €</dd></div>
+                  <div><dt><span class="nz-dot nz-tone-3" aria-hidden="true"></span>Alimentation</dt><dd>140 €</dd></div>
+                  <div><dt><span class="nz-dot nz-tone-2" aria-hidden="true"></span>Abonnements</dt><dd>110 €</dd></div>
+                  <div><dt><span class="nz-dot nz-tone-6" aria-hidden="true"></span>Loisirs</dt><dd>100 €</dd></div>
+                </dl>
+              </template>
+            </article>
+            <article id="bar-chart" class="story-card nz-panel" data-story="bar-chart" aria-labelledby="bar-chart-title">
+              <div class="story-heading">
+                <div><h3 id="bar-chart-title">Bar Chart</h3><p>Comparer des périodes et en sélectionner une.</p></div>
+                <code class="selector-chip">.nz-bar-chart</code>
+              </div>
+              <div class="story-preview" data-preview="bar-chart" aria-label="Aperçu : Bar Chart"></div>
+              <p class="state-note"><strong>États</strong> Normal · Sélectionné (<code>aria-pressed</code>) · Focus clavier</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="bar-chart">
+                <ul class="nz-bar-chart" aria-label="Dépenses par mois">
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 62%" aria-label="Janvier : 620 €" aria-pressed="false" data-demo-bar>J</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 48%" aria-label="Février : 480 €" aria-pressed="false" data-demo-bar>F</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 71%" aria-label="Mars : 710 €" aria-pressed="false" data-demo-bar>M</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 55%" aria-label="Avril : 550 €" aria-pressed="false" data-demo-bar>A</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 80%" aria-label="Mai : 800 €" aria-pressed="false" data-demo-bar>M</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 66%" aria-label="Juin : 660 €" aria-pressed="false" data-demo-bar>J</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 92%" aria-label="Juillet : 920 €" aria-pressed="false" data-demo-bar>J</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 58%" aria-label="Août : 580 €" aria-pressed="false" data-demo-bar>A</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 49%" aria-label="Septembre : 490 €" aria-pressed="false" data-demo-bar>S</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 73%" aria-label="Octobre : 730 €" aria-pressed="false" data-demo-bar>O</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 64%" aria-label="Novembre : 640 €" aria-pressed="false" data-demo-bar>N</button></li>
+                  <li><button type="button" class="nz-bar" style="--nz-bar-value: 100%" aria-label="Décembre : 1000 €" aria-pressed="true" data-demo-bar>D</button></li>
+                </ul>
+                <p data-bar-result role="status">Décembre : 1000 €</p>
+              </template>
+            </article>
           </section>
 
           <section id="icons" class="category-section" aria-labelledby="icons-title">
@@ -911,6 +1256,7 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#cloud-upload"></use></svg><code>cloud-upload</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#code"></use></svg><code>code</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#code-xml"></use></svg><code>code-xml</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#coffee"></use></svg><code>coffee</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#container"></use></svg><code>container</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#copy"></use></svg><code>copy</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#cpu"></use></svg><code>cpu</code></span>
@@ -929,12 +1275,14 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#flask-conical"></use></svg><code>flask-conical</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#folder"></use></svg><code>folder</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#folder-code"></use></svg><code>folder-code</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#gift"></use></svg><code>gift</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#git-branch"></use></svg><code>git-branch</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#git-merge"></use></svg><code>git-merge</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#git-pull-request"></use></svg><code>git-pull-request</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#globe"></use></svg><code>globe</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#handshake"></use></svg><code>handshake</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#hard-drive"></use></svg><code>hard-drive</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#headphones"></use></svg><code>headphones</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg><code>heart</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#house"></use></svg><code>house</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#info"></use></svg><code>info</code></span>
@@ -965,9 +1313,11 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shield"></use></svg><code>shield</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shield-alert"></use></svg><code>shield-alert</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shield-check"></use></svg><code>shield-check</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shopping-basket"></use></svg><code>shopping-basket</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#square-pen"></use></svg><code>square-pen</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#sun"></use></svg><code>sun</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#terminal"></use></svg><code>terminal</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#train-front"></use></svg><code>train-front</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#trash-2"></use></svg><code>trash-2</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#upload"></use></svg><code>upload</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#user"></use></svg><code>user</code></span>
@@ -979,6 +1329,7 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#workflow"></use></svg><code>workflow</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#wrench"></use></svg><code>wrench</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#x"></use></svg><code>x</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#zap"></use></svg><code>zap</code></span>
                 </div>
                 <div class="icon-sizes" aria-label="Variantes de taille">
                   <span><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#circle-check"></use></svg> Small · 16 px</span>

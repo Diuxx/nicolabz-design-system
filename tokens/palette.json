@@ -1,7 +1,7 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "name": "nicolabz-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "themes": {
     "light": {
       "background": "#FAFAF8",
@@ -31,7 +31,23 @@
         "opacity": "0.87",
         "blur": "3px"
       },
-      "error": "#A43E44"
+      "error": "#A43E44",
+      "data1": "#609477",
+      "data2": "#79AFBD",
+      "data3": "#DFA256",
+      "data4": "#8896CA",
+      "data5": "#B893BD",
+      "data6": "#CB8888",
+      "data7": "#9C9575",
+      "data8": "#679AB6",
+      "sceneBackground": "#153D32",
+      "sceneText": "#FFFFFF",
+      "sceneTextSecondary": "#DFEFE6",
+      "sceneAccent": "#F1CE95",
+      "levelNegative": "#E57973",
+      "levelWarning": "#EAA342",
+      "levelNeutral": "#A7B3B0",
+      "levelPositive": "#68C993"
     },
     "dark": {
       "background": "#111513",
@@ -61,7 +77,23 @@
         "opacity": "0.17",
         "blur": "18px"
       },
-      "error": "#FF9AA0"
+      "error": "#FF9AA0",
+      "data1": "#609477",
+      "data2": "#79AFBD",
+      "data3": "#DFA256",
+      "data4": "#8896CA",
+      "data5": "#B893BD",
+      "data6": "#CB8888",
+      "data7": "#9C9575",
+      "data8": "#679AB6",
+      "sceneBackground": "#153D32",
+      "sceneText": "#FFFFFF",
+      "sceneTextSecondary": "#DFEFE6",
+      "sceneAccent": "#F1CE95",
+      "levelNegative": "#E57973",
+      "levelWarning": "#EAA342",
+      "levelNeutral": "#A7B3B0",
+      "levelPositive": "#68C993"
     }
   },
   "layers": {

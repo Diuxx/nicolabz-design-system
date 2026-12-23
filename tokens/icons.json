@@ -40,5 +40,9 @@
     "circle-check", "circle-help", "circle-x",
     "clipboard", "clock", "code", "file", "filter",
     "heart", "link", "lock", "pencil", "shield", "user"
+  ],
+  "everyday": [
+    "coffee", "gift", "headphones", "shopping-basket",
+    "train-front", "zap"
   ]
 }

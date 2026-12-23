@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fade-start">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="fade-end" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".52" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".76" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Alpha masks let the scene blend into whatever background the card uses. -->
+    <mask id="mask-start" mask-type="alpha" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="210"><path fill="url(#fade-start)" d="M0 0h400v210H0z"/></mask>
+    <mask id="mask-end" mask-type="alpha" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="210"><path fill="url(#fade-end)" d="M0 0h400v210H0z"/></mask>
+    <path id="tree" fill="#194e40" d="M0 -48l-8 22h4l-9 16h6l-9 15h32L7-10h6L4-26h4Z"/>
+  </defs>
+  <g mask="url(#mask-start)"><g mask="url(#mask-end)">
+    <ellipse cx="284" cy="68" rx="26" ry="31" fill="#ffca87"/>
+    <path fill="#79a695" d="M0 112Q95 29 191 80T400 45V210H0"/>
+    <path fill="#51917c" d="M0 100Q145 138 268 85T400 57V210H0"/>
+    <path fill="#317661" d="M0 94Q99 46 226 105T400 90V210H0"/>
+    <path fill="#245e4a" d="M0 153Q160 157 270 119T400 82V210H0"/>
+    <use href="#tree" transform="translate(174 142) scale(0.45)"/>
+    <use href="#tree" transform="translate(183 139.85) scale(0.376)"/>
+    <use href="#tree" transform="translate(192 137.7) scale(0.33)"/>
+    <use href="#tree" transform="translate(201 135.55) scale(0.332)"/>
+    <use href="#tree" transform="translate(210 133.4) scale(0.387)"/>
+    <use href="#tree" transform="translate(219 131.25) scale(0.483)"/>
+    <use href="#tree" transform="translate(228 129.1) scale(0.595)"/>
+    <use href="#tree" transform="translate(237 126.95) scale(0.694)"/>
+    <use href="#tree" transform="translate(246 124.8) scale(0.753)"/>
+    <use href="#tree" transform="translate(255 122.65) scale(0.761)"/>
+    <use href="#tree" transform="translate(264 120.5) scale(0.719)"/>
+    <use href="#tree" transform="translate(273 118.35) scale(0.646)"/>
+    <use href="#tree" transform="translate(282 116.2) scale(0.571)"/>
+    <use href="#tree" transform="translate(291 114.05) scale(0.521)"/>
+    <use href="#tree" transform="translate(300 111.9) scale(0.518)"/>
+    <use href="#tree" transform="translate(309 109.75) scale(0.569)"/>
+    <use href="#tree" transform="translate(318 107.6) scale(0.662)"/>
+    <use href="#tree" transform="translate(327 105.45) scale(0.773)"/>
+    <use href="#tree" transform="translate(336 103.3) scale(0.874)"/>
+    <use href="#tree" transform="translate(345 101.15) scale(0.938)"/>
+    <use href="#tree" transform="translate(354 99) scale(0.951)"/>
+    <use href="#tree" transform="translate(363 96.85) scale(0.913)"/>
+    <use href="#tree" transform="translate(372 94.7) scale(0.842)"/>
+    <use href="#tree" transform="translate(381 92.55) scale(0.766)"/>
+    <use href="#tree" transform="translate(390 90.4) scale(0.713)"/>
+    <use href="#tree" transform="translate(399 88.25) scale(0.705)"/>
+    <path stroke="#dbede1" stroke-width="1.5" fill="none" d="M207 43q6-1 10 4q2-6 10-7m-39 15q5-1 7 3q2-4 7-5"/>
+  </g></g>
+</svg>

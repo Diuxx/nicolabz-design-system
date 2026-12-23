@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "source": "src/styles/components.css",
   "components": [
     {
@@ -34,7 +34,7 @@
       "name": "Progress",
       "description": "Determinate progress with a native simple bar or an overlaid forecast.",
       "selector": ".nz-progress",
-      "variants": { "dual": ".nz-progress-dual" },
+      "variants": { "dual": ".nz-progress-dual", "slim": ".nz-progress-slim" },
       "states": [],
       "usage": "Use a labelled native progress element with value/max for simple progress. For dual progress, combine nz-progress and nz-progress-dual on a role=progressbar element with aria-valuemin, aria-valuemax, aria-valuenow and an accessible name; include decorative nz-progress-forecast and nz-progress-fill spans. Set --nz-progress-forecast and --nz-progress-value as percentages, and provide both values visibly outside the bar, with aria-valuetext for the combined meaning."
     },
@@ -125,7 +125,7 @@
       "name": "Dialog",
       "description": "Native modal dialog.",
       "selector": ".nz-dialog",
-      "variants": {},
+      "variants": { "sheet": ".nz-dialog-sheet" },
       "states": [],
       "usage": "Use a .nz-dialog-actions container for right-aligned, wrapping actions, including inside .nz-form-panel."
     },
@@ -245,7 +245,7 @@
       "name": "Segmented Control",
       "description": "Compact single-choice control based on native radio buttons.",
       "selector": ".nz-segmented-control",
-      "variants": { "tiles": ".nz-segmented-tiles" },
+      "variants": { "tiles": ".nz-segmented-tiles", "surface": ".nz-segmented-surface" },
       "states": ["focus-visible", "disabled"],
       "usage": "Use a fieldset with a nz-segmented-legend and labels containing same-name native radio inputs followed by text spans; use unique group names per control. The checked radio is the selected segment. No JavaScript required."
     },
@@ -268,7 +268,7 @@
       "name": "Accordion",
       "description": "Expandable content based on native details.",
       "selector": ".nz-accordion",
-      "variants": {},
+      "variants": { "plain": ".nz-accordion-plain" },
       "states": []
     },
     {
@@ -304,6 +304,142 @@
       "states": []
     },
     {
+      "name": "Row List",
+      "description": "Flat rows with shared separators.",
+      "selector": ".nz-row-list",
+      "variants": {},
+      "states": [],
+      "usage": "Use a list whose items hold nz-button nz-list-row nz-list-row-detail buttons. Add nz-row-meta or nz-row-amount for trailing text, and nz-row-actions on the item for a sibling action such as nz-check-toggle."
+    },
+    {
+      "name": "Check Toggle",
+      "description": "Round toggle marking an item as done.",
+      "selector": ".nz-check-toggle",
+      "variants": {},
+      "states": [
+        "hover",
+        "focus-visible",
+        "disabled"
+      ],
+      "usage": "Use a native button with aria-pressed, an accessible name including the item, and a check nz-icon. The application updates aria-pressed."
+    },
+    {
+      "name": "Month Picker",
+      "description": "Previous/next month navigation with month and year panels.",
+      "selector": ".nz-month-picker",
+      "variants": {},
+      "states": [
+        "focus-visible"
+      ],
+      "usage": "Load month-picker.js and call window.nicolabzMonthPicker.initializeMonthPicker(container, {value, min, max, locale, labels}). Values are ISO months (YYYY-MM); listen for nz-month-change (detail.value)."
+    },
+    {
+      "name": "Icon Picker",
+      "description": "Single icon choice based on native radio buttons.",
+      "selector": ".nz-icon-picker",
+      "variants": {},
+      "states": [
+        "hover",
+        "focus-visible",
+        "disabled"
+      ],
+      "usage": "Use a fieldset with a legend and labels containing a same-name radio with an aria-label, followed by a span holding the icon."
+    },
+    {
+      "name": "Range",
+      "description": "Native slider.",
+      "selector": ".nz-range",
+      "variants": {},
+      "states": [
+        "focus-visible",
+        "disabled"
+      ],
+      "usage": "Use on input type=range with a label. Show the current value as text. Inherits the scene accent inside nz-scene."
+    },
+    {
+      "name": "Scene Card",
+      "description": "Illustrated card highlighting one key figure.",
+      "selector": ".nz-scene",
+      "variants": {
+        "compact": ".nz-scene-compact"
+      },
+      "states": [],
+      "usage": "Place landscape.svg as img.nz-scene-art with an empty alt, then nz-scene-label, nz-scene-value and optional nz-scene-metrics (dl), nz-scene-level (with data-level and a nz-dot) or nz-scene-action. Use at most one full-size scene per page."
+    },
+    {
+      "name": "Service Row",
+      "description": "Connected service status with a separate action.",
+      "selector": ".nz-service-row",
+      "variants": {},
+      "states": [],
+      "usage": "Combine an icon, nz-row-copy and a button."
+    },
+    {
+      "name": "Icon Badge",
+      "description": "Tinted icon tile identifying a category.",
+      "selector": ".nz-icon-badge",
+      "variants": {
+        "tone1": ".nz-tone-1",
+        "tone2": ".nz-tone-2",
+        "tone3": ".nz-tone-3",
+        "tone4": ".nz-tone-4",
+        "tone5": ".nz-tone-5",
+        "tone6": ".nz-tone-6",
+        "tone7": ".nz-tone-7",
+        "tone8": ".nz-tone-8"
+      },
+      "states": [],
+      "usage": "Add one nz-tone-1 to nz-tone-8 class, or set --nz-tone. Always pair it with a visible label."
+    },
+    {
+      "name": "Dot",
+      "description": "Colour marker for a series or a level.",
+      "selector": ".nz-dot",
+      "variants": {},
+      "states": [],
+      "usage": "Set the colour with a nz-tone class or data-level (negative, warning, neutral, positive) on the dot or an ancestor. Always decorative."
+    },
+    {
+      "name": "Count",
+      "description": "Small counter inside a label.",
+      "selector": ".nz-count",
+      "variants": {},
+      "states": [],
+      "usage": "Use inside a segmented control label or next to a heading."
+    },
+    {
+      "name": "Summary List",
+      "description": "Aligned label and value pairs.",
+      "selector": ".nz-summary-list",
+      "variants": {},
+      "states": [],
+      "usage": "Use a dl with div groups; a dt may start with a nz-dot."
+    },
+    {
+      "name": "Legend",
+      "description": "Wrapping legend for levels or series.",
+      "selector": ".nz-legend",
+      "variants": {},
+      "states": [],
+      "usage": "Use a list; each item holds a nz-dot, a strong label and an optional description."
+    },
+    {
+      "name": "Ring Chart",
+      "description": "Proportions as a ring with a central total.",
+      "selector": ".nz-ring",
+      "variants": {},
+      "states": [],
+      "usage": "Set --nz-ring to a conic-gradient built from data tokens. Always list every value as text, for example with nz-summary-list."
+    },
+    {
+      "name": "Bar Chart",
+      "description": "Selectable bars for comparing periods.",
+      "selector": ".nz-bar-chart",
+      "variants": {},
+      "states": [],
+      "usage": "Use a labelled list of nz-bar buttons with --nz-bar-value as a percentage of the maximum, an accessible name containing the value, and aria-pressed on the selected bar."
+    },
+    {
       "name": "Application Shell",
       "description": "Centered, responsive application frame.",
       "source": "src/styles/layout.css",
@@ -335,7 +471,7 @@
       "description": "Responsive primary navigation: top capsule on desktop and tablet, fixed bottom bar on mobile (590px and below).",
       "source": "src/styles/layout.css",
       "selector": ".nz-top-nav",
-      "variants": {},
+      "variants": { "icons": ".nz-top-nav-icons" },
       "states": [],
       "usage": "Use a single navigation landmark with nz-nav-link anchors and aria-current=\"page\" for the active route."
     },

@@ -16,7 +16,8 @@ npm install "github:Diuxx/nicolabz-design-system#REF"
 
 Replace `REF` with a verified tag or commit SHA. The package exports
 `theme.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
-`icons.svg`, `theme.js`, `components.js`, `controls.js`, `calendar.js`, and `layout.css`.
+`icons.svg`, `landscape.svg`, `theme.js`, `components.js`, `controls.js`,
+`calendar.js`, `month-picker.js`, and `layout.css`.
 
 ## CSS and Theme
 
@@ -407,6 +408,61 @@ element.addEventListener("nz-calendar-change", (event) => {
   scrolls locally to preserve 44px targets. The consuming application
   controls selection persistence, business rules and optional dialog opening
   or closing. Do not copy date logic into each consuming app.
+
+### Month picker
+
+Use the month picker to browse periods. Load `month-picker.js`, then initialize
+an empty `.nz-month-picker` container:
+
+```js
+const picker = window.nicolabzMonthPicker.initializeMonthPicker(element, {
+  value: "2026-12", min: "2020-01", max: "2030-12", locale: "en"
+});
+element.addEventListener("nz-month-change", (event) => console.log(event.detail.value));
+```
+
+Values are ISO months (YYYY-MM). `value` defaults to the current month and the
+bounds default to 1900-01 and 2100-12. `labels` overrides the French or English
+texts. Horizontal swipes on the bar change the month; Escape and outside clicks
+close the panel. `getValue()`, `setValue(month)` and `destroy()` are returned;
+`setValue` does not emit an event.
+
+### Scene cards and illustration
+
+`.nz-scene` highlights one key figure over a landscape. Its colors come from the
+`--color-scene-*` tokens and are identical in both themes. Serve
+`landscape.svg` from the application's origin:
+
+```html
+<section class="nz-scene" aria-label="Available balance">
+  <img class="nz-scene-art" src="/assets/nicolabz/illustrations/landscape.svg" alt="">
+  <p class="nz-scene-label">Available balance</p>
+  <p class="nz-scene-value">1,340 €</p>
+</section>
+```
+
+Add `.nz-scene-compact` for previews inside a panel. Optional parts are
+`.nz-scene-metrics`, `.nz-scene-level` and `.nz-scene-action`.
+
+### Data display
+
+- `.nz-tone-1` to `.nz-tone-8` select a `--color-data*` token for
+  `.nz-icon-badge` and `.nz-dot`. `data-level` (`negative`, `warning`,
+  `neutral`, `positive`) selects a level color. Always add a text label.
+- `.nz-row-list` removes individual borders from detail list rows. Place a
+  `.nz-check-toggle` beside the row in `.nz-row-actions`; the application
+  updates its `aria-pressed` state.
+- `.nz-summary-list` (a `dl`) aligns labels and values; `.nz-legend` explains
+  levels or series.
+- `.nz-ring` displays the conic gradient supplied in `--nz-ring`.
+  `.nz-bar-chart` contains `.nz-bar` buttons sized by `--nz-bar-value`, a
+  percentage of the maximum. Provide every value as text or in the accessible
+  name.
+- `.nz-icon-picker` and `.nz-range` rely on native radio and range inputs.
+
+Opt-in variants: `.nz-segmented-surface`, `.nz-progress-slim`,
+`.nz-accordion-plain`, `.nz-dialog-sheet` (a bottom sheet at 590px and below)
+and `.nz-top-nav-icons`.
 
 ### Tabs and disclosure controls
 
