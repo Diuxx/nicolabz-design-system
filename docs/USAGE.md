@@ -15,7 +15,7 @@ npm install "github:Diuxx/nicolabz-design-system#REF"
 ```
 
 Replace `REF` with a verified tag or commit SHA. The package exports
-`theme.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
+`theme.css`, `themes.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
 `icons.svg`, `landscape.svg`, `theme.js`, `components.js`, `controls.js`,
 `calendar.js`, `month-picker.js`, and `layout.css`.
 
@@ -42,11 +42,12 @@ Every color lives in one file per theme, with a light and a dark mode:
 ```text
 tokens/palette.json            default theme name, spacing, radii, controls, layers
 tokens/themes/forest.json      default colors (dark green)
-tokens/themes/monochrome.json  alternative (black and gray)
+tokens/themes/<name>.json      ocean, indigo, plum, terracotta, honey, monochrome
         |
         v  npm run build
 src/styles/theme.css           shared dimensions and the default theme
 src/styles/themes/<name>.css   optional stylesheet for each theme
+src/styles/themes.css          imports every theme
 ```
 
 - Change the default for every application: set `theme` in
@@ -61,6 +62,14 @@ src/styles/themes/<name>.css   optional stylesheet for each theme
 <link rel="stylesheet" href="/assets/nicolabz/styles/theme.css">
 <link rel="stylesheet" href="/assets/nicolabz/styles/themes/monochrome.css">
 ```
+
+To let users switch, load `themes.css` and call
+`window.nicolabzTheme.setPalette("ocean")`. The choice is stored in the browser
+and restored by `theme.js` before first paint; `setPalette(null)` restores the
+application's default and `getPalette()` returns the active name or null.
+`initializePalettePicker(fieldset)` connects a `.nz-theme-picker` and returns a
+cleanup function. Both changes emit `nicolabz-theme-change` with `theme` and
+`palette` in `event.detail`.
 
 The build rejects missing, unknown or invalid colors. Tests check the contrast of
 every theme.

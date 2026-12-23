@@ -22,7 +22,7 @@ component gallery.
   `components.css` for the complete component bundle.
 - `src/styles/layout.css` provides the opt-in application shell and page patterns inspired by Pécule.
 - `demo/app-shell.html` and `demo/page-patterns.html` show canonical layouts using shared CSS, icons and helpers.
-- `src/theme.js` applies the selected theme, tracks system preferences, and
+- `src/theme.js` applies the selected color theme and light or dark mode, tracks system preferences, and
   exposes `window.nicolabzTheme`, including an accessible toggle initializer.
 - `src/components.js` exposes optional dependency-free helpers for tabs,
   actionable toasts, tooltips and dropdown disclosures.

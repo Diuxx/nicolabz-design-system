@@ -147,7 +147,7 @@ test("chaque thème est complet et génère une feuille optionnelle", () => {
   assert.ok(names.includes(palette.theme));
   for (const name of names) {
     const css = generateTheme(name, loadPalette(name).themes);
-    assert.ok(css.includes(`:root[data-palette="${name}"][data-theme="dark"] {`));
+    assert.ok(css.includes(`:root[data-palette="${name}"][data-theme="dark"],`));
     assert.doesNotMatch(css, /--space-|undefined/);
   }
   assert.throws(() => loadPalette("inconnu"), /introuvable/);

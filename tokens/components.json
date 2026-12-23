@@ -408,6 +408,14 @@
       "usage": "Use inside a segmented control label or next to a heading."
     },
     {
+      "name": "Theme Picker",
+      "description": "Color theme choice with live swatches.",
+      "selector": ".nz-theme-picker",
+      "variants": {},
+      "states": ["hover", "focus-visible"],
+      "usage": "Load themes.css. Use a fieldset with a legend and labels holding a radio whose value is a theme name, a nz-theme-swatch with the same data-palette and four empty spans, then the visible name. Set data-default-palette and call window.nicolabzTheme.initializePalettePicker(fieldset)."
+    },
+    {
       "name": "Summary List",
       "description": "Aligned label and value pairs.",
       "selector": ".nz-summary-list",

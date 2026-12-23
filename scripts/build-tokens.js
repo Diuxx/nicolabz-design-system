@@ -5,6 +5,7 @@ const root = path.resolve(__dirname, "..");
 const palettePath = path.join(root, "tokens", "palette.json");
 const themesPath = path.join(root, "tokens", "themes");
 const themesCssPath = path.join(root, "src", "styles", "themes");
+const allThemesPath = path.join(root, "src", "styles", "themes.css");
 const cssPath = path.join(root, "src", "styles", "theme.css");
 const colorNames = [
   "background", "surface", "surfaceMuted", "text", "textSecondary", "border", "controlBorder",
@@ -159,17 +160,21 @@ function generate(palette) {
 /** Feuille optionnelle : elle ne s'applique qu'avec data-palette sur l'élément racine. */
 function generateTheme(name, themes) {
   validateThemes(themes);
-  const selector = `:root[data-palette="${name}"]`;
+  const root = `:root[data-palette="${name}"]`;
+  // Swatches preview a theme without applying it to the page.
+  const swatch = `.nz-theme-swatch[data-palette="${name}"]`;
   return `${[
     banner,
-    `${selector},\n${selector}[data-theme="light"] {`, ...colorLines(themes.light), "}",
-    `${selector}[data-theme="dark"] {`, ...colorLines(themes.dark), "}"
+    `${root},\n${root}[data-theme="light"],\n${swatch} {`, ...colorLines(themes.light), "}",
+    `${root}[data-theme="dark"],\n:root[data-theme="dark"] ${swatch} {`, ...colorLines(themes.dark), "}"
   ].join("\n")}\n`;
 }
 
 function buildFiles() {
   const files = new Map([[cssPath, generate(loadPalette())]]);
   for (const [name, themes] of loadThemes()) files.set(path.join(themesCssPath, `${name}.css`), generateTheme(name, themes));
+  const imports = [...loadThemes().keys()].map((name) => `@import url("./themes/${name}.css");`);
+  files.set(allThemesPath, `${[banner, ...imports].join("\n")}\n`);
   return files;
 }
 

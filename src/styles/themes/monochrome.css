@@ -1,6 +1,7 @@
 /* Généré par scripts/build-tokens.js : ne pas modifier manuellement. */
 :root[data-palette="monochrome"],
-:root[data-palette="monochrome"][data-theme="light"] {
+:root[data-palette="monochrome"][data-theme="light"],
+.nz-theme-swatch[data-palette="monochrome"] {
   --color-background: #fafaf8;
   --color-surface: #ffffff;
   --color-surface-muted: #f2f3f0;
@@ -53,7 +54,8 @@
   --art-opacity: 0.87;
   --art-blur: 3px;
 }
-:root[data-palette="monochrome"][data-theme="dark"] {
+:root[data-palette="monochrome"][data-theme="dark"],
+:root[data-theme="dark"] .nz-theme-swatch[data-palette="monochrome"] {
   --color-background: #111513;
   --color-surface: #1a201c;
   --color-surface-muted: #242c27;

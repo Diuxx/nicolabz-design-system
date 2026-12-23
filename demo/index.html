@@ -13,7 +13,7 @@
     <script src="../src/calendar.js" defer></script>
     <script src="../src/month-picker.js" defer></script>
     <link rel="stylesheet" href="../src/styles/theme.css" />
-    <link rel="stylesheet" href="../src/styles/themes/monochrome.css" />
+    <link rel="stylesheet" href="../src/styles/themes.css" />
     <link rel="stylesheet" href="../src/styles/typography.css" />
     <link rel="stylesheet" href="../src/styles/components.css" />
     <link rel="stylesheet" href="../src/styles/icons.css" />
@@ -38,6 +38,7 @@
           <p class="sidebar-heading">FONDATIONS</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#overview">Vue d’ensemble</a></li>
+            <li><a href="#theme-picker">Thèmes</a></li>
           </ul>
           <p class="sidebar-heading">ACTIONS</p>
           <ul class="nz-nav-list gallery-nav">
@@ -116,7 +117,12 @@
           <div class="nz-form-panel palette-control">
             <label for="palette-select">Thème</label>
             <select id="palette-select" class="nz-control-sm" data-palette-select>
-              <option value="">Forêt</option>
+              <option value="forest">Forêt</option>
+              <option value="ocean">Océan</option>
+              <option value="indigo">Indigo</option>
+              <option value="plum">Prune</option>
+              <option value="terracotta">Terracotta</option>
+              <option value="honey">Miel</option>
               <option value="monochrome">Monochrome</option>
             </select>
           </div>
@@ -136,6 +142,38 @@
               <span>Sans dépendance à l'exécution</span>
               <span>HTML · CSS · JavaScript</span>
             </div>
+          </section>
+
+          <section id="themes" class="category-section" aria-labelledby="themes-title">
+            <header class="category-heading">
+              <div><p class="eyebrow">FONDATIONS / COULEURS</p><h2 id="themes-title">Thèmes</h2></div>
+              <p>Appliquer un thème à toute la page, en mode clair ou sombre.</p>
+            </header>
+            <article id="theme-picker" class="story-card nz-panel" data-story="theme-picker" aria-labelledby="theme-picker-title">
+              <div class="story-heading">
+                <div><h3 id="theme-picker-title">Theme Picker</h3><p>Sept thèmes de couleurs. Le choix est mémorisé dans ce navigateur.</p></div>
+                <code class="selector-chip">.nz-theme-picker</code>
+              </div>
+              <div class="story-preview" data-preview="theme-picker" aria-label="Aperçu des thèmes"></div>
+              <p class="state-note">Charger <code>themes.css</code>, puis appeler <code>window.nicolabzTheme.initializePalettePicker(element)</code>.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="theme-picker">
+                <fieldset class="nz-theme-picker" data-default-palette="forest">
+                  <legend>Thème de couleurs</legend>
+                  <label><input type="radio" name="palette" value="forest"><span class="nz-theme-swatch" data-palette="forest" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Forêt</span></label>
+                  <label><input type="radio" name="palette" value="ocean"><span class="nz-theme-swatch" data-palette="ocean" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Océan</span></label>
+                  <label><input type="radio" name="palette" value="indigo"><span class="nz-theme-swatch" data-palette="indigo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Indigo</span></label>
+                  <label><input type="radio" name="palette" value="plum"><span class="nz-theme-swatch" data-palette="plum" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Prune</span></label>
+                  <label><input type="radio" name="palette" value="terracotta"><span class="nz-theme-swatch" data-palette="terracotta" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Terracotta</span></label>
+                  <label><input type="radio" name="palette" value="honey"><span class="nz-theme-swatch" data-palette="honey" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Miel</span></label>
+                  <label><input type="radio" name="palette" value="monochrome"><span class="nz-theme-swatch" data-palette="monochrome" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Monochrome</span></label>
+                </fieldset>
+              </template>
+            </article>
           </section>
 
           <section id="actions" class="category-section" aria-labelledby="actions-title">

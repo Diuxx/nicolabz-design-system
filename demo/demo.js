@@ -2,9 +2,11 @@
   const toggleButton = document.querySelector("[data-theme-toggle]");
   const themeLabel = document.querySelector("[data-theme-label]");
   const themeIcon = document.querySelector("[data-theme-icon]");
+  const paletteSelect = document.querySelector("[data-palette-select]");
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
   function updateThemeControls() {
+    paletteSelect.value = window.nicolabzTheme.getPalette() || "forest";
     const isDark = window.nicolabzTheme.getTheme() === "dark";
     toggleButton.setAttribute("aria-pressed", String(isDark));
     toggleButton.setAttribute("aria-label", isDark ? "Activer le thème clair" : "Activer le thème sombre");
@@ -209,11 +211,8 @@
       for (const row of document.querySelectorAll("tr[data-page]")) row.hidden = row.dataset.page !== link.dataset.pageLink;
     });
   }
-  document.querySelector("[data-palette-select]").addEventListener("change", (event) => {
-    if (event.target.value) document.documentElement.dataset.palette = event.target.value;
-    else delete document.documentElement.dataset.palette;
-    updateThemeControls();
-  });
+  window.nicolabzTheme.initializePalettePicker(document.querySelector(".nz-theme-picker"));
+  paletteSelect.addEventListener("change", () => window.nicolabzTheme.setPalette(paletteSelect.value));
   updateThemeControls();
   window.addEventListener("nicolabz-theme-change", updateThemeControls);
   toggleButton.addEventListener("click", () => window.nicolabzTheme.toggle());
