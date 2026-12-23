@@ -4,8 +4,8 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const test = require("node:test");
-const { generate } = require("../scripts/build-tokens.js");
-const palette = require("../tokens/palette.json");
+const { generate, generateTheme, loadPalette, loadThemes } = require("../scripts/build-tokens.js");
+const palette = loadPalette();
 const componentCatalog = require("../tokens/components.json");
 const componentStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "components.css"), "utf8");
 const tableStyles = fs.readFileSync(path.join(__dirname, "..", "src", "styles", "tables.css"), "utf8");
@@ -120,7 +120,7 @@ test("check détecte une désynchronisation sans modifier le fichier", (t) => {
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   for (const folder of ["scripts", "tokens", path.join("src", "styles")]) fs.mkdirSync(path.join(dir, folder), { recursive: true });
   fs.copyFileSync(path.join(__dirname, "..", "scripts", "build-tokens.js"), path.join(dir, "scripts", "build-tokens.js"));
-  fs.writeFileSync(path.join(dir, "tokens", "palette.json"), JSON.stringify(palette));
+  fs.cpSync(path.join(__dirname, "..", "tokens"), path.join(dir, "tokens"), { recursive: true });
   const run = (...args) => spawnSync(process.execPath, [path.join(dir, "scripts", "build-tokens.js"), ...args], { encoding: "utf8" });
   assert.equal(run().status, 0);
   assert.equal(run("--check").status, 0);
@@ -140,4 +140,24 @@ test("the header stays above sticky controls and below overlays", () => {
   const invalid = structuredClone(palette);
   invalid.layers.header = invalid.layers.sticky;
   assert.throws(() => generate(invalid), /stacking order/);
+});
+
+test("chaque thème est complet et génère une feuille optionnelle", () => {
+  const names = [...loadThemes().keys()];
+  assert.ok(names.includes(palette.theme));
+  for (const name of names) {
+    const css = generateTheme(name, loadPalette(name).themes);
+    assert.ok(css.includes(`:root[data-palette="${name}"][data-theme="dark"] {`));
+    assert.doesNotMatch(css, /--space-|undefined/);
+  }
+  assert.throws(() => loadPalette("inconnu"), /introuvable/);
+});
+
+test("aucune couleur n'est écrite en dur hors des fichiers de thème", () => {
+  // Masks only use black as an opacity value.
+  const withoutMasks = (css) => css.replace(/(?:-webkit-)?mask-image:[^;]+;/g, "");
+  const illustration = fs.readFileSync(path.join(__dirname, "..", "src", "illustrations", "landscape.svg"), "utf8").replaceAll("#landscape", "");
+  for (const css of [componentStyles, tableStyles, layoutStyles, decorationStyles, baseStyles, iconStyles, illustration]) {
+    assert.doesNotMatch(withoutMasks(css), /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i);
+  }
 });

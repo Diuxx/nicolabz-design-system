@@ -3,14 +3,17 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const palettePath = path.join(root, "tokens", "palette.json");
+const themesPath = path.join(root, "tokens", "themes");
+const themesCssPath = path.join(root, "src", "styles", "themes");
 const cssPath = path.join(root, "src", "styles", "theme.css");
 const colorNames = [
   "background", "surface", "surfaceMuted", "text", "textSecondary", "border", "controlBorder",
   "accent", "accentContrast", "button", "buttonText", "success", "successSurface",
   "warning", "warningSurface", "info", "infoSurface", "errorSurface", "focus", "error",
   "data1", "data2", "data3", "data4", "data5", "data6", "data7", "data8",
-  "sceneBackground", "sceneText", "sceneTextSecondary", "sceneAccent",
-  "levelNegative", "levelWarning", "levelNeutral", "levelPositive"
+  "sceneBackground", "sceneText", "sceneTextSecondary", "sceneAccent", "sceneSun", "sceneBirds",
+  "sceneHill1", "sceneHill2", "sceneHill3", "sceneHill4", "sceneTrees",
+  "levelNegative", "levelWarning", "levelNeutral", "levelPositive", "shadow", "backdrop"
 ];
 const artNames = ["lavender", "blue", "peach", "mint"];
 const artDimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;
@@ -18,6 +21,7 @@ const radiusNames = ["sm", "md", "lg"];
 const spacingNames = ["1", "2", "3", "4", "6", "8", "12", "16"];
 const layerNames = ["base", "sticky", "dropdown", "header", "overlay", "modal", "toast"];
 const controlNames = ["height", "heightSm", "heightLg", "touchHeight"];
+const banner = "/* Généré par scripts/build-tokens.js : ne pas modifier manuellement. */";
 
 function requireKeys(value, keys, location) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -44,13 +48,40 @@ function kebab(name) {
   return name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 }
 
-function generate(palette) {
-  if (!palette || typeof palette !== "object" || Array.isArray(palette)) {
-    throw new Error("La palette doit être un objet.");
+function readJson(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    throw new Error(`${path.relative(root, file)} est illisible : ${error.message}`);
   }
-  requireKeys(palette.themes, ["light", "dark"], "themes");
+}
+
+function loadThemes() {
+  const themes = new Map();
+  for (const file of fs.readdirSync(themesPath).filter((name) => name.endsWith(".json")).sort()) {
+    const id = path.basename(file, ".json");
+    const theme = readJson(path.join(themesPath, file));
+    requireKeys(theme, ["name", "label", "light", "dark"], file);
+    if (!/^[a-z][a-z0-9-]*$/.test(id) || theme.name !== id) throw new Error(`${file} doit porter le même nom que son champ name.`);
+    if (typeof theme.label !== "string" || !theme.label.trim()) throw new Error(`${file} doit avoir un libellé.`);
+    themes.set(id, { light: theme.light, dark: theme.dark });
+  }
+  return themes;
+}
+
+/** Fusionne les dimensions partagées et les couleurs du thème demandé, ou du thème par défaut. */
+function loadPalette(name) {
+  const palette = readJson(palettePath);
+  const themes = loadThemes();
+  const selected = name || palette.theme;
+  if (!themes.has(selected)) throw new Error(`Le thème « ${selected} » est introuvable dans tokens/themes.`);
+  return { ...palette, themes: themes.get(selected) };
+}
+
+function validateThemes(themes) {
+  requireKeys(themes, ["light", "dark"], "themes");
   for (const theme of ["light", "dark"]) {
-    const values = palette.themes[theme];
+    const values = themes[theme];
     requireKeys(values, [...colorNames, "art"], `themes.${theme}`);
     for (const name of colorNames) {
       if (typeof values[name] !== "string" || !/^#[0-9a-f]{6}$/i.test(values[name])) {
@@ -71,6 +102,23 @@ function generate(palette) {
       throw new Error(`themes.${theme}.art.blur possède une valeur invalide.`);
     }
   }
+}
+
+function colorLines(values) {
+  return [
+    ...colorNames.map((name) => `  --color-${kebab(name)}: ${values[name].toLowerCase()};`),
+    ...artNames.map((name) => `  --color-art-${name}: ${values.art[name].toLowerCase()};`),
+    `  --art-opacity: ${values.art.opacity};`,
+    `  --art-blur: ${values.art.blur};`
+  ];
+}
+
+function generate(palette) {
+  if (!palette || typeof palette !== "object" || Array.isArray(palette)) {
+    throw new Error("La palette doit être un objet.");
+  }
+  const { themes } = palette;
+  validateThemes(themes);
   requireKeys(palette.layers, layerNames, "layers");
   let previous = -1;
   for (const name of layerNames) {
@@ -91,15 +139,12 @@ function generate(palette) {
     throw new Error("Les dimensions des contrôles sont insuffisantes.");
   }
 
-  const lines = ["/* Généré par scripts/build-tokens.js : ne pas modifier manuellement. */"];
+  const lines = [banner];
   for (const theme of ["light", "dark"]) {
-    const values = palette.themes[theme];
+    const values = themes[theme];
     lines.push(theme === "light" ? ':root,\n:root[data-theme="light"] {' : ':root[data-theme="dark"] {');
     lines.push(`  color-scheme: ${theme};`);
-    for (const name of colorNames) lines.push(`  --color-${kebab(name)}: ${values[name].toLowerCase()};`);
-    for (const name of artNames) lines.push(`  --color-art-${name}: ${values.art[name].toLowerCase()};`);
-    lines.push(`  --art-opacity: ${values.art.opacity};`);
-    lines.push(`  --art-blur: ${values.art.blur};`);
+    lines.push(...colorLines(values));
     if (theme === "light") {
       for (const name of layerNames) lines.push(`  --z-${name}: ${palette.layers[name]};`);
       for (const name of radiusNames) lines.push(`  --radius-${name}: ${palette.radii[name]};`);
@@ -111,22 +156,48 @@ function generate(palette) {
   return `${lines.join("\n")}\n`;
 }
 
+/** Feuille optionnelle : elle ne s'applique qu'avec data-palette sur l'élément racine. */
+function generateTheme(name, themes) {
+  validateThemes(themes);
+  const selector = `:root[data-palette="${name}"]`;
+  return `${[
+    banner,
+    `${selector},\n${selector}[data-theme="light"] {`, ...colorLines(themes.light), "}",
+    `${selector}[data-theme="dark"] {`, ...colorLines(themes.dark), "}"
+  ].join("\n")}\n`;
+}
+
+function buildFiles() {
+  const files = new Map([[cssPath, generate(loadPalette())]]);
+  for (const [name, themes] of loadThemes()) files.set(path.join(themesCssPath, `${name}.css`), generateTheme(name, themes));
+  return files;
+}
+
+function staleThemeFiles(files) {
+  if (!fs.existsSync(themesCssPath)) return [];
+  return fs.readdirSync(themesCssPath).map((name) => path.join(themesCssPath, name))
+    .filter((file) => file.endsWith(".css") && !files.has(file));
+}
+
 function main(args) {
   if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
     throw new Error("Usage : node scripts/build-tokens.js [--check]");
   }
-  const palette = JSON.parse(fs.readFileSync(palettePath, "utf8"));
-  const css = generate(palette);
+  const files = buildFiles();
+  const stale = staleThemeFiles(files);
   if (args[0] === "--check") {
-    if (fs.readFileSync(cssPath, "utf8") !== css) {
-      throw new Error("theme.css est désynchronisé ; exécutez npm run build.");
+    const outdated = [...files].filter(([file, css]) => !fs.existsSync(file) || fs.readFileSync(file, "utf8") !== css).map(([file]) => file);
+    if (outdated.length || stale.length) {
+      const names = [...outdated, ...stale].map((file) => path.basename(file)).join(", ");
+      throw new Error(`${names} : fichier désynchronisé ; exécutez npm run build.`);
     }
     console.log("Les tokens CSS sont à jour.");
-  } else {
-    fs.mkdirSync(path.dirname(cssPath), { recursive: true });
-    fs.writeFileSync(cssPath, css, "utf8");
-    console.log("Tokens CSS générés.");
+    return;
   }
+  fs.mkdirSync(themesCssPath, { recursive: true });
+  for (const [file, css] of files) fs.writeFileSync(file, css, "utf8");
+  for (const file of stale) fs.unlinkSync(file);
+  console.log("Tokens CSS générés.");
 }
 
 if (require.main === module) {
@@ -138,4 +209,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { generate };
+module.exports = { generate, generateTheme, loadPalette, loadThemes };

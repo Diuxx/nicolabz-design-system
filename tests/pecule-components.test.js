@@ -10,15 +10,16 @@ const demo = read("demo/index.html");
 const packageJson = require("../package.json");
 
 test("exported files exist", () => {
-  for (const file of Object.values(packageJson.exports)) assert.ok(fs.existsSync(path.join(root, file)), file);
+  for (const file of Object.values(packageJson.exports).filter((file) => !file.includes("*"))) assert.ok(fs.existsSync(path.join(root, file)), file);
 });
 
-test("the scene illustration is decorative, standalone and independent of its background", () => {
+test("the scene illustration is decorative and takes its colours from the theme", () => {
   const scene = read("src/illustrations/landscape.svg");
-  assert.match(scene, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 400 210"/);
+  assert.match(scene, /<symbol id="landscape" viewBox="0 0 400 210"/);
   assert.doesNotMatch(scene, /<script|https?:\/\/(?!www\.w3\.org)/);
-  assert.doesNotMatch(scene, /#153d32/i);
-  for (const [image] of demo.matchAll(/<img class="nz-scene-art"[^>]*>/g)) assert.match(image, /alt=""/);
+  const theme = read("src/styles/theme.css");
+  for (const [, token] of scene.matchAll(/var\((--[a-z0-9-]+)\)/g)) assert.ok(theme.includes(token + ":"), token);
+  for (const [image] of demo.matchAll(/<svg class="nz-scene-art"[^>]*>/g)) assert.match(image, /aria-hidden="true"/);
 });
 
 test("tones and levels only use design tokens", () => {

@@ -6,9 +6,11 @@ component gallery.
 
 ## Architecture
 
-- `tokens/palette.json` is the source of truth for theme colors, radii, spacing, stacking order,
-  and decoration settings. `scripts/build-tokens.js` generates
-  `src/styles/theme.css`.
+- `tokens/themes/*.json` hold every color, one file per theme with light and dark
+  modes. `tokens/palette.json` names the default theme and holds radii, spacing,
+  controls and stacking order. `scripts/build-tokens.js` generates
+  `src/styles/theme.css` (default) and `src/styles/themes/*.css` (opt-in through
+  `data-palette` on the root element).
 - `tokens/icons.json` groups the curated icon names; `scripts/build-icons.js`
   validates them and builds an SVG sprite using the `lucide-static`
   development dependency. It also copies
@@ -29,8 +31,8 @@ component gallery.
   method to release event listeners and local previews.
 - `src/month-picker.js` exposes `window.nicolabzMonthPicker` for ISO month
   navigation and emits `nz-month-change`.
-- `src/illustrations/landscape.svg` is the scene card artwork. Alpha masks blend
-  it into the card background; `--color-scene-*`, `--color-level-*` and
+- `src/illustrations/landscape.svg` is the scene card artwork. It is referenced with
+  `<use>` so it inherits theme colors, and a CSS mask blends it into the card; `--color-scene-*`, `--color-level-*` and
   `--color-data*` tokens color scenes, levels and data series.
 - `demo/index.html` and `demo/demo.css` organize the gallery. Templates provide
   both previews and copyable examples; `demo/demo.js` renders them and handles

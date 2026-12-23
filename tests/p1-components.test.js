@@ -71,7 +71,7 @@ test("le picker select est stylisé progressivement sans remplacer le contrôle 
   assert.match(componentsCss, /\.nz-form-panel select,\s*\.form-panel select\s*\{\s*align-items:\s*center;/);
   assert.match(componentsCss, /\.nz-form-panel select::picker\(select\),\s*\.form-panel select::picker\(select\)\s*\{[^}]*margin-top:\s*var\(--space-2\)/);
   assert.match(componentsCss, /select::picker-icon,[\s\S]*?display:\s*none/);
-  assert.match(componentsCss, /border-radius:\s*var\(--radius-md\);[\s\S]*background:\s*var\(--color-surface\);[\s\S]*box-shadow:\s*0 8px 24px rgb\(0 0 0 \/ 10%\)/);
+  assert.match(componentsCss, /border-radius:\s*var\(--radius-md\);[\s\S]*background:\s*var\(--color-surface\);[\s\S]*box-shadow:\s*0 8px 24px color-mix\(in srgb, var\(--color-shadow\) 10%, transparent\)/);
   assert.match(componentsCss, /select option:hover[\s\S]*?select option:checked[\s\S]*?background:\s*var\(--color-surface-muted\)/);
   assert.match(demoHtml, /Menu harmonisé dans les navigateurs compatibles, natif ailleurs/);
   assert.match(demoHtml, /<select id="example-role"/);

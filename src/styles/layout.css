@@ -166,7 +166,7 @@
   z-index: var(--z-dropdown, 20);
   padding: var(--space-2);
   border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 }
 
 .nz-profile-heading {
@@ -238,7 +238,7 @@
   min-width: 0;
   padding: calc((var(--space-3) + var(--space-4)) / 2);
   border-radius: 12px;
-  box-shadow: 0 15px 32px rgb(0 0 0 / 8%);
+  box-shadow: 0 15px 32px color-mix(in srgb, var(--color-shadow) 8%, transparent);
 }
 .nz-panel-header {
   display: flex;

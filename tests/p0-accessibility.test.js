@@ -4,7 +4,8 @@ const path = require('node:path');
 const test = require('node:test');
 
 const root = path.resolve(__dirname, '..');
-const palette = require('../tokens/palette.json');
+const { loadPalette, loadThemes } = require('../scripts/build-tokens.js');
+const palette = { themes: Object.fromEntries([...loadThemes()].flatMap(([id, modes]) => Object.entries(modes).map(([mode, colors]) => [`${id} ${mode}`, colors]))) };
 const baseCss = fs.readFileSync(path.join(root, 'src/styles/typography.css'), 'utf8');
 const componentsCss = fs.readFileSync(path.join(root, 'src/styles/components.css'), 'utf8');
 const demoHtml = fs.readFileSync(path.join(root, 'demo/index.html'), 'utf8');
@@ -52,5 +53,13 @@ test('semantic badges have readable text in both themes and distinct warning and
     }
     assert.notEqual(theme.warning, theme.error);
     assert.ok(contrast(theme.text, theme.surfaceMuted) >= 4.5, name + ': ghost hover text');
+  }
+});
+
+test('buttons and scene cards stay readable in every theme', () => {
+  for (const [name, theme] of Object.entries(palette.themes)) {
+    for (const [text, surface] of [['buttonText', 'button'], ['accentContrast', 'accent'], ['sceneText', 'sceneBackground'], ['sceneTextSecondary', 'sceneBackground']]) {
+      assert.ok(contrast(theme[text], theme[surface]) >= 4.5, `${name}: ${text} on ${surface} < 4.5:1`);
+    }
   }
 });

@@ -364,7 +364,7 @@
         "compact": ".nz-scene-compact"
       },
       "states": [],
-      "usage": "Place landscape.svg as img.nz-scene-art with an empty alt, then nz-scene-label, nz-scene-value and optional nz-scene-metrics (dl), nz-scene-level (with data-level and a nz-dot) or nz-scene-action. Use at most one full-size scene per page."
+      "usage": "Place an aria-hidden svg.nz-scene-art referencing landscape.svg#landscape with use, then nz-scene-label, nz-scene-value and optional nz-scene-metrics (dl), nz-scene-level (with data-level and a nz-dot) or nz-scene-action. Use at most one full-size scene per page."
     },
     {
       "name": "Service Row",

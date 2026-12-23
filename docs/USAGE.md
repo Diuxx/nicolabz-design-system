@@ -35,6 +35,36 @@ component. `theme.js` accesses `window` and `document`; run it only in the
 browser. For static HTML, load it synchronously in `<head>` if the theme should
 be applied before first paint.
 
+### Changing the theme
+
+Every color lives in one file per theme, with a light and a dark mode:
+
+```text
+tokens/palette.json            default theme name, spacing, radii, controls, layers
+tokens/themes/forest.json      default colors (dark green)
+tokens/themes/monochrome.json  alternative (black and gray)
+        |
+        v  npm run build
+src/styles/theme.css           shared dimensions and the default theme
+src/styles/themes/<name>.css   optional stylesheet for each theme
+```
+
+- Change the default for every application: set `theme` in
+  `tokens/palette.json`, then run `npm run build`.
+- Create a theme: copy a file in `tokens/themes/`, update `name` (it must match
+  the file name), `label` and the colors, then run `npm run build`.
+- Use another theme in one application: load its stylesheet after `theme.css` and
+  set `data-palette` on the root element. Light and dark modes keep working.
+
+```html
+<html data-palette="monochrome">
+<link rel="stylesheet" href="/assets/nicolabz/styles/theme.css">
+<link rel="stylesheet" href="/assets/nicolabz/styles/themes/monochrome.css">
+```
+
+The build rejects missing, unknown or invalid colors. Tests check the contrast of
+every theme.
+
 ## Application layout
 
 To adopt the Pécule-inspired application layout, also load the following
@@ -429,13 +459,13 @@ close the panel. `getValue()`, `setValue(month)` and `destroy()` are returned;
 
 ### Scene cards and illustration
 
-`.nz-scene` highlights one key figure over a landscape. Its colors come from the
-`--color-scene-*` tokens and are identical in both themes. Serve
-`landscape.svg` from the application's origin:
+`.nz-scene` highlights one key figure over a landscape. The card and the artwork
+use the `--color-scene-*` tokens. Reference the symbol from the application's
+origin; an `img` element would not receive the theme colors:
 
 ```html
 <section class="nz-scene" aria-label="Available balance">
-  <img class="nz-scene-art" src="/assets/nicolabz/illustrations/landscape.svg" alt="">
+  <svg class="nz-scene-art" aria-hidden="true"><use href="/assets/nicolabz/illustrations/landscape.svg#landscape"></use></svg>
   <p class="nz-scene-label">Available balance</p>
   <p class="nz-scene-value">1,340 €</p>
 </section>

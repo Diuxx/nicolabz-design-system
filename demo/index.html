@@ -13,6 +13,7 @@
     <script src="../src/calendar.js" defer></script>
     <script src="../src/month-picker.js" defer></script>
     <link rel="stylesheet" href="../src/styles/theme.css" />
+    <link rel="stylesheet" href="../src/styles/themes/monochrome.css" />
     <link rel="stylesheet" href="../src/styles/typography.css" />
     <link rel="stylesheet" href="../src/styles/components.css" />
     <link rel="stylesheet" href="../src/styles/icons.css" />
@@ -112,6 +113,13 @@
       <div class="workspace">
         <header class="topbar">
           <p class="breadcrumb"><span>Bibliothèque</span><span aria-hidden="true">/</span> Composants</p>
+          <div class="nz-form-panel palette-control">
+            <label for="palette-select">Thème</label>
+            <select id="palette-select" class="nz-control-sm" data-palette-select>
+              <option value="">Forêt</option>
+              <option value="monochrome">Monochrome</option>
+            </select>
+          </div>
           <button class="nz-button nz-button-secondary theme-toggle" type="button" data-theme-toggle aria-label="Activer le thème sombre" aria-pressed="false">
             <span data-theme-icon aria-hidden="true">☾</span>
             <span data-theme-label>Mode sombre</span>
@@ -666,7 +674,7 @@
                 <code class="selector-chip">.nz-scene</code>
               </div>
               <div class="story-preview" data-preview="scene" aria-label="Aperçu : Scene Card"></div>
-              <p class="state-note"><strong>Variantes</strong> Default · Compact. L’illustration <code>landscape.svg</code> est décorative et identique dans les deux thèmes.</p>
+              <p class="state-note"><strong>Variantes</strong> Default · Compact. L’illustration <code>landscape.svg</code> est décorative et prend les couleurs du thème.</p>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
@@ -674,7 +682,7 @@
               </details>
               <template data-example="scene">
                 <section class="nz-scene" aria-label="Reste disponible">
-                  <img class="nz-scene-art" src="../src/illustrations/landscape.svg" alt="">
+                  <svg class="nz-scene-art" aria-hidden="true"><use href="../src/illustrations/landscape.svg#landscape"></use></svg>
                   <button type="button" class="nz-button nz-button-ghost nz-icon-button nz-scene-action" aria-label="Masquer les montants"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#eye"></use></svg></button>
                   <p class="nz-scene-label">Reste disponible en fin de mois</p>
                   <p class="nz-scene-value">1 340,80 €</p>
@@ -685,7 +693,7 @@
                   </dl>
                 </section>
                 <section class="nz-scene nz-scene-compact" aria-label="Exemple de seuil" data-demo-scene>
-                  <img class="nz-scene-art" src="../src/illustrations/landscape.svg" alt="">
+                  <svg class="nz-scene-art" aria-hidden="true"><use href="../src/illustrations/landscape.svg#landscape"></use></svg>
                   <p class="nz-scene-label">Exemple de reste disponible</p>
                   <p class="nz-scene-value" data-scene-value>120 €</p>
                   <span class="nz-scene-level" data-level="positive"><span class="nz-dot" aria-hidden="true"></span><span data-scene-level>Confortable</span></span>

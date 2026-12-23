@@ -209,6 +209,11 @@
       for (const row of document.querySelectorAll("tr[data-page]")) row.hidden = row.dataset.page !== link.dataset.pageLink;
     });
   }
+  document.querySelector("[data-palette-select]").addEventListener("change", (event) => {
+    if (event.target.value) document.documentElement.dataset.palette = event.target.value;
+    else delete document.documentElement.dataset.palette;
+    updateThemeControls();
+  });
   updateThemeControls();
   window.addEventListener("nicolabz-theme-change", updateThemeControls);
   toggleButton.addEventListener("click", () => window.nicolabzTheme.toggle());
