@@ -44,5 +44,11 @@
   "everyday": [
     "coffee", "gift", "headphones", "shopping-basket",
     "train-front", "zap"
+  ],
+  "workspace": [
+    "message-square", "layers", "waypoints", "sliders-horizontal",
+    "paperclip", "ellipsis", "text-align-start", "history", "book-open",
+    "maximize", "scan-text", "square", "send-horizontal", "log-out",
+    "pause", "play", "inbox", "pin", "minus", "rotate-ccw"
   ]
 }

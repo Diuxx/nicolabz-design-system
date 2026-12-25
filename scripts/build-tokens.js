@@ -14,16 +14,18 @@ const colorNames = [
   "data1", "data2", "data3", "data4", "data5", "data6", "data7", "data8",
   "sceneBackground", "sceneText", "sceneTextSecondary", "sceneAccent", "sceneSun", "sceneBirds",
   "sceneHill1", "sceneHill2", "sceneHill3", "sceneHill4", "sceneTrees",
-  "levelNegative", "levelWarning", "levelNeutral", "levelPositive", "shadow", "backdrop"
+  "levelNegative", "levelWarning", "levelNeutral", "levelPositive", "shadow", "backdrop",
+  "soft", "bubble", "dots", "frame", "nav", "navText", "navActive", "navActiveText"
 ];
 const artNames = ["lavender", "blue", "peach", "mint"];
 const artDimension = /^(?:0|[1-9]\d*)(?:\.\d+)?px$/;
-const radiusNames = ["sm", "md", "lg"];
+const radiusNames = ["xs", "sm", "md", "lg", "xl", "full"];
+const fontNames = ["sans", "mono"];
 const spacingNames = ["1", "2", "3", "4", "6", "8", "12", "16"];
 const layerNames = ["base", "sticky", "dropdown", "header", "overlay", "modal", "toast"];
 const durationNames = ["durationFast", "durationBase", "durationSlow"];
 const easeNames = ["easeStandard", "easeEnter", "easeEmphasized"];
-const controlNames = ["height", "heightSm", "heightLg", "touchHeight"];
+const controlNames = ["height", "heightSm", "heightLg", "touchHeight", "fieldHeight"];
 const banner = "/* Généré par scripts/build-tokens.js : ne pas modifier manuellement. */";
 
 function requireKeys(value, keys, location) {
@@ -135,10 +137,12 @@ function generate(palette) {
   validateValues(palette.radii, radiusNames, "radii", dimension);
   validateValues(palette.spacing, spacingNames, "spacing", dimension);
   validateValues(palette.controls, controlNames, "controls", dimension);
-  const { height, heightSm, heightLg, touchHeight } = palette.controls;
+  validateValues(palette.fonts, fontNames, "fonts", /^[\w\s'",-]+$/);
+  const { height, heightSm, heightLg, touchHeight, fieldHeight } = palette.controls;
   if (parseFloat(heightSm) < 24 || parseFloat(heightSm) >= parseFloat(height) ||
       parseFloat(heightLg) <= parseFloat(height) || parseFloat(touchHeight) < 44 ||
-      parseFloat(touchHeight) < parseFloat(height)) {
+      parseFloat(touchHeight) < parseFloat(height) ||
+      parseFloat(fieldHeight) < parseFloat(height)) {
     throw new Error("Les dimensions des contrôles sont insuffisantes.");
   }
 
@@ -158,6 +162,7 @@ function generate(palette) {
     if (theme === "light") {
       for (const name of layerNames) lines.push(`  --z-${name}: ${palette.layers[name]};`);
       for (const name of radiusNames) lines.push(`  --radius-${name}: ${palette.radii[name]};`);
+      for (const name of fontNames) lines.push(`  --font-${name}: ${palette.fonts[name]};`);
       for (const name of spacingNames) lines.push(`  --space-${name}: ${palette.spacing[name]};`);
       for (const name of controlNames) lines.push(`  --control-${kebab(name)}: ${palette.controls[name]};`);
       for (const name of [...durationNames, ...easeNames]) lines.push(`  --${kebab(name)}: ${palette.motion[name]};`);

@@ -1,6 +1,6 @@
 {
   "name": "@nicolabz/design-system",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "files": [
     "src"
@@ -12,7 +12,8 @@
     "./src/controls.js",
     "./src/calendar.js",
     "./src/month-picker.js",
-    "./src/motion.js"
+    "./src/motion.js",
+    "./src/select-menu.js"
   ],
   "exports": {
     "./theme.css": "./src/styles/theme.css",
@@ -21,12 +22,16 @@
     "./components.css": "./src/styles/components.css",
     "./layout.css": "./src/styles/layout.css",
     "./tables.css": "./src/styles/tables.css",
+    "./workspace.css": "./src/styles/workspace.css",
+    "./fonts.css": "./src/styles/fonts.css",
+    "./fonts/*": "./src/fonts/*",
     "./typography.css": "./src/styles/typography.css",
     "./decorations.css": "./src/styles/decorations.css",
     "./icons.css": "./src/styles/icons.css",
     "./icons.svg": "./src/icons/icons.svg",
     "./components.js": "./src/components.js",
     "./controls.js": "./src/controls.js",
+    "./select-menu.js": "./src/select-menu.js",
     "./calendar.js": "./src/calendar.js",
     "./motion.css": "./src/styles/motion.css",
     "./motion.js": "./src/motion.js",

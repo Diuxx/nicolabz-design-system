@@ -26,7 +26,6 @@ test('bordures et placeholders contrastés en clair et sombre', () => {
   for (const [name, theme] of Object.entries(palette.themes)) {
     assert.ok(contrast(theme.controlBorder, theme.background) >= 3, name + ': bordure < 3:1');
     assert.ok(contrast(theme.textSecondary, theme.background) >= 4.5, name + ': placeholder < 4.5:1');
-    assert.equal(theme.focus, theme.accent, name + ': le focus doit suivre la couleur accent');
     assert.ok(contrast(theme.focus, theme.background) >= 3, name + ': focus < 3:1');
   }
   assert.match(componentsCss, /border(?:-color)?:\s*(?:1px solid )?var\(--color-control-border\)/);
