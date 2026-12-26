@@ -12,16 +12,18 @@
   <link rel="stylesheet" href="../../src/styles/typography.css">
   <link rel="stylesheet" href="../../src/styles/components.css">
   <link rel="stylesheet" href="../../src/styles/icons.css">
+  <link rel="stylesheet" href="../../src/styles/motion.css">
   <link rel="stylesheet" href="examples.css">
   <link rel="stylesheet" href="recette.css">
   <script src="../../src/theme.js"></script>
   <script src="examples.js"></script>
   <script src="../../src/components.js" defer></script>
   <script src="../../src/controls.js" defer></script>
+  <script src="../../src/motion.js" defer></script>
   <script src="recette.js" defer></script>
 </head>
 <body class="nz-base">
-  <div class="example-bar" data-examples-menu></div>
+  <div class="example-bar" data-examples-menu data-ambient></div>
   <main class="recipe">
     <div class="recipe-pan"><svg viewBox="0 0 600 600" role="img" data-pan></svg></div>
     <header class="recipe-header">
@@ -41,12 +43,12 @@
     </section>
     <section class="recipe-timer" aria-label="Minuteur" data-timer>
       <div class="nz-ring" data-ring><div><strong data-clock></strong></div></div>
-      <button class="nz-button nz-button-secondary nz-control-lg" type="button" data-timer-toggle></button>
+      <button class="nz-button nz-button-secondary nz-control-lg nz-press" type="button" data-timer-toggle></button>
     </section>
     <nav class="recipe-nav" aria-label="Étapes">
-      <button class="nz-round-button nz-round-button-soft" type="button" aria-label="Étape précédente" data-previous><svg class="nz-icon" aria-hidden="true"><use href="../../src/icons/icons.svg#arrow-left"></use></svg></button>
+      <button class="nz-round-button nz-round-button-soft nz-press" type="button" aria-label="Étape précédente" data-previous><svg class="nz-icon" aria-hidden="true"><use href="../../src/icons/icons.svg#arrow-left"></use></svg></button>
       <ol data-steps></ol>
-      <button class="nz-round-button" type="button" aria-label="Étape suivante" data-next><svg class="nz-icon" aria-hidden="true"><use href="../../src/icons/icons.svg#arrow-right"></use></svg></button>
+      <button class="nz-round-button nz-press" type="button" aria-label="Étape suivante" data-next><svg class="nz-icon" aria-hidden="true"><use href="../../src/icons/icons.svg#arrow-right"></use></svg></button>
     </nav>
   </main>
 </body>

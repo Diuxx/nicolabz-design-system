@@ -10,3 +10,12 @@
 .example-bar hr { margin: 6px; border: 0; border-top: 1px solid var(--color-border); }
 .example-bar [data-theme-moon], .example-bar [data-theme-sun] { display: grid; }
 .example-bar [hidden] { display: none; }
+
+/* Loops carry .example-loop so that one button can freeze them all. */
+:root[data-paused] .example-loop { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .example-bar details[open] .nz-dropdown-panel { transform-origin: 100% 0; animation: nz-pop var(--duration-base) var(--ease-enter); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .example-bar .example-pause, .example-play { display: none; }
+}

@@ -84,8 +84,42 @@
     }
   }
 
+  // Automatic ride: slower around each station, stopped by any gesture.
+  const RIDE_SECONDS = 24;
+  let ride = 0;
+  function showRide() {
+    part("play").innerHTML = `${window.nicolabzExamples.icon(ride ? "pause" : "play")} ${ride ? "Arrêter" : "Faire le trajet"}`;
+  }
+  function stopRide() {
+    if (!ride) return;
+    cancelAnimationFrame(ride);
+    ride = 0;
+    showRide();
+  }
+  function startRide() {
+    let position = scroller.scrollLeft >= lengths.range - 2 ? 0 : scroller.scrollLeft;
+    let before = performance.now();
+    const tick = (now) => {
+      const nearest = Math.min(...lengths.offsets.map((offset) => Math.abs(offset - position))) / lengths.screen;
+      const speed = .45 + .9 * Math.min(1, nearest * 3);
+      position += (Math.min(100, now - before) / 1000) * (lengths.range / RIDE_SECONDS) * speed;
+      before = now;
+      scroller.scrollLeft = position;
+      if (position >= lengths.range) stopRide();
+      else ride = requestAnimationFrame(tick);
+    };
+    ride = requestAnimationFrame(tick);
+    showRide();
+  }
+  part("play").addEventListener("click", () => (ride ? stopRide() : startRide()));
+  for (const type of ["wheel", "pointerdown", "keydown"]) scroller.addEventListener(type, stopRide, { passive: true });
+
   let isQueued = false;
+  let rest = 0;
   scroller.addEventListener("scroll", () => {
+    train.dataset.moving = "";
+    clearTimeout(rest);
+    rest = setTimeout(() => delete train.dataset.moving, 160);
     if (isQueued) return;
     isQueued = true;
     requestAnimationFrame(() => { isQueued = false; update(); });
@@ -100,11 +134,14 @@
   for (const { element, link } of stops) {
     link.addEventListener("click", (event) => {
       event.preventDefault();
+      stopRide();
       scroller.scrollTo({ left: element.offsetLeft, behavior: isStill.matches ? "auto" : "smooth" });
     });
   }
 
   drawRelief();
   measure();
+  showRide();
+  window.nicolabzMotion.reveal();
   window.addEventListener("resize", measure);
 })();

@@ -23,6 +23,8 @@
   let month = 7;
   let selected = 0;
   let filter = null;
+  let shown = {};
+  const motion = window.nicolabzMotion;
 
   const next = (value) => (value % 12) + 1;
   function phaseOf(bed, value) {
@@ -61,14 +63,25 @@
     const y = Math.floor(index / COLUMNS) * 1.22;
     const plants = [[.25, .25], [.75, .25], [.5, .5], [.25, .75], [.75, .75]].map(([dx, dy]) => {
       const [left, top] = iso(x + dx, y + dy, 16);
-      return `<g transform="translate(${left.toFixed(1)} ${top.toFixed(1)})"><g class="plant">${SHAPES[bed.shape]}</g></g>`;
+      return `<g transform="translate(${left.toFixed(1)} ${top.toFixed(1)})"><g class="plant example-loop" data-shape="${bed.shape}">${SHAPES[bed.shape]}</g></g>`;
     });
-    return `<g class="bed nz-tone-${bed.tone}" role="button" tabindex="0" data-bed="${index}"><g class="bed-body">${box(x, y, 1, 1, 16, ["bed-top", "bed-left", "bed-right"])}${plants.join("")}</g></g>`;
+    return `<g class="bed nz-tone-${bed.tone}" role="button" tabindex="0" data-bed="${index}" style="--index: ${index}"><g class="bed-body">${box(x, y, 1, 1, 16, ["bed-top", "bed-left", "bed-right"])}${plants.join("")}</g></g>`;
   }
   function drawMap() {
     const lawn = box(-.32, -.32, 5.3, 4.08, 0, ["garden-lawn", "garden-lawn-edge", "garden-lawn-edge"]);
     const edge = box(-.32, -.32, 5.3, 4.08, -18, ["garden-lawn-edge", "garden-lawn-edge", "garden-lawn-edge"]);
     map.innerHTML = `<g transform="translate(-54 0)">${edge}${lawn}${BEDS.map(drawBed).join("")}</g>`;
+  }
+
+  const SEASONS = ["winter", "winter", "summer", "summer", "summer", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter"];
+  /** Snow, falling leaves or butterflies, spread the same way at every visit. */
+  function showAir() {
+    const season = SEASONS[month - 1];
+    if (part("air").dataset.air === season) return;
+    part("air").dataset.air = season;
+    const count = season === "summer" ? 3 : 22;
+    const wings = `<svg viewBox="-12 -10 24 20"><path d="M0 0C-4-12-13-9-11-2-10 3-4 3 0 0-5 3-8 9-4 9-1 9 0 4 0 0"/><path d="M0 0C4-12 13-9 11-2 10 3 4 3 0 0 5 3 8 9 4 9 1 9 0 4 0 0"/></svg>`;
+    part("air").innerHTML = Array.from({ length: count }, (_, index) => `<i class="example-loop" style="--index: ${index}; left: ${season === "summer" ? 30 + index * 17 : (index * 37) % 100}%">${season === "summer" ? wings : ""}</i>`).join("");
   }
 
   function showCard() {
@@ -97,9 +110,14 @@
     }
     const count = (phase) => phases.filter((value) => value === phase).length;
     part("month-name").textContent = MONTHS[month - 1];
+    part("month-name").style.setProperty("--letters", MONTHS[month - 1].length);
     part("summary").textContent = `${MONTHS[month - 1]} : ${count("sow")} à semer, ${count("harvest")} à récolter`;
     part("month").setAttribute("aria-valuetext", MONTHS[month - 1]);
     showCard();
+    showAir();
+    if (shown.month && shown.month !== month) motion.play(part("month-name"), "garden-turn");
+    if (shown.month && shown.selected !== selected) motion.play(part("card"), "nz-pop");
+    shown = { month, selected };
   }
 
   function selectFrom(event) {
@@ -124,5 +142,13 @@
   });
 
   drawMap();
+  if (!motion.reducedMotion()) {
+    // Plants grow from the ground once their bed is in place.
+    const garden = document.querySelector(".garden");
+    garden.dataset.entering = "";
+    for (const plant of map.querySelectorAll(".plant")) plant.style.scale = 0;
+    void garden.offsetWidth;
+    setTimeout(() => delete garden.dataset.entering, 2000);
+  }
   show();
 })();

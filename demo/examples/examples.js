@@ -31,11 +31,22 @@
         <span data-theme-moon>${icon("moon")}</span><span data-theme-sun hidden>${icon("sun")}</span>
       </button>`;
 
+  // Pages with a movement that never ends offer a way to stop it.
+  const PAUSE = `
+      <button class="nz-round-button nz-round-button-soft nz-press example-pause" type="button" aria-label="Figer les animations" aria-pressed="false">
+        <span class="nz-icon-swap">${icon("pause")}${icon("play")}</span>
+      </button>`;
+
   document.addEventListener("DOMContentLoaded", () => {
     const bar = document.querySelector("[data-examples-menu]");
-    bar.innerHTML = menuMarkup() + TOGGLE;
+    const isAmbient = bar.hasAttribute("data-ambient");
+    bar.innerHTML = menuMarkup() + (isAmbient ? PAUSE : "") + TOGGLE;
     window.nicolabzComponents.initializeDropdown(bar.querySelector("details"));
-    window.nicolabzTheme.initializeToggle(bar.querySelector(":scope > button"));
+    bar.querySelector(".example-pause")?.addEventListener("click", (event) => {
+      const isPaused = root.toggleAttribute("data-paused");
+      event.currentTarget.setAttribute("aria-pressed", String(isPaused));
+    });
+    window.nicolabzTheme.initializeToggle(bar.querySelector(":scope > button:last-child"));
   });
 
   window.nicolabzExamples = { icon };

@@ -30,3 +30,19 @@
   .day-summary { width: 100%; margin-inline: auto; }
   .day-center strong { font-size: 19vw; }
 }
+
+.example-play { justify-self: start; }
+.day-knob { transition: r var(--duration-fast); }
+.day-dial svg:active .day-knob { r: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .day-slice, .day-light, .day-night { stroke-dasharray: 1; animation: day-draw 700ms var(--ease-enter) backwards calc(var(--index, 0) * 55ms); }
+  .day-light, .day-night { animation-duration: 1400ms; }
+  .day-hour { animation: day-appear var(--duration-slow) backwards calc(var(--index) * 45ms); }
+  .day-sun:not([data-night]) { animation: day-shine 700ms var(--ease-emphasized); transform-box: fill-box; transform-origin: center; }
+  .day-summary .nz-distribution { transform-origin: 0 50%; }
+  .day-grow { animation: day-grow 700ms var(--ease-enter); }
+}
+@keyframes day-draw { from { stroke-dashoffset: 1; } }
+@keyframes day-appear { from { opacity: 0; } }
+@keyframes day-shine { from { scale: .4; } }
+@keyframes day-grow { from { scale: 0 1; } }

@@ -128,6 +128,8 @@ each part, and the [sign-in demo](../demo/sign-in.html) shows the page before it
 The pages in `demo/examples/` show how far a layout can move away from the workspace
 with the same tokens and components: a dial, a cooking mode, an illustrated plan, a
 newspaper and a horizontal journey. Their layout styles are examples, not public classes.
+They also combine the shared [animations](#animations) with their own; endless loops carry
+`.example-loop` so that the pause button of the menu can freeze them.
 
 ```html
 <div class="nz-workspace">

@@ -1,9 +1,10 @@
 (() => {
   const EGGS_PER_PERSON = 2;
-  const plural = (count, one, many) => `<b>${count} ${count > 1 ? many : one}</b>`;
+  const NBSP = "\u00a0";
+  const plural = (count, one, many) => `<b>${count}${NBSP}${count > 1 ? many : one}</b>`;
   // "layers" lists what is already in the pan; "minutes" adds a timer.
   const STEPS = [
-    { layers: [], text: (n) => `Sortez ${plural(n * EGGS_PER_PERSON, "œuf", "œufs")}, ${plural(n, "poivron", "poivrons")}, un oignon et <b>${n * 200} g</b> de tomates.` },
+    { layers: [], text: (n) => `Sortez ${plural(n * EGGS_PER_PERSON, "œuf", "œufs")}, ${plural(n, "poivron", "poivrons")}, un oignon et <b>${n * 200}${NBSP}g</b> de tomates.` },
     { layers: ["onion"], minutes: 5, text: () => "Faites fondre l’oignon à feu doux." },
     { layers: ["onion", "pepper"], minutes: 10, text: (n) => `Ajoutez ${n > 1 ? "les poivrons" : "le poivron"} en lanières.` },
     { layers: ["onion", "pepper", "sauce"], minutes: 15, text: () => "Versez les tomates et le cumin. Laissez épaissir." },
@@ -16,6 +17,7 @@
   const portions = document.querySelector("#portions");
   const timer = { total: 0, left: 0, tick: null };
   let step = 0;
+  const motion = window.nicolabzMotion;
 
   // The same positions at every visit: the pan must not change between two steps.
   function scatter(count, radius, seed) {
@@ -46,11 +48,15 @@
       ${layer("pepper", scatter(21, 195, 4).map(curve("pan-pepper", 27)))}
       ${layer("well", eggs.map(({ x, y }) => `<circle class="pan-well" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="47"/>`))}
       ${layer("egg", eggs.flatMap(({ x, y }) => [`<ellipse class="pan-white" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="50" ry="44"/>`, `<circle class="pan-yolk" cx="${(x + 4).toFixed(1)}" cy="${(y - 3).toFixed(1)}" r="19"/>`]))}
-      ${layer("herb", scatter(34, 205, 6).map(({ x, y, turn }) => `<ellipse class="pan-herb" rx="9" ry="4" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)})"/>`))}`;
+      <g class="pan-bubbles">${scatter(12, 190, 3).map(({ x, y }, index) => `<circle class="pan-bubble example-loop" style="--index: ${index}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${8 + (index % 3) * 4}"/>`).join("")}</g>
+      ${layer("herb", scatter(34, 205, 6).map(({ x, y, turn }) => `<ellipse class="pan-herb" rx="9" ry="4" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)})"/>`))}
+      <g class="pan-steam">${[190, 300, 410].map((x, index) => `<path class="example-loop" style="--index: ${index}" d="M${x} 330q-34-40 0-80t0-80t0-80"/>`).join("")}</g>`;
   }
 
   function showLayers() {
-    const { layers } = STEPS[step];
+    const { layers, minutes } = STEPS[step];
+    part("pan").toggleAttribute("data-hot", Boolean(minutes));
+    part("pan").toggleAttribute("data-simmering", Boolean(minutes) && layers.includes("sauce"));
     for (const layer of part("pan").querySelectorAll("[data-layer]")) layer.toggleAttribute("data-off", !layers.includes(layer.dataset.layer));
     const names = { onion: "oignon", pepper: "poivron", sauce: "sauce tomate", egg: "œufs", herb: "persil" };
     const visible = layers.map((name) => names[name]).filter(Boolean);
@@ -76,15 +82,17 @@
       timer.tick = setInterval(() => {
         // A hidden tab slows intervals down: the clock gives the remaining time.
         timer.left = Math.max(0, Math.round((end - Date.now()) / 1000));
-        if (timer.left === 0) stopTimer();
+        if (timer.left === 0) { stopTimer(); motion.play(part("timer"), "nz-shake"); }
         showTimer();
       }, 250);
     }
     showTimer();
   }
 
-  function showText() {
-    part("sentence").innerHTML = STEPS[step].text(portions.valueAsNumber);
+  function showText(isNewStep) {
+    const text = STEPS[step].text(portions.valueAsNumber);
+    // Quantities hold a non-breaking space, so that a word here is never a broken tag.
+    part("sentence").innerHTML = isNewStep ? text.split(" ").map((word, index) => `<span class="nz-title-word" style="--nz-motion-index: ${index}">${word}</span>`).join(" ") : text;
   }
   function goTo(index) {
     if (index < 0 || index >= STEPS.length) return;
@@ -100,9 +108,10 @@
       if (position === step) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
     }
-    showText();
+    showText(true);
     showLayers();
     showTimer();
+    motion.play(part("pan"), "recipe-toss");
   }
 
   part("steps").innerHTML = STEPS.map((_, index) => `<li><button type="button" aria-label="${index ? `Étape ${index}` : "Ingrédients"}"></button></li>`).join("");
@@ -123,7 +132,7 @@
     portions.value = Math.min(4, Math.max(1, Math.round(portions.valueAsNumber) || 1));
     drawPan();
     showLayers();
-    showText();
+    showText(false);
   });
 
   drawPan();

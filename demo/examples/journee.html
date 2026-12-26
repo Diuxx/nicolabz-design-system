@@ -12,11 +12,13 @@
   <link rel="stylesheet" href="../../src/styles/typography.css">
   <link rel="stylesheet" href="../../src/styles/components.css">
   <link rel="stylesheet" href="../../src/styles/icons.css">
+  <link rel="stylesheet" href="../../src/styles/motion.css">
   <link rel="stylesheet" href="examples.css">
   <link rel="stylesheet" href="journee.css">
   <script src="../../src/theme.js"></script>
   <script src="examples.js"></script>
   <script src="../../src/components.js" defer></script>
+  <script src="../../src/motion.js" defer></script>
   <script src="journee.js" defer></script>
 </head>
 <body class="nz-base">
@@ -34,8 +36,9 @@
       <p class="day-kicker" data-date></p>
       <h1 data-day></h1>
       <div class="nz-chip-list" role="group" aria-label="Jour" data-days></div>
+      <button class="nz-button nz-button-secondary nz-press example-play" type="button" data-play></button>
       <div class="nz-distribution" aria-hidden="true" data-shares></div>
-      <dl class="nz-summary-list" data-totals></dl>
+      <dl class="nz-summary-list nz-reveal-group" data-totals></dl>
       <p class="day-help">Faites tourner l’aiguille, ou utilisez les flèches du clavier.</p>
     </section>
   </main>

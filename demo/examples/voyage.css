@@ -37,7 +37,30 @@ body.nz-base { overflow: hidden; background: var(--color-nav); }
   .trip-stop h2 { font-size: 23vw; }
   .trip-title { top: 62px; }
   .trip-stop { padding-top: 128px; }
-  .trip-hud { flex-wrap: wrap; gap: 6px 24px; }
+  .trip-hud { flex-wrap: wrap; gap: 6px 10px; }
   .trip-hud nav { flex-basis: 100%; }
   .trip-hud a { padding-inline: 7px; font-size: 15px; }
+}
+
+.trip-clouds { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.trip-clouds svg { position: absolute; top: 9%; left: 62%; width: clamp(90px, 11vw, 170px); fill: color-mix(in srgb, var(--color-nav-active) 26%, transparent); }
+.trip-clouds svg:nth-child(2) { top: 43%; left: 24%; scale: .7; }
+.trip-clouds svg:nth-child(3) { top: 29%; left: 84%; scale: .85; }
+.trip-clouds svg:nth-child(4) { top: 51%; left: 58%; scale: .55; }
+/* Windows light up when the day goes down. */
+.trip-window { fill: color-mix(in oklab, var(--color-data3) calc(var(--dusk, 0) * 100%), var(--color-nav)); }
+.trip-hud .example-play { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .trip-clouds svg { left: 0; animation: trip-drift 90s linear infinite -56s; }
+  .trip-clouds svg:nth-child(2) { animation-duration: 130s; animation-delay: -42s; }
+  .trip-clouds svg:nth-child(3) { animation-duration: 105s; animation-delay: -84s; }
+  .trip-clouds svg:nth-child(4) { animation-duration: 150s; animation-delay: -84s; }
+  .trip-train { animation: trip-arrive 1300ms var(--ease-enter); }
+  .trip-train[data-moving] :is(.trip-car, .trip-window) { animation: trip-rattle 260ms ease-in-out infinite alternate; }
+}
+@keyframes trip-drift { from { translate: -20vw 0; } to { translate: 105vw 0; } }
+@keyframes trip-arrive { from { translate: -50vw 0; } }
+@keyframes trip-rattle { to { translate: 0 -1.2px; } }
+@media (max-width: 740px) {
+  .trip-hud .example-play { margin-left: auto; }
 }
