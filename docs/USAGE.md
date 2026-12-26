@@ -147,9 +147,8 @@ They also combine the shared [animations](#animations) with their own; endless l
 ```
 
 - Each `.nz-workspace-page` scrolls on its own. Hide the others with `hidden`.
-- At 740px and below, the navigation becomes a bar at the bottom with the names under
-  the icons. Call `window.nicolabzComponents.trackKeyboard()` once so it gives way to
-  the on-screen keyboard; it returns a cleanup function.
+- At 740px and below, the navigation becomes a row of icons at the top center,
+  without their names. Give each link an `aria-label`. Four entries fit.
 - `.nz-columns` shows one column at a time at 900px and below. Set `data-step` to
   `list`, `detail` or `reader`.
 - `.nz-workspace-background` accepts any decoration, such as a canvas. Honor

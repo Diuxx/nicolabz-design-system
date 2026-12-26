@@ -1011,7 +1011,7 @@
       "selector": ".nz-side-nav",
       "variants": {},
       "states": [],
-      "usage": "Use a nav with links holding an nz-icon and an nz-expand-label. At 740px and below it becomes a bottom bar with the names under the icons; call trackKeyboard() so it gives way to the on-screen keyboard. Set aria-current=\"page\"."
+      "usage": "Use a nav with links holding an nz-icon and an nz-expand-label. At 740px and below it becomes a row of icons at the top center without names, so give each link an aria-label. Set aria-current=\"page\"."
     },
     {
       "name": "Tool Rail",

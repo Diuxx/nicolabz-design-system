@@ -32,8 +32,8 @@ component gallery.
 - `src/theme.js` applies the selected color theme and light or dark mode, tracks system preferences, and
   exposes `window.nicolabzTheme`, including an accessible toggle initializer.
 - `src/components.js` exposes optional dependency-free helpers for tabs,
-  actionable toasts, tooltips, dropdown disclosures, floating cards, trees, history
-  rows and on-screen keyboard tracking.
+  actionable toasts, tooltips, dropdown disclosures, floating cards, trees and history
+  rows.
 - `src/controls.js` exposes `window.nicolabzControls` for explicitly mounted
   steppers, comboboxes, drop zones and image pickers. Each returns a destroy
   method to release event listeners and local previews.

@@ -1,5 +1,5 @@
 (() => {
-  const { initializeFloatingCard, initializeHistoryRow, initializeTree, trackKeyboard } = window.nicolabzComponents;
+  const { initializeFloatingCard, initializeHistoryRow, initializeTree } = window.nicolabzComponents;
   const root = document.documentElement;
   const views = document.querySelectorAll("[data-view]");
   const viewLinks = document.querySelectorAll(".nz-side-nav a, .nz-workspace-controls a");
@@ -25,7 +25,6 @@
 
   window.nicolabzTheme.initializeToggle(document.querySelector("[data-theme-toggle]"));
   window.nicolabzSelectMenu.initializeSelectMenus();
-  trackKeyboard();
   for (const row of document.querySelectorAll("[data-history-row]")) initializeHistoryRow(row);
   initializeTree(document.querySelector("[data-tree]"));
   for (const trigger of document.querySelectorAll("[data-card]")) {

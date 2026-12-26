@@ -32,31 +32,3 @@ test("chaque export du paquet existe", () => {
   }
 });
 
-test("le clavier tactile masque la navigation, pas le zoom", () => {
-  const attributes = new Set();
-  const listeners = {};
-  const viewport = {
-    scale: 1, width: 390, height: 844,
-    addEventListener: (type, listener) => { listeners[type] = listener; },
-    removeEventListener: (type) => { delete listeners[type]; }
-  };
-  const documentElement = {
-    toggleAttribute: (name, force) => force ? attributes.add(name) : attributes.delete(name),
-    removeAttribute: (name) => attributes.delete(name)
-  };
-  const window = { visualViewport: viewport };
-  vm.runInNewContext(read("src/components.js"), { window, document: { documentElement, querySelectorAll: () => [], addEventListener() {} }, WeakMap, Set, Map });
-
-  const dispose = window.nicolabzComponents.trackKeyboard();
-  viewport.height = 500;
-  listeners.resize();
-  assert.ok(attributes.has("data-keyboard"));
-  viewport.height = 800;
-  listeners.resize();
-  assert.ok(!attributes.has("data-keyboard"));
-  Object.assign(viewport, { scale: 2, height: 400 });
-  listeners.resize();
-  assert.ok(!attributes.has("data-keyboard"));
-  dispose();
-  assert.equal(listeners.resize, undefined);
-});

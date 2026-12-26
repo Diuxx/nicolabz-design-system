@@ -619,7 +619,7 @@
 .nz-toast-region {
   position: fixed;
   z-index: var(--z-toast, 1000);
-  inset-block-end: calc(var(--nz-bottom-nav-height, 0px) + var(--nz-toast-offset, 96px));
+  inset-block-end: var(--nz-toast-offset, 96px);
   inset-inline: 0;
   width: min(560px, calc(100% - 40px));
   max-height: calc(100dvh - 128px);
