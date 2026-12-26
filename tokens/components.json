@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.6.0",
   "source": "src/styles/components.css",
   "components": [
     {
@@ -10,6 +10,7 @@
         "primary": ".nz-button-primary",
         "secondary": ".nz-button-secondary",
         "ghost": ".nz-button-ghost",
+        "danger": ".nz-button-danger",
         "small": ".nz-control-sm",
         "medium": ".nz-control-md",
         "large": ".nz-control-lg"
@@ -26,15 +27,26 @@
       "name": "List Row",
       "description": "Full-width interactive data row, independent of navigation.",
       "selector": ".nz-list-row",
-      "variants": { "detail": ".nz-list-row-detail", "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
-      "states": ["hover", "focus-visible"],
+      "variants": {
+        "detail": ".nz-list-row-detail",
+        "small": ".nz-control-sm",
+        "medium": ".nz-control-md",
+        "large": ".nz-control-lg"
+      },
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
       "usage": "Combine with nz-button and nz-button-secondary; use a native button. Use aria-pressed only for toggleable rows, native disabled for unavailable actions, and a visible selection indicator. Place a secondary button beside the main row in nz-row-actions. Never nest interactive controls."
     },
     {
       "name": "Progress",
       "description": "Determinate progress with a native simple bar or an overlaid forecast.",
       "selector": ".nz-progress",
-      "variants": { "dual": ".nz-progress-dual", "slim": ".nz-progress-slim" },
+      "variants": {
+        "dual": ".nz-progress-dual",
+        "slim": ".nz-progress-slim"
+      },
       "states": [],
       "usage": "Use a labelled native progress element with value/max for simple progress. For dual progress, combine nz-progress and nz-progress-dual on a role=progressbar element with aria-valuemin, aria-valuemax, aria-valuenow and an accessible name; include decorative nz-progress-forecast and nz-progress-fill spans. Set --nz-progress-forecast and --nz-progress-value as percentages, and provide both values visibly outside the bar, with aria-valuetext for the combined meaning."
     },
@@ -85,7 +97,12 @@
         "readonly",
         "invalid"
       ],
-      "variants": { "compact": ".nz-form-panel-compact", "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
+      "variants": {
+        "compact": ".nz-form-panel-compact",
+        "small": ".nz-control-sm",
+        "medium": ".nz-control-md",
+        "large": ".nz-control-lg"
+      },
       "usage": "Use .nz-form-panel; associate labels using for/id. Apply one size modifier directly to a single-line input or select, not to the panel, textarea, checkbox or radio. Add .nz-field-label for grouped labels, and .nz-form-panel-compact for short fields. For errors set aria-invalid=\"true\" and aria-describedby to a .nz-field-error element."
     },
     {
@@ -101,7 +118,7 @@
         "current"
       ],
       "variants": {},
-      "usage": "Use .nz-nav-list with semantic navigation markup and aria-current=\"page\" for the current page."
+      "usage": "Use with links, or buttons for a selection. Set aria-current=\"page\" on the current page."
     },
     {
       "name": "Icon",
@@ -118,14 +135,23 @@
       "name": "Alert",
       "description": "Inline contextual messages with explicit status text.",
       "selector": ".nz-alert",
-      "variants": { "info": ".nz-alert-info", "success": ".nz-alert-success", "warning": ".nz-alert-warning", "error": ".nz-alert-error" },
-      "states": []
+      "variants": {
+        "info": ".nz-alert-info",
+        "success": ".nz-alert-success",
+        "warning": ".nz-alert-warning",
+        "error": ".nz-alert-error"
+      },
+      "states": [],
+      "usage": "The icon is drawn by the stylesheet. Use nz-alert-title and nz-alert-description for a longer message."
     },
     {
       "name": "Dialog",
       "description": "Native modal dialog.",
       "selector": ".nz-dialog",
-      "variants": { "sheet": ".nz-dialog-sheet" },
+      "variants": {
+        "sheet": ".nz-dialog-sheet",
+        "small": ".nz-dialog-small"
+      },
       "states": [],
       "usage": "Use a .nz-dialog-actions container for right-aligned, wrapping actions, including inside .nz-form-panel."
     },
@@ -135,7 +161,7 @@
       "selector": ".nz-toast",
       "variants": {},
       "states": [],
-      "usage": "Place a focusable live region directly under body. Call showToast(region, message, { variant, duration, dismissLabel, action, replace }); variant is info, success, warning or error. Add .nz-toast-region-bottom for bottom placement."
+      "usage": "Place a focusable live region directly under body. Call showToast(region, message, { variant, duration, dismissLabel, action, replace }); variant is info, success, warning or error. The region is centered above the bottom of the page; --nz-toast-offset sets the gap. Add .nz-toast-region-top or .nz-toast-region-end to move it."
     },
     {
       "name": "Switch",
@@ -183,7 +209,10 @@
       "name": "Spinner",
       "description": "Indeterminate loading indicator.",
       "selector": ".nz-spinner",
-      "variants": { "small": ".nz-spinner-sm", "large": ".nz-spinner-lg" },
+      "variants": {
+        "small": ".nz-spinner-sm",
+        "large": ".nz-spinner-lg"
+      },
       "states": []
     },
     {
@@ -197,7 +226,11 @@
       "name": "Icon Button",
       "description": "Compact labeled action using an icon.",
       "selector": ".nz-icon-button",
-      "variants": { "small": ".nz-control-sm", "medium": ".nz-control-md", "large": ".nz-control-lg" },
+      "variants": {
+        "small": ".nz-control-sm",
+        "medium": ".nz-control-md",
+        "large": ".nz-control-lg"
+      },
       "states": [],
       "usage": "Combine with nz-button and a color variant; give the button an accessible name. The size modifier also controls its width."
     },
@@ -206,7 +239,9 @@
       "description": "Bounded numeric entry with decrement and increment buttons.",
       "selector": ".nz-stepper",
       "variants": {},
-      "states": ["focus-visible"],
+      "states": [
+        "focus-visible"
+      ],
       "usage": "Use a labelled number input and two type=button controls with data-decrement and data-increment. Call initializeStepper."
     },
     {
@@ -214,7 +249,9 @@
       "description": "A compound field with prefixes, suffixes or unit selectors.",
       "selector": ".nz-input-group",
       "variants": {},
-      "states": ["focus-visible"],
+      "states": [
+        "focus-visible"
+      ],
       "usage": "Combine native inputs, selects, text affixes or buttons in an nz-form-panel. Label each interactive field."
     },
     {
@@ -222,7 +259,9 @@
       "description": "Searchable single selection with a separate submitted value.",
       "selector": ".nz-combobox",
       "variants": {},
-      "states": ["focus-visible"],
+      "states": [
+        "focus-visible"
+      ],
       "usage": "Initialize with items containing id and label. Only a selected ID is submitted. Include a live status and a labelled listbox."
     },
     {
@@ -230,7 +269,9 @@
       "description": "Local image selection and preview with optional capture.",
       "selector": ".nz-image-picker",
       "variants": {},
-      "states": ["focus-visible"],
+      "states": [
+        "focus-visible"
+      ],
       "usage": "Initialize with an optional maxBytes limit. Listen to nz-image-change and release preview URLs by calling destroy."
     },
     {
@@ -238,15 +279,23 @@
       "description": "Keyboard-accessible drop destination.",
       "selector": ".nz-dropzone",
       "variants": {},
-      "states": ["focus-visible"],
+      "states": [
+        "focus-visible"
+      ],
       "usage": "Use a native button. Supply onDrop and an equivalent onActivate, with an optional transfer type."
     },
     {
       "name": "Segmented Control",
       "description": "Compact single-choice control based on native radio buttons.",
       "selector": ".nz-segmented-control",
-      "variants": { "tiles": ".nz-segmented-tiles", "surface": ".nz-segmented-surface" },
-      "states": ["focus-visible", "disabled"],
+      "variants": {
+        "tiles": ".nz-segmented-tiles",
+        "surface": ".nz-segmented-surface"
+      },
+      "states": [
+        "focus-visible",
+        "disabled"
+      ],
       "usage": "Use a fieldset with a nz-segmented-legend and labels containing same-name native radio inputs followed by text spans; use unique group names per control. The checked radio is the selected segment. No JavaScript required."
     },
     {
@@ -268,8 +317,12 @@
       "name": "Accordion",
       "description": "Expandable content based on native details.",
       "selector": ".nz-accordion",
-      "variants": { "plain": ".nz-accordion-plain" },
-      "states": []
+      "variants": {
+        "plain": ".nz-accordion-plain",
+        "compact": ".nz-accordion-compact"
+      },
+      "states": [],
+      "usage": "Use a details element with a summary and a div. The summary accepts an nz-icon, nz-accordion-title with an optional small, and nz-accordion-meta."
     },
     {
       "name": "Table",
@@ -277,7 +330,8 @@
       "selector": ".nz-table",
       "variants": {
         "compact": ".nz-table-compact",
-        "sticky": ".nz-table-sticky"
+        "sticky": ".nz-table-sticky",
+        "checks": ".nz-table-checks"
       },
       "states": [],
       "usage": "Wrap in a named, focusable .nz-table-container. Name the table with a caption or aria-label and use scoped headers. Add data-sortable and/or data-filterable to opt in; components.js initializes these tables automatically. Call initializeTable(table) for dynamically inserted tables. Combine .nz-table with .nz-table-compact or .nz-table-sticky as needed. Use data-sort-type=\"number\" on a column header for numeric sorting, .nz-table-align-end on numeric cells and .nz-table-group on group rows."
@@ -412,7 +466,10 @@
       "description": "Color theme choice with live swatches.",
       "selector": ".nz-theme-picker",
       "variants": {},
-      "states": ["hover", "focus-visible"],
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
       "usage": "Load themes.css. Use a fieldset with a legend and labels holding a radio whose value is a theme name, a nz-theme-swatch with the same data-palette and four empty spans, then the visible name. Set data-default-palette and call window.nicolabzTheme.initializePalettePicker(fieldset)."
     },
     {
@@ -448,6 +505,171 @@
       "usage": "Use a labelled list of nz-bar buttons with --nz-bar-value as a percentage of the maximum, an accessible name containing the value, and aria-pressed on the selected bar."
     },
     {
+      "name": "Round Button",
+      "description": "Circular icon action for floating controls and headers.",
+      "selector": ".nz-round-button",
+      "variants": {
+        "soft": ".nz-round-button-soft",
+        "small": ".nz-control-sm"
+      },
+      "states": [
+        "hover",
+        "focus-visible",
+        "disabled"
+      ],
+      "usage": "Use a native button or link with an accessible name. Add nz-round-button-soft over a decorated page. aria-pressed, aria-expanded and aria-current=\"page\" have dedicated styles."
+    },
+    {
+      "name": "Expand Button",
+      "description": "Icon action whose label unfolds on hover, focus or while expanded.",
+      "selector": ".nz-expand-button",
+      "variants": {},
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
+      "usage": "Place an nz-icon, an nz-expand-label and an optional b counter in a button. Give the button an accessible name including the counter."
+    },
+    {
+      "name": "Link Button",
+      "description": "Low-emphasis text action.",
+      "selector": ".nz-link-button",
+      "variants": {
+        "danger": ".nz-link-button-danger"
+      },
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
+      "usage": "Use a native button for an action. Use a real link for navigation."
+    },
+    {
+      "name": "Chip",
+      "description": "Rounded toggle for filters and quick choices.",
+      "selector": ".nz-chip",
+      "variants": {
+        "square": ".nz-chip-square"
+      },
+      "states": [
+        "hover",
+        "focus-visible",
+        "disabled"
+      ],
+      "usage": "Use native buttons with aria-pressed inside a labelled nz-chip-list group. Add nz-chip-list-scroll to keep one scrolling line. An nz-dot shows a collection color. Use a segmented control for an exclusive setting."
+    },
+    {
+      "name": "Select Menu",
+      "description": "Searchable list opened over a native select.",
+      "selector": ".nz-select-field",
+      "variants": {},
+      "states": [],
+      "usage": "Wrap a select followed by a chevron-down nz-icon in nz-select-field. Load select-menu.js and call window.nicolabzSelectMenu.initializeSelectMenus() once. Every single-choice select is handled, including later ones; data-native opts out. optgroup becomes a title and data-detail a note. The panel is created by the script."
+    },
+    {
+      "name": "Search Field",
+      "description": "Search input with a leading icon.",
+      "selector": ".nz-search-field",
+      "variants": {},
+      "states": [],
+      "usage": "Place an nz-icon before an input type=search and label the input."
+    },
+    {
+      "name": "Checklist",
+      "description": "Scrollable multiple choice with hints, colors and locked rows.",
+      "selector": ".nz-checklist",
+      "variants": {},
+      "states": [],
+      "usage": "Use labels holding a checkbox, a span and an optional small. A nz-tone class colors the checkbox. Use nz-checklist-locked on a div for a row that needs an authorization."
+    },
+    {
+      "name": "Setting Card",
+      "description": "Card of settings with a name on the left and a control on the right.",
+      "selector": ".nz-setting-card",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-setting-row for each setting, nz-setting-label with a small for an explanation, hr between groups and nz-setting-hint with an optional data-tone for feedback."
+    },
+    {
+      "name": "Setting Row",
+      "description": "One setting on a line, stacked on a phone.",
+      "selector": ".nz-setting-row",
+      "variants": {},
+      "states": [],
+      "usage": "Use inside nz-setting-card."
+    },
+    {
+      "name": "Save Bar",
+      "description": "Sticky bar for unsaved changes.",
+      "selector": ".nz-save-bar",
+      "variants": {},
+      "states": [],
+      "usage": "Place at the end of the form. First child: status or a link button leading to the first problem; then nz-save-bar-actions."
+    },
+    {
+      "name": "Floating Card",
+      "description": "Non-modal card anchored to a button.",
+      "selector": ".nz-floating-card",
+      "variants": {
+        "below": ".nz-floating-card-below",
+        "start": ".nz-floating-card-start"
+      },
+      "states": [],
+      "usage": "Place the trigger and the card in a positioned parent, give the card an id and call initializeFloatingCard(trigger, card, { onOpen }). It opens above and aligned to the end by default."
+    },
+    {
+      "name": "History Row",
+      "description": "History entry with rename and delete actions.",
+      "selector": ".nz-history-row",
+      "variants": {},
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
+      "usage": "Use nz-history-open, then controls marked data-part: more, actions, rename and form. Call initializeHistoryRow(row, { onRename }). Ask for confirmation in a dialog before deleting."
+    },
+    {
+      "name": "Gauge",
+      "description": "Share of a limit already used, with advice.",
+      "selector": ".nz-gauge",
+      "variants": {},
+      "states": [],
+      "usage": "Set --nz-gauge-value to a percentage and data-over when the excess blocks the action. State both values as text. Add nz-gauge-floating to keep it above a save bar."
+    },
+    {
+      "name": "File List",
+      "description": "Attached files with their size, preview or error.",
+      "selector": ".nz-file-list",
+      "variants": {},
+      "states": [],
+      "usage": "Use a labelled list of nz-file items: optional img, a span holding strong and small, and a remove button naming the file. data-tone=\"error\" marks a refused file."
+    },
+    {
+      "name": "Bubble Count",
+      "description": "Counter over a navigation entry or a button.",
+      "selector": ".nz-bubble-count",
+      "variants": {
+        "alert": ".nz-bubble-count-alert"
+      },
+      "states": [],
+      "usage": "Place in a positioned parent and include the count in the accessible name of the control."
+    },
+    {
+      "name": "Metric Strip",
+      "description": "Key figures side by side, separated by a rule.",
+      "selector": ".nz-metric-strip",
+      "variants": {},
+      "states": [],
+      "usage": "Use div children holding an optional nz-icon and a span with a strong value followed by its label."
+    },
+    {
+      "name": "Distribution",
+      "description": "Shares of a total as one segmented bar.",
+      "selector": ".nz-distribution",
+      "variants": {},
+      "states": [],
+      "usage": "Give each child a nz-tone class and --nz-share. Hide the bar from assistive technology and pair it with nz-legend."
+    },
+    {
       "name": "Application Shell",
       "description": "Centered, responsive application frame.",
       "source": "src/styles/layout.css",
@@ -479,7 +701,9 @@
       "description": "Responsive primary navigation: top capsule on desktop and tablet, fixed bottom bar on mobile (590px and below).",
       "source": "src/styles/layout.css",
       "selector": ".nz-top-nav",
-      "variants": { "icons": ".nz-top-nav-icons" },
+      "variants": {
+        "icons": ".nz-top-nav-icons"
+      },
       "states": [],
       "usage": "Use a single navigation landmark with nz-nav-link anchors and aria-current=\"page\" for the active route."
     },
@@ -748,6 +972,198 @@
       "variants": {},
       "states": [],
       "usage": "Provide a visible pause control toggling data-paused. Use once per page."
+    },
+    {
+      "name": "Workspace",
+      "description": "Framed full-screen page with floating controls. Each page scrolls on its own.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-workspace",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-workspace-surface with nz-workspace-page children, hidden except the current one. nz-workspace-background holds an optional decoration."
+    },
+    {
+      "name": "Workspace Page",
+      "description": "Scroll area of one view.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-workspace-page",
+      "variants": {
+        "content": ".nz-workspace-page-content",
+        "narrow": ".nz-workspace-page-narrow",
+        "dotted": ".nz-workspace-page-dotted"
+      },
+      "states": [],
+      "usage": "Add nz-workspace-page-content for centered content clear of the floating controls."
+    },
+    {
+      "name": "Workspace Controls",
+      "description": "Global actions floating at the top right.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-workspace-controls",
+      "variants": {},
+      "states": [],
+      "usage": "Theme first, then settings or profile, as soft round buttons."
+    },
+    {
+      "name": "Side Navigation",
+      "description": "Floating vertical navigation whose labels unfold on hover or focus.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-side-nav",
+      "variants": {},
+      "states": [],
+      "usage": "Use a nav with links holding an nz-icon and an nz-expand-label. At 740px and below it becomes a bottom bar with the names under the icons; call trackKeyboard() so it gives way to the on-screen keyboard. Set aria-current=\"page\"."
+    },
+    {
+      "name": "Tool Rail",
+      "description": "Vertical tools over a map or a canvas.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-tool-rail",
+      "variants": {},
+      "states": [],
+      "usage": "Use round buttons, with aria-pressed for modes."
+    },
+    {
+      "name": "Dock",
+      "description": "Input docked at the bottom with a status on its left.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-dock",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-dock-info and nz-dock-center holding nz-dock-form. The form combines nz-round-button, nz-dock-field, nz-dock-pill and nz-dock-send."
+    },
+    {
+      "name": "Side Panel",
+      "description": "Collapsible history beside a discussion.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-side-panel",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-side-panel-actions, then nz-side-panel-body with an nz-search-field and an nz-nav-list of buttons. It becomes a card when space is short."
+    },
+    {
+      "name": "Chat",
+      "description": "Discussion page with a scrolling log above a dock.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-chat",
+      "variants": {},
+      "states": [],
+      "usage": "Combine with nz-workspace-page. Use nz-chat-scroll, nz-chat-empty and nz-chat-log."
+    },
+    {
+      "name": "Message",
+      "description": "Question bubble or plain reply.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-message",
+      "variants": {
+        "question": ".nz-message-question"
+      },
+      "states": [],
+      "usage": "Use an article. A reply holds nz-prose and nz-message-meta."
+    },
+    {
+      "name": "Citation",
+      "description": "Mark opening the source of a statement.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-citation",
+      "variants": {},
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
+      "usage": "Use a button named after its source."
+    },
+    {
+      "name": "Quote",
+      "description": "Excerpt used as evidence.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-quote",
+      "variants": {},
+      "states": [],
+      "usage": "Use on a blockquote."
+    },
+    {
+      "name": "Columns",
+      "description": "Joined list, detail and reader. The selected row takes the color of the column it opens.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-columns",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-columns-list, nz-columns-detail and nz-columns-reader. Below 900px, data-step (list, detail, reader) names the visible column; give each step an nz-columns-back action."
+    },
+    {
+      "name": "Column Row",
+      "description": "Entry of a joined column.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-column-row",
+      "variants": {},
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
+      "usage": "Use a button with aria-current=\"true\" on the open entry."
+    },
+    {
+      "name": "Result Panel",
+      "description": "Search results floating over a map.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-result-panel",
+      "variants": {},
+      "states": [],
+      "usage": "Use a heading and an ordered list of nz-result buttons, each followed by an optional nz-result-excerpt."
+    },
+    {
+      "name": "Prose",
+      "description": "Typography for documents, replies and reports.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-prose",
+      "variants": {},
+      "states": [],
+      "usage": "Wrap rendered text. Sanitize external HTML in the application first."
+    },
+    {
+      "name": "Tree",
+      "description": "Selectable keys with an example and a size.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-tree",
+      "variants": {},
+      "states": [],
+      "usage": "Use a nested list. Each li holds nz-tree-row, with a folding round button, a checkbox label, nz-tree-example and nz-tree-size, then its ul. Call nicolabzComponents.initializeTree(tree)."
+    },
+    {
+      "name": "Thread",
+      "description": "Ordered passes with what goes through between them.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-thread",
+      "variants": {},
+      "states": [],
+      "usage": "Use an ordered list. nz-thread-step items are numbered; nz-thread-flow items describe the data. Set nz-thread-surface to the color behind the list."
+    },
+    {
+      "name": "Steps",
+      "description": "Horizontal stages of a job.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-steps",
+      "variants": {},
+      "states": [],
+      "usage": "Use an ordered list with an nz-icon, a label and a small status text. data-state is done, running or error."
+    },
+    {
+      "name": "Log",
+      "description": "Monospaced live log.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-log",
+      "variants": {},
+      "states": [],
+      "usage": "Use a focusable, labelled region of nz-log-line rows: time, level, section, message. Set data-level to info, warning or error."
+    },
+    {
+      "name": "Sign In",
+      "description": "Framed page with one centered sign-in card.",
+      "source": "src/styles/workspace.css",
+      "selector": ".nz-sign-in",
+      "variants": {},
+      "states": [],
+      "usage": "Use nz-workspace and nz-workspace-surface around it, inside nz-workspace-page nz-workspace-page-dotted. nz-sign-in-card holds an optional nz-sign-in-mark, h1, a paragraph and a form."
     }
   ]
 }

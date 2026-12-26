@@ -4,7 +4,7 @@
 
 Nicolabz Design System is a lightweight, framework-agnostic design system providing reusable themes, styles, and components across multiple applications.
 
-Its visual identity follows the **Minimalist Monochrome UI / Soft Spectrum** aesthetic.
+Its visual identity follows **Cortex**, which is the visual reference: soft borderless surfaces, rounded controls and the Hanken Grotesk typeface. When both differ, align this repository with Cortex.
 
 The goal is to ensure visual consistency, simplicity, accessibility, and maintainability without introducing unnecessary dependencies.
 
@@ -12,14 +12,18 @@ The goal is to ensure visual consistency, simplicity, accessibility, and maintai
 
 The project is organized around centralized design tokens and reusable styles.
 
-- `tokens/palette.json` — Single source of truth for theme colors and design tokens.
+- `tokens/themes/*.json` — Single source of truth for colors, one file per theme with light and dark modes.
+- `tokens/palette.json` — Default theme and single source of truth for the other design tokens.
 - `scripts/build-tokens.js` — Generates CSS variables from the token definitions.
-- `src/styles/theme.css` — Generated CSS variables. Never edit manually.
+- `src/styles/theme.css` and `src/styles/themes/*.css` — Generated CSS variables. Never edit manually.
 - `src/styles/components.css` — Shared component styles.
 - `src/styles/typography.css` — Typography definitions.
+- `src/styles/fonts.css` and `src/fonts/` — Optional Hanken Grotesk files.
 - `src/styles/layout.css` — Opt-in Pécule-inspired shell and page compositions.
+- `src/styles/workspace.css` — Opt-in full-screen workspace from Cortex.
 - `docs/APP-SHELL.md` and `docs/PAGE-PATTERNS.md` — Canonical application layout and page composition rules.
-- `src/theme.js` — Light and dark theme management.
+- `src/theme.js` — Color theme and light or dark mode management.
+- `src/components.js`, `src/controls.js`, `src/select-menu.js` — Optional interactive helpers.
 - `docs/DESIGN.md` — Visual identity and design guidelines.
 - `docs/RESUME.md` — Concise architectural summary.
 
@@ -29,7 +33,7 @@ For any interface creation or modification:
 
 - Read and follow [DESIGN.md](DESIGN.md).
 - Follow [APP-SHELL.md](APP-SHELL.md) and [PAGE-PATTERNS.md](PAGE-PATTERNS.md) for application interfaces.
-- Preserve the existing Minimalist Monochrome UI aesthetic.
+- Preserve the visual identity shared with Cortex.
 - Support both light and dark themes.
 - Reuse existing design tokens, components, and styles.
 - Prefer simple, accessible, and responsive interfaces.
@@ -57,13 +61,13 @@ For any interface creation or modification:
 
 ## 4. Design Tokens
 
-`tokens/palette.json` is the **single source of truth** for design values.
+`tokens/palette.json` and `tokens/themes/*.json` are the **single source of truth** for design values.
 
 - Never duplicate existing colors or design tokens.
 - Never hardcode values when an appropriate token exists.
 - Never override global design tokens locally in consuming applications.
-- Modify `tokens/palette.json` to change global design values.
-- Run `npm run build` to regenerate `src/styles/theme.css`.
+- Modify `tokens/themes/*.json` to change colors and `tokens/palette.json` to change other global values.
+- Run `npm run build` to regenerate the theme stylesheets.
 - Never manually edit generated files.
 - Keep light and dark themes consistent.
 
@@ -109,7 +113,7 @@ The design system maintains a centralized component catalog:
 
 ## Demo Maintenance
 
-`demo/index.html` is the component reference showcase; `demo/app-shell.html` and `demo/page-patterns.html` demonstrate application composition.
+`demo/index.html` is the component reference showcase; `demo/app-shell.html` and `demo/page-patterns.html` demonstrate application composition; `demo/workspace.html` and `demo/sign-in.html` demonstrate the full-screen workspace; `demo/animations.html` demonstrates motion.
 
 It must accurately reflect the current components, themes, and supported behaviors.
 

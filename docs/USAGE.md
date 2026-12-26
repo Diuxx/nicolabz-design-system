@@ -17,7 +17,21 @@ npm install "github:Diuxx/nicolabz-design-system#REF"
 Replace `REF` with a verified tag or commit SHA. The package exports
 `theme.css`, `themes.css`, `components.css`, `tables.css`, `typography.css`, `decorations.css`, `icons.css`,
 `icons.svg`, `landscape.svg`, `theme.js`, `components.js`, `controls.js`,
-`calendar.js`, `month-picker.js`, `motion.css`, `motion.js`, and `layout.css`.
+`calendar.js`, `month-picker.js`, `motion.css`, `motion.js`, `layout.css`, `workspace.css`,
+`fonts.css`, the font files under `fonts/`, and `select-menu.js`.
+
+### Moving from 0.5 to 0.6
+
+- The default theme is now `cortex`. To keep the previous colors, load
+  `themes/forest.css` and set `data-palette="forest"` on the root element.
+- Custom themes need eight more colors: `soft`, `bubble`, `dots`, `frame`, `nav`,
+  `navText`, `navActive` and `navActiveText`.
+- Corner sizes are 6px (`xs`), 10px (`sm`), 14px (`md`), 20px (`lg`), 28px (`xl`)
+  and `full`. `--radius-sm` was 8px.
+- Buttons are fully rounded and 40px high. Fields use `--control-field-height` (44px).
+- Panels, dialogs and fields have no visible border at rest.
+- Toasts appear centered above the bottom of the page. `.nz-toast-region-bottom` is no
+  longer needed; use `.nz-toast-region-top` or `.nz-toast-region-end` to move them.
 
 ## CSS and Theme
 
@@ -29,7 +43,8 @@ import "@nicolabz/design-system/components.css";
 import "@nicolabz/design-system/icons.css";
 ```
 
-`typography.css` and `decorations.css` are optional. In Angular, add global
+`typography.css`, `decorations.css` and `fonts.css` are optional. `fonts.css` loads the
+Hanken Grotesk files from `../fonts/`; without it, the system font is used. In Angular, add global
 styles through the build configuration rather than importing them per
 component. `theme.js` accesses `window` and `document`; run it only in the
 browser. For static HTML, load it synchronously in `<head>` if the theme should
@@ -41,8 +56,8 @@ Every color lives in one file per theme, with a light and a dark mode:
 
 ```text
 tokens/palette.json            default theme name, spacing, radii, controls, layers
-tokens/themes/forest.json      default colors (dark green)
-tokens/themes/<name>.json      ocean, indigo, plum, terracotta, honey, monochrome
+tokens/themes/cortex.json      default colors (green)
+tokens/themes/<name>.json      forest, ocean, indigo, plum, terracotta, honey, monochrome
         |
         v  npm run build
 src/styles/theme.css           shared dimensions and the default theme
@@ -103,6 +118,42 @@ Use the generated stacking tokens in ascending order: `--z-base`,
 An open profile menu raises its isolated shell to the header layer as well.
 These values order sibling contexts. Native modal dialogs occupy the browser
 top layer regardless of these values.
+
+## Workspace
+
+`workspace.css` is the full-screen layout of Cortex. Load it after `components.css`
+and `icons.css`. The [workspace demo](../demo/workspace.html) has the complete markup of
+each part, and the [sign-in demo](../demo/sign-in.html) shows the page before it.
+
+The pages in `demo/examples/` show how far a layout can move away from the workspace
+with the same tokens and components: a dial, a cooking mode, an illustrated plan, a
+newspaper and a horizontal journey. Their layout styles are examples, not public classes.
+They also combine the shared [animations](#animations) with their own; endless loops carry
+`.example-loop` so that the pause button of the menu can freeze them.
+
+```html
+<div class="nz-workspace">
+  <main class="nz-workspace-surface">
+    <div class="nz-workspace-controls">…</div>
+    <nav class="nz-side-nav" aria-label="Main navigation">
+      <a href="#search" aria-current="page" aria-label="Search">
+        <svg class="nz-icon" aria-hidden="true"><use href="/icons.svg#search"></use></svg>
+        <span class="nz-expand-label">Search</span>
+      </a>
+    </nav>
+    <section class="nz-workspace-page nz-workspace-page-content">…</section>
+  </main>
+</div>
+```
+
+- Each `.nz-workspace-page` scrolls on its own. Hide the others with `hidden`.
+- At 740px and below, the navigation becomes a bar at the bottom with the names under
+  the icons. Call `window.nicolabzComponents.trackKeyboard()` once so it gives way to
+  the on-screen keyboard; it returns a cleanup function.
+- `.nz-columns` shows one column at a time at 900px and below. Set `data-step` to
+  `list`, `detail` or `reader`.
+- `.nz-workspace-background` accepts any decoration, such as a canvas. Honor
+  reduced-motion preferences in the application.
 
 ## Using Icons
 
@@ -254,6 +305,41 @@ operation, concurrency checks and error reporting. Set `replace: true` to
 remove previous helper-created toasts in the same region immediately and
 invalidate their actions. By default messages stack.
 
+Use `.nz-dialog-small` for a confirmation. For a deletion, put Cancel first and a
+`.nz-button-danger` action second.
+
+### Cortex components
+
+Load `select-menu.js` and call it once. It opens a searchable list over every
+single-choice `select`, including those added later. The native select keeps its value,
+its events and its validation.
+
+```js
+const dispose = window.nicolabzSelectMenu.initializeSelectMenus();
+```
+
+`optgroup` becomes a title and `data-detail` on an option a note on the right. Search
+appears from nine options. `data-native` on a select keeps the browser list.
+
+```js
+const components = window.nicolabzComponents;
+components.initializeFloatingCard(trigger, card, { onOpen });
+components.initializeTree(tree);
+components.initializeHistoryRow(row, { onRename: (title) => save(title) });
+```
+
+- **Floating card**: non-modal; one stays open at a time. Escape and an outside press
+  close it. `onOpen` may be asynchronous and return `false` to cancel. The returned
+  object has `open()`, `close()` and `destroy()`.
+- **Tree**: folds branches and links each checkbox to those below. Call `refresh()`
+  after changing checkboxes in code.
+- **History row**: shows rename and delete actions and edits the title in place. The
+  application asks for confirmation before deleting.
+
+The other components need no script: round, expanding and text buttons, chips, checklist,
+setting card, save bar, gauge, distribution, metric strip, file list and bubble count.
+Their markup is in the gallery and their rules in `tokens/components.json`.
+
 ### Compound fields and file selection
 
 Copy the markup from each linked gallery example. Load `controls.js` after
@@ -327,9 +413,9 @@ inside each radio's adjacent span.
 
 ### Form controls, loading and icon buttons
 
-By default, buttons, form inputs, selects, tabs, and other shared controls use a 40px
-minimum height, increasing to at least 44px for coarse pointers. The values come from
-`--control-height` and `--control-touch-height`. Long text and larger fonts may
+By default, buttons use a 40px minimum height, increasing to at least 44px for coarse
+pointers. Form inputs, selects and tabs use 44px. The values come from
+`--control-height`, `--control-touch-height` and `--control-field-height`. Long text and larger fonts may
 increase the rendered height.
 
 Apply one optional size modifier directly to a button or icon button, or to a
@@ -339,7 +425,7 @@ tokens; button colors, states and form semantics remain unchanged.
 | Modifier | Minimum height | Intended use |
 | --- | --- | --- |
 | `.nz-control-sm` | `--control-height-sm` (32px) | Dense tables, filters and compact actions |
-| `.nz-control-md` | `--control-height` (40px) | Default forms and actions; omitting the class is equivalent |
+| `.nz-control-md` | `--control-height` (40px) | Default actions; omitting the class is equivalent on a button |
 | `.nz-control-lg` | `--control-height-lg` (48px) | Prominent actions and key input fields |
 
 Use matching sizes for related controls. On coarse pointers the small and medium

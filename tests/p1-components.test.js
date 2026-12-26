@@ -12,7 +12,8 @@ const catalog = require("../tokens/components.json");
 const layoutDemos = ["app-shell.html", "page-patterns.html"].map((name) => fs.readFileSync(path.join(root, "demo", name), "utf8")).join("\n");
 
 const motionDemo = fs.readFileSync(path.join(root, "demo/animations.html"), "utf8");
-const demoBySource = { "src/styles/layout.css": layoutDemos, "src/styles/motion.css": motionDemo };
+const workspaceDemo = ["workspace.html", "sign-in.html"].map((name) => fs.readFileSync(path.join(root, "demo", name), "utf8")).join("\n");
+const demoBySource = { "src/styles/workspace.css": workspaceDemo, "src/styles/layout.css": layoutDemos, "src/styles/motion.css": motionDemo };
 
 const aliases = ["button", "button-primary", "button-secondary", "panel", "panel-muted", "badge", "badge-success", "tag", "form-panel", "nav-list"];
 

@@ -1,0 +1,66 @@
+/* The page is the journey: scrolling moves the train, the light and the altitude. */
+body.nz-base { overflow: hidden; background: var(--color-nav); }
+.trip { --trip-ink: var(--color-nav-active); position: relative; height: 100dvh; min-height: 540px; overflow: hidden; color: var(--trip-ink); background: linear-gradient(color-mix(in oklab, var(--color-data1) calc(var(--light, .4) * 44%), var(--color-nav)), color-mix(in oklab, var(--color-data3) calc(var(--dusk, 0) * 46%), color-mix(in oklab, var(--color-data1) calc(var(--light, .4) * 62%), var(--color-nav))) 75%); }
+.trip-title { position: absolute; z-index: 3; top: 20px; left: clamp(18px, 4vw, 60px); margin: 0; font-size: 20px; letter-spacing: -.01em; }
+.trip-title small { display: block; font-size: 14px; font-weight: 500; }
+.trip-sun { position: absolute; top: calc(16% + var(--sun-drop, 0) * 52%); left: calc(6% + var(--progress, 0) * 84%); width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-data3) 82%, white); }
+.trip-far { position: absolute; bottom: 0; left: 0; height: 74%; fill: color-mix(in oklab, var(--color-data1) 42%, var(--color-nav)); will-change: transform; }
+.trip-scroll { position: absolute; inset: 0; overflow: auto hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.trip-scroll::-webkit-scrollbar { display: none; }
+.trip-scroll:focus-visible { outline: 3px solid var(--trip-ink); outline-offset: -6px; }
+.trip-track { position: relative; display: flex; height: 100%; width: max-content; }
+.trip-ground { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.trip-hill { fill: color-mix(in oklab, var(--color-nav) 82%, black); }
+.trip-rail { fill: none; stroke: var(--color-nav-active); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.trip-stop { position: relative; box-sizing: border-box; width: max(76vw, 620px); padding: clamp(84px, 13dvh, 140px) 40px 0 clamp(18px, 7vw, 110px); }
+.trip-stop:last-child { width: 100vw; }
+.trip-stop p { margin: 0; }
+.trip-stop h2 { margin: 0 0 0 -.05em; font-size: clamp(72px, 13vw, 210px); font-weight: 800; line-height: .9; letter-spacing: -.07em; }
+.trip-time { font-size: clamp(20px, 2.2vw, 32px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.trip-station { font-size: clamp(18px, 1.8vw, 26px); font-weight: 500; }
+.trip-stop .trip-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-3); }
+.trip-stop .trip-tip { max-width: 30ch; margin-top: var(--space-3); font-size: 17px; }
+.trip-train { position: absolute; z-index: 2; top: 0; left: 0; width: clamp(140px, 15vw, 215px); overflow: visible; pointer-events: none; will-change: transform; }
+.trip-car { fill: var(--color-nav-active); }
+.trip-window { fill: var(--color-nav); }
+.trip-hud { position: absolute; z-index: 3; inset: auto 0 0; display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); padding: 12px clamp(18px, 4vw, 60px) max(16px, env(safe-area-inset-bottom)); }
+.trip-hud p { flex: none; min-width: 86px; margin: 0; }
+.trip-hud strong { display: block; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.trip-hud small { font-size: 14px; }
+.trip-hud nav { display: flex; flex: 1; justify-content: space-between; gap: 2px; min-width: 0; }
+.trip-hud a { display: grid; place-items: center; min-height: 44px; padding-inline: 10px; border-radius: var(--radius-full); color: inherit; font-weight: 600; text-decoration: none; }
+.trip-hud a:hover { background: color-mix(in srgb, var(--color-nav-active) 16%, transparent); }
+.trip-hud a[aria-current] { background: var(--color-nav-active); color: var(--color-nav-active-text); }
+.trip-hud a:focus-visible { outline: 2px solid var(--trip-ink); outline-offset: 2px; }
+@media (max-width: 740px) {
+  .trip-stop { width: 112vw; }
+  .trip-stop h2 { font-size: 23vw; }
+  .trip-title { top: 62px; }
+  .trip-stop { padding-top: 128px; }
+  .trip-hud { flex-wrap: wrap; gap: 6px 10px; }
+  .trip-hud nav { flex-basis: 100%; }
+  .trip-hud a { padding-inline: 7px; font-size: 15px; }
+}
+
+.trip-clouds { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.trip-clouds svg { position: absolute; top: 9%; left: 62%; width: clamp(90px, 11vw, 170px); fill: color-mix(in srgb, var(--color-nav-active) 26%, transparent); }
+.trip-clouds svg:nth-child(2) { top: 43%; left: 24%; scale: .7; }
+.trip-clouds svg:nth-child(3) { top: 29%; left: 84%; scale: .85; }
+.trip-clouds svg:nth-child(4) { top: 51%; left: 58%; scale: .55; }
+/* Windows light up when the day goes down. */
+.trip-window { fill: color-mix(in oklab, var(--color-data3) calc(var(--dusk, 0) * 100%), var(--color-nav)); }
+.trip-hud .example-play { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .trip-clouds svg { left: 0; animation: trip-drift 90s linear infinite -56s; }
+  .trip-clouds svg:nth-child(2) { animation-duration: 130s; animation-delay: -42s; }
+  .trip-clouds svg:nth-child(3) { animation-duration: 105s; animation-delay: -84s; }
+  .trip-clouds svg:nth-child(4) { animation-duration: 150s; animation-delay: -84s; }
+  .trip-train { animation: trip-arrive 1300ms var(--ease-enter); }
+  .trip-train[data-moving] :is(.trip-car, .trip-window) { animation: trip-rattle 260ms ease-in-out infinite alternate; }
+}
+@keyframes trip-drift { from { translate: -20vw 0; } to { translate: 105vw 0; } }
+@keyframes trip-arrive { from { translate: -50vw 0; } }
+@keyframes trip-rattle { to { translate: 0 -1.2px; } }
+@media (max-width: 740px) {
+  .trip-hud .example-play { margin-left: auto; }
+}

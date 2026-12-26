@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Page de connexion | Nicolabz Design System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="../src/theme.js"></script>
+  <link rel="stylesheet" href="../src/styles/theme.css">
+  <link rel="stylesheet" href="../src/styles/themes.css">
+  <link rel="stylesheet" href="../src/styles/fonts.css">
+  <link rel="stylesheet" href="../src/styles/typography.css">
+  <link rel="stylesheet" href="../src/styles/components.css">
+  <link rel="stylesheet" href="../src/styles/icons.css">
+  <link rel="stylesheet" href="../src/styles/workspace.css">
+</head>
+<body class="nz-base">
+  <div class="nz-workspace">
+    <main class="nz-workspace-surface">
+      <div class="nz-workspace-page nz-workspace-page-dotted">
+        <div class="nz-sign-in">
+          <section class="nz-sign-in-card" aria-labelledby="sign-in-title">
+            <span class="nz-sign-in-mark"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#code"></use></svg></span>
+            <h1 id="sign-in-title">Bienvenue</h1>
+            <p>Votre espace de connaissances personnel.</p>
+            <form class="nz-form-panel" action="workspace.html">
+              <label class="nz-field-label" for="username">Identifiant</label>
+              <input class="nz-control-lg" id="username" name="username" autocomplete="username">
+              <label class="nz-field-label" for="password">Mot de passe</label>
+              <input class="nz-control-lg" id="password" type="password" autocomplete="current-password">
+              <button class="nz-button nz-button-primary nz-control-lg" type="submit">Se connecter</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

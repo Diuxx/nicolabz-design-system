@@ -1,0 +1,21 @@
+/* Menu shared by every example. Each page brings its own layout. */
+.example-bar { display: flex; align-items: center; gap: var(--space-2); }
+.nz-base > .example-bar { position: fixed; z-index: var(--z-header); top: 14px; right: 14px; }
+.example-bar summary { list-style: none; }
+.example-bar summary::-webkit-details-marker { display: none; }
+.example-bar .nz-dropdown-panel { inset-inline: auto 0; width: 270px; max-height: calc(100dvh - 90px); overflow: auto; color: var(--color-text); }
+.example-bar .nz-dropdown-panel a { display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-field-height); padding-block: 6px; font-weight: 600; }
+.example-bar .nz-dropdown-panel a[aria-current] { background: var(--color-soft); }
+.example-bar small { display: block; color: var(--color-text-secondary); font-size: 13px; font-weight: 400; }
+.example-bar hr { margin: 6px; border: 0; border-top: 1px solid var(--color-border); }
+.example-bar [data-theme-moon], .example-bar [data-theme-sun] { display: grid; }
+.example-bar [hidden] { display: none; }
+
+/* Loops carry .example-loop so that one button can freeze them all. */
+:root[data-paused] .example-loop { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .example-bar details[open] .nz-dropdown-panel { transform-origin: 100% 0; animation: nz-pop var(--duration-base) var(--ease-enter); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .example-bar .example-pause, .example-play { display: none; }
+}

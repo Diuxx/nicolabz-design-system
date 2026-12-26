@@ -12,8 +12,10 @@
     <script src="../src/controls.js" defer></script>
     <script src="../src/calendar.js" defer></script>
     <script src="../src/month-picker.js" defer></script>
+    <script src="../src/select-menu.js" defer></script>
     <link rel="stylesheet" href="../src/styles/theme.css" />
     <link rel="stylesheet" href="../src/styles/themes.css" />
+    <link rel="stylesheet" href="../src/styles/fonts.css" />
     <link rel="stylesheet" href="../src/styles/typography.css" />
     <link rel="stylesheet" href="../src/styles/components.css" />
     <link rel="stylesheet" href="../src/styles/icons.css" />
@@ -41,10 +43,23 @@
             <li><a href="#overview">Vue d’ensemble</a></li>
             <li><a href="#theme-picker">Thèmes</a></li>
           </ul>
+          <p class="sidebar-heading">EXEMPLES</p>
+          <ul class="nz-nav-list gallery-nav">
+            <li><a href="examples/journee.html">Journée, un cadran</a></li>
+            <li><a href="examples/recette.html">Recette, mode cuisine</a></li>
+            <li><a href="examples/potager.html">Potager, un plan</a></li>
+            <li><a href="examples/gazette.html">Gazette, un journal</a></li>
+            <li><a href="examples/voyage.html">Voyage, un trajet</a></li>
+            <li><a href="workspace.html">Espace de travail</a></li>
+          </ul>
           <p class="sidebar-heading">ACTIONS</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#buttons">Boutons</a></li>
             <li><a href="#icon-buttons">Boutons icônes</a></li>
+            <li><a href="#round-buttons">Boutons ronds</a></li>
+            <li><a href="#expand-buttons">Boutons à dépliage</a></li>
+            <li><a href="#link-buttons">Boutons texte</a></li>
+            <li><a href="#chips">Puces</a></li>
             <li><a href="#list-rows">Lignes interactives</a></li>
             <li><a href="#row-list">Liste de lignes</a></li>
             <li><a href="#check-toggles">Pointage</a></li>
@@ -52,6 +67,8 @@
           <p class="sidebar-heading">FORMULAIRES</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#form-panel-component">Champs de formulaire</a></li>
+            <li><a href="#select-menu">Liste avec recherche</a></li>
+            <li><a href="#search-field">Champ de recherche</a></li>
             <li><a href="#stepper">Saisie numérique</a></li>
             <li><a href="#input-group">Champs groupés</a></li>
             <li><a href="#combobox">Recherche et sélection</a></li>
@@ -59,6 +76,7 @@
             <li><a href="#dropzone">Zone de dépôt</a></li>
             <li><a href="#switches">Interrupteurs</a></li>
             <li><a href="#radio-buttons">Boutons radio</a></li>
+            <li><a href="#checklist">Liste à cocher</a></li>
             <li><a href="#segmented-control">Contrôle segmenté</a></li>
             <li><a href="#calendar">Calendrier</a></li>
             <li><a href="#month-picker">Sélecteur de mois</a></li>
@@ -68,6 +86,10 @@
           <p class="sidebar-heading">CONTENEURS</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#panels">Panneaux</a></li>
+            <li><a href="#setting-card">Réglages</a></li>
+            <li><a href="#save-bar">Barre d’enregistrement</a></li>
+            <li><a href="#floating-card">Carte flottante</a></li>
+            <li><a href="#history-row">Ligne d’historique</a></li>
             <li><a href="#scene">Carte illustrée</a></li>
             <li><a href="#service-row">Service connecté</a></li>
           </ul>
@@ -76,6 +98,8 @@
             <li><a href="#badges-tags">Badges et tags</a></li>
             <li><a href="#icon-badges">Pastilles d’icône</a></li>
             <li><a href="#progress-bars">Barres de progression</a></li>
+            <li><a href="#gauge">Jauge de limite</a></li>
+            <li><a href="#file-list">Fichiers joints</a></li>
             <li><a href="#alerts">Alertes</a></li>
             <li><a href="#dialogs">Dialogues</a></li>
             <li><a href="#toasts">Notifications</a></li>
@@ -88,14 +112,18 @@
             <li><a href="#tabs">Onglets</a></li>
             <li><a href="#accordions">Accordéon</a></li>
             <li><a href="#dropdowns">Menu déroulant</a></li>
+            <li><a href="#bubble-count">Pastille de navigation</a></li>
             <li><a href="#tooltips">Infobulles</a></li>
           </ul>
           <p class="sidebar-heading">DONNÉES</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="#tables">Tableaux</a></li>
+            <li><a href="#access-table">Tableau de cases</a></li>
             <li><a href="#pagination">Pagination</a></li>
             <li><a href="#summary-list">Liste de valeurs</a></li>
             <li><a href="#legend">Légende</a></li>
+            <li><a href="#metric-strip">Chiffres clés</a></li>
+            <li><a href="#distribution">Répartition</a></li>
             <li><a href="#ring">Graphique en anneau</a></li>
             <li><a href="#bar-chart">Graphique en barres</a></li>
           </ul>
@@ -106,6 +134,7 @@
           <p class="sidebar-heading">RESSOURCES</p>
           <ul class="nz-nav-list gallery-nav">
             <li><a href="animations.html">Animations</a></li>
+            <li><a href="sign-in.html">Page de connexion</a></li>
             <li><a href="app-shell.html">Application shell</a></li>
             <li><a href="page-patterns.html">Page patterns</a></li>
           </ul>
@@ -119,6 +148,7 @@
           <div class="nz-form-panel palette-control">
             <label for="palette-select">Thème</label>
             <select id="palette-select" class="nz-control-sm" data-palette-select>
+              <option value="cortex">Cortex</option>
               <option value="forest">Forêt</option>
               <option value="ocean">Océan</option>
               <option value="indigo">Indigo</option>
@@ -153,7 +183,7 @@
             </header>
             <article id="theme-picker" class="story-card nz-panel" data-story="theme-picker" aria-labelledby="theme-picker-title">
               <div class="story-heading">
-                <div><h3 id="theme-picker-title">Theme Picker</h3><p>Sept thèmes de couleurs. Le choix est mémorisé dans ce navigateur.</p></div>
+                <div><h3 id="theme-picker-title">Theme Picker</h3><p>Huit thèmes de couleurs. Le choix est mémorisé dans ce navigateur.</p></div>
                 <code class="selector-chip">.nz-theme-picker</code>
               </div>
               <div class="story-preview" data-preview="theme-picker" aria-label="Aperçu des thèmes"></div>
@@ -164,8 +194,9 @@
                 <pre><code data-code></code></pre>
               </details>
               <template data-example="theme-picker">
-                <fieldset class="nz-theme-picker" data-default-palette="forest">
+                <fieldset class="nz-theme-picker" data-default-palette="cortex">
                   <legend>Thème de couleurs</legend>
+                  <label><input type="radio" name="palette" value="cortex"><span class="nz-theme-swatch" data-palette="cortex" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Cortex</span></label>
                   <label><input type="radio" name="palette" value="forest"><span class="nz-theme-swatch" data-palette="forest" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Forêt</span></label>
                   <label><input type="radio" name="palette" value="ocean"><span class="nz-theme-swatch" data-palette="ocean" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Océan</span></label>
                   <label><input type="radio" name="palette" value="indigo"><span class="nz-theme-swatch" data-palette="indigo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Indigo</span></label>
@@ -189,7 +220,7 @@
                 <code class="selector-chip">.nz-button</code>
               </div>
               <div class="story-preview" data-preview="buttons" aria-label="Aperçu des variantes de bouton"></div>
-              <p class="state-note"><strong>Variantes</strong> Primary · Secondary · Ghost · Small · Medium · Large (hauteurs minimales sur ordinateur) <span aria-hidden="true">/</span> <strong>États</strong> Hover · Focus clavier · Disabled · Loading</p>
+              <p class="state-note"><strong>Variantes</strong> Primary · Secondary · Danger · Ghost · Small · Medium · Large (hauteurs minimales sur ordinateur) <span aria-hidden="true">/</span> <strong>États</strong> Hover · Focus clavier · Disabled · Loading</p>
               <details class="code-details">
                 <summary>Exemple HTML</summary>
                 <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
@@ -215,6 +246,7 @@
                   </button>
                   <button class="nz-button nz-button-ghost" type="button" disabled>Indisponible</button>
                 </div>
+                <button class="nz-button nz-button-danger" type="button">Supprimer</button>
                 <button class="nz-button nz-button-primary" type="button" disabled>Indisponible</button>
                 <button class="nz-button nz-button-primary" type="button" disabled aria-busy="true">Chargement…</button>
               </template>
@@ -244,6 +276,86 @@
                   <button class="nz-button nz-button-secondary nz-icon-button" type="button" aria-label="Rechercher" disabled>
                     <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
                   </button>
+                </div>
+              </template>
+            </article>
+            <article id="round-buttons" class="story-card nz-panel" data-story="round-buttons" aria-labelledby="round-buttons-title">
+              <div class="story-heading">
+                <div><h3 id="round-buttons-title">Round Button</h3><p>Action flottante ou contrôle d’en-tête, représenté par une icône.</p></div>
+                <code class="selector-chip">.nz-round-button</code>
+              </div>
+              <div class="story-preview" data-preview="round-buttons" aria-label="Aperçu : Round Button"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="round-buttons">
+                <button class="nz-round-button nz-round-button-soft" type="button" aria-label="Paramètres"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#settings"></use></svg></button>
+                <button class="nz-round-button" type="button" aria-label="Historique"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#text-align-start"></use></svg></button>
+                <button class="nz-round-button nz-round-button-soft nz-control-sm" type="button" aria-label="Copier"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#copy"></use></svg></button>
+                <button class="nz-round-button" type="button" aria-label="Garder ce bilan" aria-pressed="true"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#pin"></use></svg></button>
+                <button class="nz-round-button" type="button" aria-label="Suivant" disabled><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-right"></use></svg></button>
+              </template>
+            </article>
+            <article id="expand-buttons" class="story-card nz-panel" data-story="expand-buttons" aria-labelledby="expand-buttons-title">
+              <div class="story-heading">
+                <div><h3 id="expand-buttons-title">Expand Button</h3><p>Icône dont le libellé se déploie au survol, au focus ou quand sa carte est ouverte.</p></div>
+                <code class="selector-chip">.nz-expand-button</code>
+              </div>
+              <div class="story-preview" data-preview="expand-buttons" aria-label="Aperçu : Expand Button"></div>
+              <p class="state-note">Sur un écran tactile, le libellé reste replié : le bouton doit porter un nom accessible.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="expand-buttons">
+                <button class="nz-expand-button" type="button" aria-label="Collections, 3 sélectionnées"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#layers"></use></svg><span class="nz-expand-label">Collections</span><b>3</b></button>
+                <button class="nz-expand-button" type="button" aria-label="Consignes"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#pencil"></use></svg><span class="nz-expand-label">Consignes</span></button>
+                <button class="nz-expand-button" type="button" aria-label="Sources, 5 passages" aria-expanded="true"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file-text"></use></svg><span class="nz-expand-label">Sources</span><b>5</b></button>
+              </template>
+            </article>
+            <article id="link-buttons" class="story-card nz-panel" data-story="link-buttons" aria-labelledby="link-buttons-title">
+              <div class="story-heading">
+                <div><h3 id="link-buttons-title">Link Button</h3><p>Action secondaire présentée comme un texte souligné.</p></div>
+                <code class="selector-chip">.nz-link-button</code>
+              </div>
+              <div class="story-preview" data-preview="link-buttons" aria-label="Aperçu : Link Button"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="link-buttons">
+                <button class="nz-link-button" type="button">Ajouter une étape</button>
+                <button class="nz-link-button nz-link-button-danger" type="button">Supprimer cette araignée</button>
+              </template>
+            </article>
+            <article id="chips" class="story-card nz-panel" data-story="chips" aria-labelledby="chips-title">
+              <div class="story-heading">
+                <div><h3 id="chips-title">Chip</h3><p>Filtrer une page ou proposer des choix rapides.</p></div>
+                <code class="selector-chip">.nz-chip</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="chips" aria-label="Aperçu : Chip"></div>
+              <p class="state-note">L’application met à jour <code>aria-pressed</code>. <code>.nz-chip-list-scroll</code> garde une seule ligne défilante.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="chips">
+                <div class="nz-chip-list nz-chip-list-scroll" role="group" aria-label="Collections">
+                  <button class="nz-chip" type="button" aria-pressed="true" data-demo-chip>Toutes</button>
+                  <button class="nz-chip" type="button" aria-pressed="false" data-demo-chip><i class="nz-dot nz-tone-5" aria-hidden="true"></i>Actualités et veille</button>
+                  <button class="nz-chip" type="button" aria-pressed="false" data-demo-chip><i class="nz-dot nz-tone-7" aria-hidden="true"></i>Boîte de réception</button>
+                  <button class="nz-chip" type="button" aria-pressed="false" data-demo-chip><i class="nz-dot nz-tone-1" aria-hidden="true"></i>Personnel</button>
+                </div>
+                <div class="nz-chip-list" role="group" aria-label="Jours">
+                  <button class="nz-chip nz-chip-square" type="button" aria-pressed="true">Lun</button>
+                  <button class="nz-chip nz-chip-square" type="button" aria-pressed="true">Mar</button>
+                  <button class="nz-chip nz-chip-square" type="button" aria-pressed="false">Mer</button>
+                  <button class="nz-chip nz-chip-square" type="button" disabled>Jeu</button>
                 </div>
               </template>
             </article>
@@ -409,6 +521,60 @@
                 </form>
               </template>
             </article>
+            <article id="select-menu" class="story-card nz-panel" data-story="select-menu" aria-labelledby="select-menu-title">
+              <div class="story-heading">
+                <div><h3 id="select-menu-title">Select Menu</h3><p>Liste déroulante avec recherche à partir de neuf choix, groupes et notes.</p></div>
+                <code class="selector-chip">.nz-select-field</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="select-menu" aria-label="Aperçu : Select Menu"></div>
+              <p class="state-note">Le <code>&lt;select&gt;</code> natif garde sa valeur et ses événements. Appeler une fois <code>window.nicolabzSelectMenu.initializeSelectMenus()</code> ; <code>data-native</code> conserve la liste du navigateur.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="select-menu">
+                <div class="nz-form-panel nz-form-panel-compact">
+                  <label class="nz-field-label" for="demo-select-model">Modèle</label>
+                  <span class="nz-select-field">
+                    <select id="demo-select-model">
+                      <optgroup label="Sur ce serveur">
+                        <option data-detail="8,1 Go" selected>gemma3:12b</option>
+                        <option data-detail="3,3 Go">gemma3:4b</option>
+                        <option data-detail="5,2 Go">qwen3:8b</option>
+                        <option data-detail="4,9 Go">llama3.1:8b</option>
+                        <option data-detail="7,1 Go">mistral-nemo:12b</option>
+                      </optgroup>
+                      <optgroup label="À distance">
+                        <option>modèle-a</option>
+                        <option>modèle-b</option>
+                        <option>modèle-c</option>
+                        <option disabled>modèle-d</option>
+                      </optgroup>
+                    </select>
+                    <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-down"></use></svg>
+                  </span>
+                </div>
+              </template>
+            </article>
+            <article id="search-field" class="story-card nz-panel" data-story="search-field" aria-labelledby="search-field-title">
+              <div class="story-heading">
+                <div><h3 id="search-field-title">Search Field</h3><p>Champ de recherche avec son icône.</p></div>
+                <code class="selector-chip">.nz-search-field</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="search-field" aria-label="Aperçu : Search Field"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="search-field">
+                <div class="nz-search-field">
+                  <svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg>
+                  <input type="search" aria-label="Rechercher une discussion" placeholder="Rechercher une discussion…">
+                </div>
+              </template>
+            </article>
             <article id="stepper" class="story-card nz-panel" data-story="stepper" aria-labelledby="stepper-title">
               <div class="story-heading">
                 <div><h3 id="stepper-title">Stepper</h3><p>Ajuster une quantité au demi-point près ou saisir une valeur plus précise.</p></div>
@@ -570,6 +736,27 @@
                 </fieldset>
               </template>
             </article>
+            <article id="checklist" class="story-card nz-panel" data-story="checklist" aria-labelledby="checklist-title">
+              <div class="story-heading">
+                <div><h3 id="checklist-title">Checklist</h3><p>Choisir plusieurs éléments dans une liste défilante, avec une couleur, une note ou un verrou.</p></div>
+                <code class="selector-chip">.nz-checklist</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="checklist" aria-label="Aperçu : Checklist"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="checklist">
+                <div class="nz-panel">
+                  <div class="nz-checklist" role="group" aria-label="Collections consultées">
+                    <label class="nz-tone-5"><input type="checkbox" checked><span>Actualités et veille</span><small>42</small></label>
+                    <label class="nz-tone-1"><input type="checkbox"><span>Personnel</span><small>17</small></label>
+                    <div class="nz-checklist-locked"><span>Professionnel<small>Le chat ne peut pas encore lire cette collection</small></span><button class="nz-button nz-button-secondary nz-control-sm" type="button">Autoriser</button></div>
+                  </div>
+                </div>
+              </template>
+            </article>
             <article id="segmented-control" class="story-card nz-panel" data-story="segmented" aria-labelledby="segmented-title">
               <div class="story-heading">
                 <div><h3 id="segmented-title">Segmented Control</h3><p>Choix unique compact, utilisable au clavier et sans JavaScript.</p></div>
@@ -693,7 +880,7 @@
             </header>
             <article id="panels" class="story-card nz-panel" data-story="containers" aria-labelledby="panels-title">
               <div class="story-heading">
-                <div><h3 id="panels-title">Panel</h3><p>Conteneur simple avec surface, bordure et rayon sémantique.</p></div>
+                <div><h3 id="panels-title">Panel</h3><p>Conteneur simple, sans bordure : la surface se détache du fond de page.</p></div>
                 <code class="selector-chip">.nz-panel</code>
               </div>
               <div class="story-preview" data-preview="containers" aria-label="Aperçu des variantes de panneau"></div>
@@ -706,6 +893,116 @@
               <template data-example="containers">
                 <div class="nz-panel">Surface standard</div>
                 <div class="nz-panel nz-panel-muted">Surface atténuée</div>
+              </template>
+            </article>
+            <article id="setting-card" class="story-card nz-panel" data-story="setting-card" aria-labelledby="setting-card-title">
+              <div class="story-heading">
+                <div><h3 id="setting-card-title">Setting Card</h3><p>Un réglage par ligne : le nom à gauche, le contrôle à droite.</p></div>
+                <code class="selector-chip">.nz-setting-card</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="setting-card" aria-label="Aperçu : Setting Card"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="setting-card">
+                <div class="nz-setting-card">
+                  <div class="nz-setting-row">
+                    <label for="demo-setting-url">Adresse</label>
+                    <input id="demo-setting-url" type="url" value="http://localhost:11434">
+                  </div>
+                  <div class="nz-setting-row">
+                    <span>Animation de fond</span>
+                    <fieldset class="nz-segmented-control">
+                      <legend class="nz-segmented-legend">Animation de fond</legend>
+                      <label><input type="radio" name="demo-background" checked><span>Fêtes</span></label>
+                      <label><input type="radio" name="demo-background"><span>Saisons</span></label>
+                      <label><input type="radio" name="demo-background"><span>Aucune</span></label>
+                    </fieldset>
+                  </div>
+                  <hr>
+                  <div class="nz-setting-row">
+                    <span class="nz-setting-label" id="demo-setting-meaning">Recherche par sens<small>Trouve aussi les passages qui parlent du même sujet avec d’autres mots.</small></span>
+                    <label class="nz-switch"><input type="checkbox" role="switch" aria-labelledby="demo-setting-meaning" checked></label>
+                  </div>
+                  <p class="nz-setting-hint" data-tone="success">Connexion réussie.</p>
+                </div>
+              </template>
+            </article>
+            <article id="save-bar" class="story-card nz-panel" data-story="save-bar" aria-labelledby="save-bar-title">
+              <div class="story-heading">
+                <div><h3 id="save-bar-title">Save Bar</h3><p>Garder l’enregistrement visible, avec ce qui manque encore.</p></div>
+                <code class="selector-chip">.nz-save-bar</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="save-bar" aria-label="Aperçu : Save Bar"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="save-bar">
+                <div class="nz-save-bar">
+                  <button class="nz-link-button" type="button">Il manque son nom. Et 3 autres points.</button>
+                  <div class="nz-save-bar-actions">
+                    <button class="nz-button nz-button-secondary" type="button">Annuler</button>
+                    <button class="nz-button nz-button-primary" type="button">Enregistrer</button>
+                  </div>
+                </div>
+              </template>
+            </article>
+            <article id="floating-card" class="story-card nz-panel" data-story="floating-card" aria-labelledby="floating-card-title">
+              <div class="story-heading">
+                <div><h3 id="floating-card-title">Floating Card</h3><p>Carte non modale ouverte par un bouton. Une seule reste ouverte.</p></div>
+                <code class="selector-chip">.nz-floating-card</code>
+              </div>
+              <div class="story-preview" data-preview="floating-card" aria-label="Aperçu : Floating Card"></div>
+              <p class="state-note"><code>window.nicolabzComponents.initializeFloatingCard(trigger, card)</code> gère Échap, le clic extérieur et le retour du focus.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="floating-card">
+                <div class="floating-card-anchor">
+                  <button class="nz-button nz-button-secondary" type="button" data-demo-floating>Consignes</button>
+                  <form class="nz-floating-card nz-floating-card-below nz-floating-card-start" id="demo-floating-card" aria-label="Consignes" hidden>
+                    <div class="nz-floating-card-header"><h4>Cette discussion</h4><button class="nz-button nz-button-secondary nz-control-sm" type="button">Rétablir</button></div>
+                    <div class="nz-form-panel">
+                      <label class="nz-field-label" for="demo-floating-text">Pour cette discussion seulement</label>
+                      <textarea id="demo-floating-text" rows="3" placeholder="Répondre en étapes courtes…"></textarea>
+                    </div>
+                    <p>Elles s’ajoutent aux consignes générales.</p>
+                    <div class="nz-floating-card-actions"><button class="nz-button nz-button-primary" type="button">Enregistrer</button></div>
+                  </form>
+                </div>
+              </template>
+            </article>
+            <article id="history-row" class="story-card nz-panel" data-story="history-row" aria-labelledby="history-row-title">
+              <div class="story-heading">
+                <div><h3 id="history-row-title">History Row</h3><p>Ouvrir une discussion, la renommer ou la supprimer depuis l’historique.</p></div>
+                <code class="selector-chip">.nz-history-row</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="history-row" aria-label="Aperçu : History Row"></div>
+              <p class="state-note"><code>window.nicolabzComponents.initializeHistoryRow(row, { onRename })</code> gère les actions et la saisie du titre. L’application demande confirmation avant de supprimer.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="history-row">
+                <div class="nz-history-row" data-demo-history>
+                  <button class="nz-history-open" type="button" aria-current="true"><span>Préparer le compte rendu</span><small>Aujourd’hui</small></button>
+                  <button class="nz-round-button nz-control-sm" type="button" data-part="more" aria-label="Renommer ou supprimer Préparer le compte rendu"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#ellipsis"></use></svg></button>
+                  <div class="nz-history-actions" data-part="actions" hidden>
+                    <button class="nz-button nz-button-secondary nz-control-sm" type="button" data-part="rename">Renommer</button>
+                    <button class="nz-button nz-button-danger nz-control-sm" type="button">Supprimer</button>
+                  </div>
+                  <form class="nz-history-form" data-part="form" hidden>
+                    <input maxlength="100" required aria-label="Titre de la discussion">
+                    <button class="nz-round-button" type="submit" aria-label="Enregistrer le titre"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button>
+                  </form>
+                </div>
               </template>
             </article>
             <article id="scene" class="story-card nz-panel" data-story="scene" aria-labelledby="scene-title">
@@ -847,6 +1144,51 @@
                 </div>
               </template>
             </article>
+            <article id="gauge" class="story-card nz-panel" data-story="gauge" aria-labelledby="gauge-title">
+              <div class="story-heading">
+                <div><h3 id="gauge-title">Gauge</h3><p>Montrer la part d’une limite déjà utilisée, avec un conseil.</p></div>
+                <code class="selector-chip">.nz-gauge</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="gauge" aria-label="Aperçu : Gauge"></div>
+              <p class="state-note">Le texte porte toute l’information : la barre est décorative.</p>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="gauge">
+                <div class="gauge-examples">
+                  <div class="nz-gauge" style="--nz-gauge-value: 34%;">
+                    <div class="nz-gauge-header"><strong>L’étape lira 12 Ko</strong><span>Limite de gemma3:12b : environ 35 Ko</span></div>
+                    <div class="nz-gauge-track" aria-hidden="true"></div>
+                    <p>Cela passe largement.</p>
+                  </div>
+                  <div class="nz-gauge" data-over style="--nz-gauge-value: 100%;">
+                    <div class="nz-gauge-header"><strong>L’étape lira 80 Ko</strong><span>Limite de gemma3:12b : environ 35 Ko</span></div>
+                    <div class="nz-gauge-track" aria-hidden="true"></div>
+                    <p>C’est trop pour ce modèle. Décochez des clés.</p>
+                  </div>
+                </div>
+              </template>
+            </article>
+            <article id="file-list" class="story-card nz-panel" data-story="file-list" aria-labelledby="file-list-title">
+              <div class="story-heading">
+                <div><h3 id="file-list-title">File List</h3><p>Fichiers joints avant envoi, avec leur état.</p></div>
+                <code class="selector-chip">.nz-file-list</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="file-list" aria-label="Aperçu : File List"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="file-list">
+                <ul class="nz-file-list" aria-label="Fichiers joints">
+                  <li class="nz-file"><span><strong>compte-rendu.pdf</strong><small>1,2 Mo</small></span><button class="nz-round-button nz-control-sm" type="button" aria-label="Retirer compte-rendu.pdf"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#x"></use></svg></button></li>
+                  <li class="nz-file" data-tone="error"><span><strong>archive.zip</strong><small>Format non pris en charge</small></span><button class="nz-round-button nz-control-sm" type="button" aria-label="Retirer archive.zip"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#x"></use></svg></button></li>
+                </ul>
+              </template>
+            </article>
             <article id="alerts" class="story-card nz-panel" data-story="alerts" aria-labelledby="alerts-title">
               <div class="story-heading">
                 <div><h3 id="alerts-title">Alert</h3><p>Afficher un message contextuel selon sa gravité.</p></div>
@@ -860,6 +1202,7 @@
               </details>
               <template data-example="alerts">
                 <div class="nz-alert nz-alert-info"><strong>Information :</strong> une mise à jour est disponible.</div>
+                <div class="nz-alert nz-alert-info"><strong class="nz-alert-title">Index à refaire</strong><p class="nz-alert-description">Le modèle a changé. La recherche par sens reprendra après la réindexation.</p></div>
                 <div class="nz-alert nz-alert-success"><strong>Succès :</strong> les changements sont enregistrés.</div>
                 <div class="nz-alert nz-alert-warning"><strong>Attention :</strong> vérifie les informations.</div>
                 <div class="nz-alert nz-alert-error"><strong>Erreur :</strong> la sauvegarde a échoué.</div>
@@ -881,12 +1224,12 @@
                   <button class="nz-button nz-button-secondary" type="button" data-open-dialog>Ouvrir le dialogue</button>
                   <button class="nz-button nz-button-secondary" type="button" data-open-form-dialog>Ouvrir le formulaire</button>
                 </div>
-                <dialog class="nz-dialog" aria-labelledby="demo-dialog-title" id="demo-dialog">
-                  <h3 id="demo-dialog-title">Confirmer</h3>
-                  <p>Continuer avec cette action ?</p>
+                <dialog class="nz-dialog nz-dialog-small" aria-labelledby="demo-dialog-title" id="demo-dialog">
+                  <h3 id="demo-dialog-title">Supprimer le document ?</h3>
+                  <p>Il disparaîtra aussi de la recherche.</p>
                   <form method="dialog" class="nz-dialog-actions">
                     <button class="nz-button nz-button-secondary" value="cancel">Annuler</button>
-                    <button class="nz-button nz-button-primary" value="confirm">Confirmer</button>
+                    <button class="nz-button nz-button-danger" value="confirm">Supprimer</button>
                   </form>
                 </dialog>
                 <dialog class="nz-dialog" aria-labelledby="demo-form-dialog-title" id="demo-form-dialog">
@@ -913,7 +1256,7 @@
             </article>
             <article id="toasts" class="story-card nz-panel" data-story="toasts" aria-labelledby="toasts-title">
               <div class="story-heading">
-                <div><h3 id="toasts-title">Toast</h3><p>Afficher une notification temporaire ou persistante, en haut ou en bas.</p></div>
+                <div><h3 id="toasts-title">Toast</h3><p>Afficher une notification temporaire ou persistante, en bas au centre par défaut, en haut ou à droite.</p></div>
                 <code class="selector-chip">.nz-toast</code>
               </div>
               <div class="story-preview story-preview-form" data-preview="toasts" aria-label="Aperçu : Toast"></div>
@@ -927,7 +1270,7 @@
                   <div class="nz-form-panel toast-controls">
                     <label class="nz-field-label" for="toast-position">Position des notifications</label>
                     <div class="nz-control-row">
-                      <select id="toast-position"><option value="top">En haut</option><option value="bottom">En bas</option></select>
+                      <select id="toast-position"><option value="bottom">En bas</option><option value="top">En haut</option><option value="end">À droite</option></select>
                       <button class="nz-button nz-button-secondary" type="button" data-toast-variant="info">Information</button>
                       <button class="nz-button nz-button-secondary" type="button" data-toast-variant="success">Succès</button>
                       <button class="nz-button nz-button-secondary" type="button" data-toast-variant="warning">Attention</button>
@@ -1019,7 +1362,7 @@
               <template data-example="tabs">
                 <div class="nz-tabs" data-tabs>
                   <div class="nz-tab-list" aria-label="Détails">
-                    <button class="nz-tab" id="tab-overview" type="button" aria-controls="panel-overview" aria-selected="true">Aperçu</button>
+                    <button class="nz-tab" id="tab-overview" type="button" aria-controls="panel-overview" aria-selected="true"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file-text"></use></svg> Aperçu</button>
                     <button class="nz-tab" id="tab-details" type="button" aria-controls="panel-details">Détails</button>
                     <button class="nz-tab" id="tab-disabled" type="button" aria-controls="panel-disabled" disabled>Indisponible</button>
                   </div>
@@ -1041,7 +1384,11 @@
                 <pre><code data-code></code></pre>
               </details>
               <template data-example="accordions">
-                <details class="nz-accordion"><summary>Plus d'informations</summary><div>Le contenu est ouvert avec un contrôle natif.</div></details>
+                <details class="nz-accordion" open>
+                  <summary><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#scan-text"></use></svg><span class="nz-accordion-title">Consignes générales<small>Valables pour toutes les discussions</small></span><span class="nz-accordion-meta">2 modifiées</span></summary>
+                  <div>Le contenu est ouvert avec un contrôle natif.</div>
+                </details>
+                <details class="nz-accordion nz-accordion-compact"><summary>En savoir plus</summary><div>Variante discrète, répétée sous chaque réglage.</div></details>
                 <details class="nz-accordion nz-accordion-plain">
                   <summary>Options avancées</summary>
                   <div>Variante sans cadre, pour l’intérieur d’un panneau.</div>
@@ -1064,6 +1411,22 @@
                   <summary class="nz-button nz-button-secondary">Actions</summary>
                   <div class="nz-dropdown-panel"><a href="#overview">Vue d'ensemble</a><a href="#forms">Formulaire</a></div>
                 </details>
+              </template>
+            </article>
+            <article id="bubble-count" class="story-card nz-panel" data-story="bubble-count" aria-labelledby="bubble-count-title">
+              <div class="story-heading">
+                <div><h3 id="bubble-count-title">Bubble Count</h3><p>Signaler des alertes ou des nouveautés sur une entrée de navigation.</p></div>
+                <code class="selector-chip">.nz-bubble-count</code>
+              </div>
+              <div class="story-preview" data-preview="bubble-count" aria-label="Aperçu : Bubble Count"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="bubble-count">
+                <span class="bubble-anchor"><button class="nz-round-button nz-round-button-soft" type="button" aria-label="Automatisation, 2 araignées à vérifier"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#bell"></use></svg></button><b class="nz-bubble-count nz-bubble-count-alert" aria-hidden="true">2</b></span>
+                <span class="bubble-anchor"><button class="nz-round-button nz-round-button-soft" type="button" aria-label="Bilans, 5 à lire"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#inbox"></use></svg></button><b class="nz-bubble-count" aria-hidden="true">5</b></span>
               </template>
             </article>
             <article id="tooltips" class="story-card nz-panel" data-story="tooltips" aria-labelledby="tooltips-title">
@@ -1125,6 +1488,30 @@
                       <tr><td>Produit</td><td>Tests</td><td class="nz-table-align-end">8</td></tr>
                       <tr class="nz-table-group"><th scope="rowgroup" colspan="2">Équipe technique</th><td class="nz-table-align-end">14</td></tr>
                       <tr><td>Technique</td><td>Développement</td><td class="nz-table-align-end">14</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </template>
+            </article>
+            <article id="access-table" class="story-card nz-panel" data-story="access-table" aria-labelledby="access-table-title">
+              <div class="story-heading">
+                <div><h3 id="access-table-title">Checkbox Table</h3><p>Une ligne par élément, une colonne de cases par autorisation.</p></div>
+                <code class="selector-chip">.nz-table-checks</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="access-table" aria-label="Aperçu : Checkbox Table"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="access-table">
+                <div class="nz-panel">
+                  <table class="nz-table nz-table-checks" aria-label="Accès aux collections">
+                    <thead><tr><th scope="col">Collection</th><th scope="col">Chat</th><th scope="col">MCP</th></tr></thead>
+                    <tbody>
+                                      <tr><th scope="row">Actualités et veille</th><td><label><input type="checkbox" aria-label="Actualités et veille, chat" checked></label></td><td><label><input type="checkbox" aria-label="Actualités et veille, MCP"></label></td></tr>
+                                      <tr><th scope="row">Chat<small>Fichiers joints aux discussions</small></th><td><label><input type="checkbox" aria-label="Chat, chat"></label></td><td><label><input type="checkbox" aria-label="Chat, MCP"></label></td></tr>
+                                      <tr><th scope="row">Technique</th><td><label><input type="checkbox" aria-label="Technique, chat" checked></label></td><td><label><input type="checkbox" aria-label="Technique, MCP" checked></label></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1194,6 +1581,48 @@
                   <li data-level="neutral"><span class="nz-dot" aria-hidden="true"></span><strong>Neutre</strong><span>&gt; 50 € et &lt; 100 €</span></li>
                   <li data-level="positive"><span class="nz-dot" aria-hidden="true"></span><strong>Confort</strong><span>≥ 100 €</span></li>
                 </ul>
+              </template>
+            </article>
+            <article id="metric-strip" class="story-card nz-panel" data-story="metric-strip" aria-labelledby="metric-strip-title">
+              <div class="story-heading">
+                <div><h3 id="metric-strip-title">Metric Strip</h3><p>Quelques chiffres sur une même ligne, dans une carte ou un dialogue.</p></div>
+                <code class="selector-chip">.nz-metric-strip</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="metric-strip" aria-label="Aperçu : Metric Strip"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="metric-strip">
+                <div class="nz-metric-strip">
+                  <div><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#book-open"></use></svg><span><strong>5</strong>Titres transmis</span></div>
+                  <div><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file-text"></use></svg><span><strong>12</strong>Passages transmis</span></div>
+                  <div><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#message-square"></use></svg><span><strong>3</strong>Passages cités</span></div>
+                </div>
+              </template>
+            </article>
+            <article id="distribution" class="story-card nz-panel" data-story="distribution" aria-labelledby="distribution-title">
+              <div class="story-heading">
+                <div><h3 id="distribution-title">Distribution</h3><p>Parts d’un total sur une barre, expliquées par une légende.</p></div>
+                <code class="selector-chip">.nz-distribution</code>
+              </div>
+              <div class="story-preview story-preview-form" data-preview="distribution" aria-label="Aperçu : Distribution"></div>
+              <details class="code-details">
+                <summary>Exemple HTML</summary>
+                <div class="code-toolbar"><button class="nz-button nz-button-secondary copy-button" type="button" data-copy>Copier le code</button><span data-copy-status aria-live="polite"></span></div>
+                <pre><code data-code></code></pre>
+              </details>
+              <template data-example="distribution">
+                <div class="distribution-example">
+                  <div class="nz-distribution" aria-hidden="true"><i class="nz-tone-1" style="--nz-share: 46;"></i><i class="nz-tone-2" style="--nz-share: 24;"></i><i class="nz-tone-4" style="--nz-share: 18;"></i><i class="nz-tone-3" style="--nz-share: 12;"></i></div>
+                  <ul class="nz-legend">
+                    <li><i class="nz-dot nz-tone-1" aria-hidden="true"></i><strong>Preuves</strong><span>46 %</span></li>
+                    <li><i class="nz-dot nz-tone-2" aria-hidden="true"></i><strong>Consignes</strong><span>24 %</span></li>
+                    <li><i class="nz-dot nz-tone-4" aria-hidden="true"></i><strong>Historique</strong><span>18 %</span></li>
+                    <li><i class="nz-dot nz-tone-3" aria-hidden="true"></i><strong>Métadonnées</strong><span>12 %</span></li>
+                  </ul>
+                </div>
               </template>
             </article>
             <article id="ring" class="story-card nz-panel" data-story="ring" aria-labelledby="ring-title">
@@ -1277,6 +1706,7 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#arrow-right"></use></svg><code>arrow-right</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#arrow-up"></use></svg><code>arrow-up</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#bell"></use></svg><code>bell</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#book-open"></use></svg><code>book-open</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#boxes"></use></svg><code>boxes</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#braces"></use></svg><code>braces</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#briefcase-business"></use></svg><code>briefcase-business</code></span>
@@ -1310,6 +1740,7 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#cpu"></use></svg><code>cpu</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#database"></use></svg><code>database</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#download"></use></svg><code>download</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#ellipsis"></use></svg><code>ellipsis</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#ethernet-port"></use></svg><code>ethernet-port</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#external-link"></use></svg><code>external-link</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#eye"></use></svg><code>eye</code></span>
@@ -1332,29 +1763,43 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#hard-drive"></use></svg><code>hard-drive</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#headphones"></use></svg><code>headphones</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#heart"></use></svg><code>heart</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#history"></use></svg><code>history</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#house"></use></svg><code>house</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#inbox"></use></svg><code>inbox</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#info"></use></svg><code>info</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#key-round"></use></svg><code>key-round</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#laptop"></use></svg><code>laptop</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#layers"></use></svg><code>layers</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#link"></use></svg><code>link</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#loader-circle"></use></svg><code>loader-circle</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#lock"></use></svg><code>lock</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#lock-keyhole"></use></svg><code>lock-keyhole</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#log-out"></use></svg><code>log-out</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#mail"></use></svg><code>mail</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#maximize"></use></svg><code>maximize</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#memory-stick"></use></svg><code>memory-stick</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#menu"></use></svg><code>menu</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#message-square"></use></svg><code>message-square</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#minus"></use></svg><code>minus</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#monitor"></use></svg><code>monitor</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#moon"></use></svg><code>moon</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#network"></use></svg><code>network</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#package"></use></svg><code>package</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#paperclip"></use></svg><code>paperclip</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#pause"></use></svg><code>pause</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#pencil"></use></svg><code>pencil</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#pin"></use></svg><code>pin</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#play"></use></svg><code>play</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#plug"></use></svg><code>plug</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#plus"></use></svg><code>plus</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#receipt"></use></svg><code>receipt</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#refresh-cw"></use></svg><code>refresh-cw</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#rocket"></use></svg><code>rocket</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#rotate-ccw"></use></svg><code>rotate-ccw</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#router"></use></svg><code>router</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#scan-text"></use></svg><code>scan-text</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg><code>search</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#send-horizontal"></use></svg><code>send-horizontal</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#server"></use></svg><code>server</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#server-cog"></use></svg><code>server-cog</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#settings"></use></svg><code>settings</code></span>
@@ -1362,9 +1807,12 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shield-alert"></use></svg><code>shield-alert</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shield-check"></use></svg><code>shield-check</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#shopping-basket"></use></svg><code>shopping-basket</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#sliders-horizontal"></use></svg><code>sliders-horizontal</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#square"></use></svg><code>square</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#square-pen"></use></svg><code>square-pen</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#sun"></use></svg><code>sun</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#terminal"></use></svg><code>terminal</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#text-align-start"></use></svg><code>text-align-start</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#train-front"></use></svg><code>train-front</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#trash-2"></use></svg><code>trash-2</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#upload"></use></svg><code>upload</code></span>
@@ -1372,6 +1820,7 @@
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#user-cog"></use></svg><code>user-cog</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#users-round"></use></svg><code>users-round</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#wallet"></use></svg><code>wallet</code></span>
+                  <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#waypoints"></use></svg><code>waypoints</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#webhook"></use></svg><code>webhook</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#wifi"></use></svg><code>wifi</code></span>
                   <span class="icon-tile"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#workflow"></use></svg><code>workflow</code></span>

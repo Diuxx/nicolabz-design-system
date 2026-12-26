@@ -21,11 +21,19 @@ component gallery.
 - `src/styles/tables.css` provides table styles separately and is imported by
   `components.css` for the complete component bundle.
 - `src/styles/layout.css` provides the opt-in application shell and page patterns inspired by Pécule.
+- `src/styles/workspace.css` provides the opt-in full-screen workspace taken from Cortex;
+  `demo/workspace.html` and `demo/sign-in.html` show it. Cortex is the visual reference:
+  when both differ, align this repository with it.
+- `src/styles/fonts.css` and `src/fonts/` provide the optional Hanken Grotesk files.
+- `src/select-menu.js` exposes `window.nicolabzSelectMenu`, a searchable list over native selects.
 - `demo/app-shell.html` and `demo/page-patterns.html` show canonical layouts using shared CSS, icons and helpers.
+- `demo/examples/` holds five example interfaces, each with its own HTML, CSS and script. `examples.js`
+  builds their shared menu; list a new page there and in the "EXEMPLES" group of `demo/index.html`.
 - `src/theme.js` applies the selected color theme and light or dark mode, tracks system preferences, and
   exposes `window.nicolabzTheme`, including an accessible toggle initializer.
 - `src/components.js` exposes optional dependency-free helpers for tabs,
-  actionable toasts, tooltips and dropdown disclosures.
+  actionable toasts, tooltips, dropdown disclosures, floating cards, trees, history
+  rows and on-screen keyboard tracking.
 - `src/controls.js` exposes `window.nicolabzControls` for explicitly mounted
   steppers, comboboxes, drop zones and image pickers. Each returns a destroy
   method to release event listeners and local previews.

@@ -1,8 +1,8 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "name": "nicolabz-ui",
-  "version": "0.5.0",
-  "theme": "forest",
+  "version": "0.6.0",
+  "theme": "cortex",
   "layers": {
     "base": 0,
     "sticky": 10,
@@ -12,16 +12,24 @@
     "modal": 50,
     "toast": 1000
   },
+  "fonts": {
+    "sans": "'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
   "radii": {
-    "sm": "8px",
+    "xs": "6px",
+    "sm": "10px",
     "md": "14px",
-    "lg": "20px"
+    "lg": "20px",
+    "xl": "28px",
+    "full": "999px"
   },
   "controls": {
     "height": "40px",
     "heightSm": "32px",
     "heightLg": "48px",
-    "touchHeight": "44px"
+    "touchHeight": "44px",
+    "fieldHeight": "44px"
   },
   "spacing": {
     "1": "4px",

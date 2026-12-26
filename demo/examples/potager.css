@@ -1,0 +1,74 @@
+/* The interface is the place itself: a plan to look at, not a list to read. */
+body.nz-base { background: color-mix(in srgb, var(--color-data1) 20%, var(--color-background)); }
+.garden { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; }
+.garden-month { position: absolute; inset: 1.5dvh 0 auto; margin: 0; color: color-mix(in srgb, var(--color-data1) 42%, var(--color-background)); font-size: min(23vw, 400px, 186vw / var(--letters, 8)); font-weight: 800; line-height: .95; letter-spacing: -.075em; text-align: center; white-space: nowrap; pointer-events: none; }
+.garden-title { position: absolute; z-index: 2; top: 20px; left: 24px; margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
+.garden-title small { display: block; color: var(--color-text-secondary); font-size: 15px; font-weight: 500; letter-spacing: 0; }
+.garden-map { position: absolute; inset: 7dvh 0 100px; width: 100%; height: calc(100% - 7dvh - 100px); overflow: visible; }
+.garden-lawn { fill: color-mix(in srgb, var(--color-data1) var(--lawn, 70%), white); transition: fill 400ms; }
+.garden-lawn-edge { fill: color-mix(in srgb, var(--color-data1) 65%, var(--color-nav)); }
+.bed { cursor: pointer; outline: none; }
+.bed-top { fill: color-mix(in srgb, var(--color-data3) 34%, var(--color-nav)); transition: fill 250ms; }
+.bed-left { fill: color-mix(in srgb, var(--color-data3) 62%, var(--color-nav)); }
+.bed-right { fill: color-mix(in srgb, var(--color-data3) 82%, var(--color-nav)); }
+.bed-body { transition: translate 260ms var(--ease-emphasized), opacity 250ms; }
+.bed:is(:hover, :focus-visible, [aria-pressed="true"]) .bed-body { translate: 0 -12px; }
+.bed:is(:focus-visible, [aria-pressed="true"]) .bed-top { stroke: var(--color-surface); stroke-width: 5; }
+.bed[data-dimmed] .bed-body { opacity: .28; }
+.plant { transition: scale 380ms var(--ease-emphasized); transform-origin: 0 0; }
+.plant-stem { fill: none; stroke: color-mix(in srgb, var(--color-data1) 80%, white); stroke-width: 3; stroke-linecap: round; }
+.plant-leaf { fill: var(--color-data1); }
+.plant-light { fill: color-mix(in srgb, var(--color-data1) 62%, white); }
+.plant-fruit { fill: var(--nz-tone); stroke: color-mix(in srgb, var(--nz-tone) 60%, white); stroke-width: 1.5; }
+.garden-card { position: absolute; z-index: 2; top: 82px; right: 20px; display: grid; gap: var(--space-3); width: 292px; }
+.garden-card header { display: flex; align-items: center; gap: var(--space-3); }
+.garden-card h2 { margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -.02em; }
+.garden-card p { margin: 0; }
+.garden-card header p { color: var(--color-text-secondary); font-size: 14px; }
+.garden-calendar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 0; padding: 0; list-style: none; font-size: 12px; text-align: center; }
+.garden-calendar li::before { content: ""; display: block; height: 26px; margin-bottom: 3px; border-radius: var(--radius-xs); background: var(--color-soft); }
+.garden-calendar [data-phase="sow"]::before { background: var(--color-data3); }
+.garden-calendar [data-phase="grow"]::before { background: color-mix(in srgb, var(--color-data1) 42%, var(--color-surface)); }
+.garden-calendar [data-phase="harvest"]::before { background: var(--color-data1); }
+.garden-calendar [aria-current] { font-weight: 800; text-decoration: underline 2px; text-underline-offset: 3px; }
+.garden-card .nz-legend { display: flex; gap: var(--space-4); }
+.garden-controls { position: absolute; z-index: 2; inset: auto 24px 20px; display: flex; align-items: end; gap: clamp(20px, 5vw, 80px); }
+.garden-controls .nz-chip { background: var(--color-surface); }
+.garden-controls .nz-chip[aria-pressed="true"] { background: var(--color-accent); }
+.garden-year { flex: 1; }
+.garden-year ol { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; }
+.garden-year li { width: 16px; text-align: center; }
+@media (max-width: 740px) {
+  .garden-month { top: 118px; font-size: min(25vw, 186vw / var(--letters, 8)); }
+  .garden-map { inset: 170px 0 auto; height: calc(100dvh - 520px); min-height: 240px; }
+  .garden-title { top: 66px; left: 16px; }
+  .garden-card { inset: auto 12px 142px; width: auto; }
+  .garden-controls { inset: auto 14px 14px; flex-direction: column; align-items: stretch; gap: var(--space-2); }
+}
+
+.garden-air { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.garden-air i { position: absolute; display: none; }
+.garden-air svg { display: block; width: 26px; fill: var(--color-data5); overflow: visible; }
+.garden-air i:nth-child(2) svg { fill: var(--color-data3); }
+@media (prefers-reduced-motion: no-preference) {
+  .garden-air i { display: block; }
+  .bed-body { animation: garden-rise 700ms var(--ease-enter) backwards calc(var(--index) * 50ms); }
+  [data-entering] .plant { transition: scale 700ms var(--ease-emphasized) calc(500ms + var(--index) * 60ms); }
+  [data-fruit] { transform-box: fill-box; transform-origin: center; animation: nz-pop 450ms var(--ease-emphasized) backwards; }
+  /* Only tall plants catch the wind. */
+  .plant:is([data-shape="tall"], [data-shape="spike"]) { animation: garden-sway 3600ms ease-in-out infinite alternate calc(var(--index) * -470ms); }
+  .garden-turn { animation: garden-turn var(--duration-slow) var(--ease-enter); }
+  [data-air="winter"] i { top: -12px; width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--color-data1) 12%, white); animation: garden-fall 9s linear infinite calc(var(--index) * -1.37s); }
+  [data-air="autumn"] i { top: -16px; width: 15px; height: 10px; border-radius: 100% 0; background: color-mix(in srgb, var(--color-data3) 80%, var(--color-data6)); animation: garden-leaf 8s linear infinite calc(var(--index) * -1.53s); }
+  [data-air="autumn"] i:nth-child(n + 13) { display: none; }
+  [data-air="summer"] i { top: 46%; animation: garden-flutter 13s ease-in-out infinite calc(var(--index) * -4.7s); }
+  [data-air="summer"] svg { animation: garden-wings 260ms ease-in-out infinite alternate; }
+  :root[data-paused] .garden-air svg { animation-play-state: paused; }
+}
+@keyframes garden-rise { from { translate: 0 60px; opacity: 0; } }
+@keyframes garden-sway { from { rotate: -4deg; } to { rotate: 5deg; } }
+@keyframes garden-turn { from { translate: 0 .22em; opacity: 0; } }
+@keyframes garden-fall { 50% { translate: 26px 52dvh; } to { translate: -8px 104dvh; } }
+@keyframes garden-leaf { 25% { translate: 50px 26dvh; rotate: 120deg; } 50% { translate: 0 52dvh; rotate: 200deg; } 75% { translate: 60px 78dvh; rotate: 330deg; } to { translate: 10px 104dvh; rotate: 420deg; } }
+@keyframes garden-flutter { 20% { translate: 70px -50px; rotate: 16deg; } 45% { translate: 20px 60px; rotate: -12deg; } 70% { translate: -80px 10px; rotate: -20deg; } }
+@keyframes garden-wings { to { scale: .35 1; } }

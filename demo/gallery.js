@@ -7,7 +7,7 @@
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
   function updateThemeControls() {
-    paletteSelect.value = window.nicolabzTheme.getPalette() || "forest";
+    paletteSelect.value = window.nicolabzTheme.getPalette() || "cortex";
     const isDark = window.nicolabzTheme.getTheme() === "dark";
     toggleButton.setAttribute("aria-pressed", String(isDark));
     toggleButton.setAttribute("aria-label", isDark ? "Activer le thème clair" : "Activer le thème sombre");

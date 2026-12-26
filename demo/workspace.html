@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Espace de travail | Nicolabz Design System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="../src/theme.js"></script>
+  <link rel="stylesheet" href="../src/styles/theme.css">
+  <link rel="stylesheet" href="../src/styles/themes.css">
+  <link rel="stylesheet" href="../src/styles/fonts.css">
+  <link rel="stylesheet" href="../src/styles/typography.css">
+  <link rel="stylesheet" href="../src/styles/components.css">
+  <link rel="stylesheet" href="../src/styles/icons.css">
+  <link rel="stylesheet" href="../src/styles/workspace.css">
+  <link rel="stylesheet" href="workspace-demo.css">
+  <script src="../src/components.js" defer></script>
+  <script src="../src/select-menu.js" defer></script>
+  <script src="workspace-demo.js" defer></script>
+</head>
+<body class="nz-base">
+  <div class="nz-workspace">
+    <main class="nz-workspace-surface">
+      <div class="nz-workspace-background workspace-background" aria-hidden="true"></div>
+      <div class="nz-workspace-controls">
+        <button class="nz-round-button nz-round-button-soft" type="button" data-theme-toggle aria-label="Activer le thème sombre"><span data-theme-moon><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#moon"></use></svg></span><span data-theme-sun hidden><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#sun"></use></svg></span></button>
+        <a class="nz-round-button nz-round-button-soft" href="#parametres" aria-label="Paramètres"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#settings"></use></svg></a>
+      </div>
+      <nav class="nz-side-nav" aria-label="Navigation principale">
+        <a href="#discussion" aria-label="Discussion"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#message-square"></use></svg><span class="nz-expand-label">Discussion</span></a>
+        <a href="#explorer" aria-label="Explorer"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#waypoints"></use></svg><span class="nz-expand-label">Explorer</span></a>
+        <a href="#collections" aria-label="Collections"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#layers"></use></svg><span class="nz-expand-label">Collections</span></a>
+        <a href="#automatisation" aria-label="Automatisation, 1 tâche à vérifier"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#refresh-cw"></use></svg><span class="nz-expand-label">Automatisation</span><b class="nz-bubble-count nz-bubble-count-alert" aria-hidden="true">1</b></a>
+      </nav>
+      <section id="discussion" class="nz-workspace-page nz-chat" aria-label="Discussion" data-view>
+        <aside class="nz-side-panel" aria-label="Historique">
+          <div class="nz-side-panel-actions">
+            <button class="nz-round-button" type="button" aria-label="Historique" aria-expanded="false" aria-controls="history" data-history><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#text-align-start"></use></svg></button>
+            <button class="nz-round-button" type="button" aria-label="Nouvelle discussion" data-new-chat><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#plus"></use></svg></button>
+          </div>
+          <div class="nz-side-panel-body" id="history" hidden>
+            <div class="nz-search-field"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg><input type="search" aria-label="Rechercher une discussion" placeholder="Rechercher…"></div>
+            <div class="nz-side-panel-list">
+              <p>Aujourd’hui</p>
+              <ul class="workspace-history">
+                    <li><div class="nz-history-row" data-history-row>
+                      <button class="nz-history-open" type="button" aria-current="true"><span>Préparer le compte rendu</span></button>
+                      <button class="nz-round-button nz-control-sm" type="button" data-part="more" aria-label="Renommer ou supprimer Préparer le compte rendu"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#ellipsis"></use></svg></button>
+                      <div class="nz-history-actions" data-part="actions" hidden><button class="nz-button nz-button-secondary nz-control-sm" type="button" data-part="rename">Renommer</button><button class="nz-button nz-button-danger nz-control-sm" type="button">Supprimer</button></div>
+                      <form class="nz-history-form" data-part="form" hidden><input maxlength="100" required aria-label="Titre de la discussion"><button class="nz-round-button" type="submit" aria-label="Enregistrer le titre"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button></form>
+                    </div></li>
+                    <li><div class="nz-history-row" data-history-row>
+                      <button class="nz-history-open" type="button"><span>Comparer deux devis</span></button>
+                      <button class="nz-round-button nz-control-sm" type="button" data-part="more" aria-label="Renommer ou supprimer Comparer deux devis"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#ellipsis"></use></svg></button>
+                      <div class="nz-history-actions" data-part="actions" hidden><button class="nz-button nz-button-secondary nz-control-sm" type="button" data-part="rename">Renommer</button><button class="nz-button nz-button-danger nz-control-sm" type="button">Supprimer</button></div>
+                      <form class="nz-history-form" data-part="form" hidden><input maxlength="100" required aria-label="Titre de la discussion"><button class="nz-round-button" type="submit" aria-label="Enregistrer le titre"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button></form>
+                    </div></li>
+                    <li><div class="nz-history-row" data-history-row>
+                      <button class="nz-history-open" type="button"><span>Idées pour le jardin</span></button>
+                      <button class="nz-round-button nz-control-sm" type="button" data-part="more" aria-label="Renommer ou supprimer Idées pour le jardin"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../src/icons/icons.svg#ellipsis"></use></svg></button>
+                      <div class="nz-history-actions" data-part="actions" hidden><button class="nz-button nz-button-secondary nz-control-sm" type="button" data-part="rename">Renommer</button><button class="nz-button nz-button-danger nz-control-sm" type="button">Supprimer</button></div>
+                      <form class="nz-history-form" data-part="form" hidden><input maxlength="100" required aria-label="Titre de la discussion"><button class="nz-round-button" type="submit" aria-label="Enregistrer le titre"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#check"></use></svg></button></form>
+                    </div></li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+        <div class="nz-chat-scroll" tabindex="0" role="region" aria-label="Échanges">
+          <h1 class="nz-chat-empty" hidden>Que cherchons-nous ?</h1>
+          <div class="nz-chat-log" aria-live="polite">
+            <article class="nz-message nz-message-question">Que faut-il préparer avant la réunion de lundi ?</article>
+            <article class="nz-message">
+              <div class="nz-prose">
+                <p>Trois points restent à préparer <button class="nz-citation" type="button" aria-label="Source 1, ordre-du-jour.pdf">1</button> :</p>
+                <ul>
+                  <li><strong>Le budget</strong>, avec les écarts du mois <button class="nz-citation" type="button" aria-label="Source 2, budget.xlsx">2</button></li>
+                  <li>Le calendrier de livraison</li>
+                  <li>La liste des participants</li>
+                </ul>
+                <table><thead><tr><th>Poste</th><th>Prévu</th><th>Réel</th></tr></thead><tbody><tr><td>Matériel</td><td>1 200 €</td><td>1 340 €</td></tr><tr><td>Déplacements</td><td>400 €</td><td>310 €</td></tr></tbody></table>
+                <blockquote>Les documents sont à envoyer la veille au plus tard.</blockquote>
+                <pre><code>npm run rapport -- --mois 12</code></pre>
+              </div>
+              <div class="nz-message-meta">
+                <button class="nz-round-button nz-control-sm" type="button" aria-label="Copier la réponse"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#copy"></use></svg></button>
+                <button class="nz-round-button nz-control-sm" type="button" aria-label="Refaire la réponse"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#refresh-cw"></use></svg></button>
+                <span>gemma3:12b · 14 s</span>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="nz-dock">
+          <div class="nz-dock-info">
+            <button class="nz-expand-button" type="button" aria-label="Collections, 2 sélectionnées" data-card="collections-card"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#layers"></use></svg><span class="nz-expand-label">Collections</span><b>2</b></button>
+            <button class="nz-expand-button" type="button" aria-label="Sources, 2 passages" data-card="sources-card"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file-text"></use></svg><span class="nz-expand-label">Sources</span><b>2</b></button>
+            <section class="nz-floating-card" id="collections-card" aria-label="Collections consultées" hidden>
+              <div class="nz-floating-card-header"><h2>Collections consultées</h2></div>
+              <div class="nz-checklist">
+                <label class="nz-tone-5"><input type="checkbox" checked><span>Actualités et veille</span><small>42</small></label>
+                <label class="nz-tone-1"><input type="checkbox" checked><span>Professionnel</span><small>17</small></label>
+                <label class="nz-tone-7"><input type="checkbox"><span>Personnel</span><small>8</small></label>
+              </div>
+            </section>
+            <section class="nz-floating-card" id="sources-card" aria-label="Sources de la réponse" hidden>
+              <div class="nz-floating-card-header"><h2>Sources</h2></div>
+              <details class="nz-accordion nz-accordion-compact" open><summary>ordre-du-jour.pdf</summary><div><blockquote class="nz-quote">Budget, calendrier, participants.</blockquote></div></details>
+              <details class="nz-accordion nz-accordion-compact"><summary>budget.xlsx</summary><div><blockquote class="nz-quote">Matériel : 1 340 €.</blockquote></div></details>
+            </section>
+          </div>
+          <div class="nz-dock-center">
+            <form class="nz-dock-form" data-chat-form>
+              <button class="nz-round-button" type="button" aria-label="Joindre un fichier"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#paperclip"></use></svg></button>
+              <textarea class="nz-dock-field" rows="1" aria-label="Votre question" placeholder="Votre question…"></textarea>
+              <button class="nz-dock-pill" type="button" aria-label="Modèle, gemma3:12b" data-card="model-card"><span>gemma3:12b</span><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-down"></use></svg></button>
+              <button class="nz-round-button nz-dock-send" type="submit" aria-label="Envoyer"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#arrow-up"></use></svg></button>
+            </form>
+            <section class="nz-floating-card" id="model-card" aria-label="Modèle" hidden>
+              <div class="nz-floating-card-header"><h2>Modèle</h2></div>
+              <div class="nz-form-panel"><label class="nz-field-label" for="chat-model">Pour cette discussion</label><span class="nz-select-field"><select id="chat-model"><option data-detail="8,1 Go">gemma3:12b</option><option data-detail="3,3 Go">gemma3:4b</option></select><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-down"></use></svg></span></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="explorer" class="nz-workspace-page nz-workspace-page-dotted" aria-label="Explorer" data-view hidden>
+        <section class="nz-result-panel" aria-label="Résultats">
+          <h2>3 résultats</h2>
+          <ol>
+            <li><button class="nz-result" type="button" aria-expanded="true"><i class="nz-dot nz-tone-5" aria-hidden="true"></i><span>ordre-du-jour.pdf</span><small>Professionnel · page 2</small></button><div class="nz-result-excerpt"><p>Le <mark>budget</mark> sera présenté en premier.</p><button class="nz-link-button" type="button">Ouvrir le document</button></div></li>
+            <li><button class="nz-result" type="button" aria-expanded="false"><i class="nz-dot nz-tone-1" aria-hidden="true"></i><span>budget.xlsx</span><small>Professionnel · feuille 1</small></button></li>
+            <li><button class="nz-result" type="button" aria-expanded="false"><i class="nz-dot nz-tone-7" aria-hidden="true"></i><span>notes.md</span><small>Personnel</small></button></li>
+          </ol>
+        </section>
+        <div class="nz-tool-rail" role="group" aria-label="Affichage">
+          <button class="nz-round-button" type="button" aria-pressed="false">2D</button>
+          <button class="nz-round-button" type="button" aria-pressed="true">3D</button>
+          <button class="nz-round-button" type="button" aria-label="Zoomer"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#plus"></use></svg></button>
+          <button class="nz-round-button" type="button" aria-label="Dézoomer"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#minus"></use></svg></button>
+        </div>
+        <div class="nz-dock workspace-search">
+          <form class="nz-dock-form" data-chat-form>
+            <input class="nz-dock-field" type="search" aria-label="Rechercher" placeholder="Rechercher dans les documents…" value="budget">
+            <button class="nz-round-button nz-dock-send" type="submit" aria-label="Rechercher"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#search"></use></svg></button>
+          </form>
+        </div>
+      </section>
+      <section id="collections" class="nz-workspace-page nz-workspace-page-content" aria-label="Collections" data-view hidden>
+        <div class="nz-workspace-heading"><h1>Collections</h1><button class="nz-button nz-button-primary" type="button"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#plus"></use></svg> Ajouter</button></div>
+        <div class="nz-columns" data-step="list">
+          <nav class="nz-columns-list" aria-label="Collections">
+            <button class="nz-column-row" type="button" aria-current="true" data-goto="detail"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#layers"></use></svg><span><strong>Professionnel</strong><small><i class="nz-dot nz-tone-1" aria-hidden="true"></i>17 documents</small></span></button>
+            <button class="nz-column-row" type="button" data-goto="detail"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#layers"></use></svg><span><strong>Actualités et veille</strong><small><i class="nz-dot nz-tone-5" aria-hidden="true"></i>42 documents</small></span></button>
+            <button class="nz-column-row" type="button" data-goto="detail"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#layers"></use></svg><span><strong>Personnel</strong><small><i class="nz-dot nz-tone-7" aria-hidden="true"></i>8 documents</small></span></button>
+          </nav>
+          <section class="nz-columns-detail" aria-label="Documents">
+            <div class="nz-columns-header"><button class="nz-round-button nz-columns-back" type="button" aria-label="Revenir aux collections" data-goto="list"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-left"></use></svg></button><div><h2>Professionnel</h2><p>17 documents</p></div></div>
+            <button class="nz-column-row" type="button" aria-current="true" data-goto="reader"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file-text"></use></svg><span><strong>ordre-du-jour.pdf</strong><small>Hier, 18:20</small></span></button>
+            <button class="nz-column-row" type="button" data-goto="reader"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file-text"></use></svg><span><strong>budget.xlsx</strong><small>22 décembre</small></span></button>
+            <button class="nz-column-row" type="button" data-goto="reader"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#file-text"></use></svg><span><strong>notes.md</strong><small>19 décembre</small></span></button>
+          </section>
+          <article class="nz-columns-reader" aria-label="Document">
+            <div class="workspace-reader-bar"><button class="nz-round-button nz-columns-back" type="button" aria-label="Revenir aux documents" data-goto="detail"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-left"></use></svg></button></div>
+            <div class="nz-prose"><h1>Ordre du jour</h1><p>La réunion commence par le budget, puis passe au calendrier.</p><h2>Points à préparer</h2><ol><li>Les écarts du mois</li><li>Les dates de livraison</li></ol></div>
+          </article>
+        </div>
+      </section>
+      <section id="automatisation" class="nz-workspace-page nz-workspace-page-content nz-workspace-page-narrow" aria-label="Automatisation" data-view hidden>
+        <div class="nz-workspace-heading"><button class="nz-round-button" type="button" aria-label="Revenir aux tâches"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-left"></use></svg></button><h1>Bilan des repas</h1><button class="nz-round-button nz-round-button-soft" type="button" aria-label="Lancer maintenant"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#play"></use></svg></button></div>
+        <div class="nz-workspace-stack">
+          <section class="nz-panel" aria-labelledby="passes-title">
+            <h2 class="workspace-title" id="passes-title">Étapes</h2>
+            <ol class="nz-thread">
+              <li class="nz-thread-flow">3 fichiers JSON</li>
+              <li class="nz-thread-step"><h3>Lire les repas du jour</h3>
+                <div class="nz-thread-body">
+                  <ul class="nz-tree" aria-label="Clés transmises" data-tree>
+                    <li><div class="nz-tree-row"><label><input type="checkbox" checked> date</label><span class="nz-tree-example">"2026-12-24"</span><span class="nz-tree-size">12 o</span></div></li>
+                    <li><div class="nz-tree-row"><button class="nz-round-button" type="button" aria-expanded="true" aria-label="Contenu de meals"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-right"></use></svg></button><label><input type="checkbox"> meals</label><span class="nz-tree-example">3 éléments</span><span class="nz-tree-size">6 Ko</span></div><ul><li><div class="nz-tree-row"><label><input type="checkbox" checked> name</label><span class="nz-tree-example">"Petit déjeuner"</span><span class="nz-tree-size">18 o</span></div></li>
+                    <li><div class="nz-tree-row"><label><input type="checkbox" checked> calories</label><span class="nz-tree-example">420</span><span class="nz-tree-size">3 o</span></div></li>
+                    <li><div class="nz-tree-row"><label><input type="checkbox"> photo</label><span class="nz-tree-example">"data:image/jpeg…"</span><span class="nz-tree-size">5 Ko</span></div></li>
+                    </ul></li>
+                    <li><div class="nz-tree-row"><button class="nz-round-button" type="button" aria-expanded="false" aria-label="Contenu de settings"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-right"></use></svg></button><label><input type="checkbox"> settings</label><span class="nz-tree-example">4 clés</span><span class="nz-tree-size">840 o</span></div><ul hidden><li><div class="nz-tree-row"><label><input type="checkbox"> unit</label><span class="nz-tree-example">"kcal"</span><span class="nz-tree-size">6 o</span></div></li>
+                    </ul></li>
+                  </ul>
+                  <div class="nz-gauge" style="--nz-gauge-value: 34%;"><div class="nz-gauge-header"><strong>L’étape lira 12 Ko</strong><span>Limite : environ 35 Ko</span></div><div class="nz-gauge-track" aria-hidden="true"></div><p>Cela passe largement.</p></div>
+                </div>
+              </li>
+              <li class="nz-thread-flow">1 résumé</li>
+              <li class="nz-thread-step"><h3>Rédiger le bilan</h3></li>
+            </ol>
+          </section>
+          <section class="nz-panel" aria-labelledby="run-title">
+            <h2 class="workspace-title" id="run-title">Dernière exécution</h2>
+            <ol class="nz-steps">
+              <li data-state="done"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#download"></use></svg>Lecture<small>Terminée</small></li>
+              <li data-state="done"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#scan-text"></use></svg>Analyse<small>Terminée</small></li>
+              <li data-state="running"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#pencil"></use></svg>Rédaction<small>En cours</small></li>
+              <li><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#inbox"></use></svg>Envoi<small>À venir</small></li>
+            </ol>
+          </section>
+          <section class="nz-panel" aria-labelledby="log-title">
+            <h2 class="workspace-title" id="log-title">Journal</h2>
+            <div class="nz-log" tabindex="0" role="region" aria-labelledby="log-title">
+              <div class="nz-log-line" data-level="info"><span>18:20:04</span><span>INFO</span><span>lecture</span><span>3 fichiers trouvés</span></div>
+              <div class="nz-log-line" data-level="warning"><span>18:20:09</span><span>ALERTE</span><span>analyse</span><span>1 clé absente dans le fichier du 23 décembre</span></div>
+              <div class="nz-log-line" data-level="error"><span>18:20:12</span><span>ERREUR</span><span>envoi</span><span>Serveur de courrier injoignable, nouvel essai dans 5 minutes</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="parametres" class="nz-workspace-page nz-workspace-page-content nz-workspace-page-narrow" aria-label="Paramètres" data-view hidden>
+        <div class="nz-workspace-heading"><h1>Paramètres</h1></div>
+        <div class="nz-workspace-stack">
+          <div class="nz-setting-card">
+            <div class="nz-setting-row"><label for="setting-palette">Couleurs</label><span class="nz-select-field"><select id="setting-palette" data-palette-select><option value="cortex">Cortex</option><option value="forest">Forêt</option><option value="ocean">Océan</option><option value="terracotta">Terracotta</option><option value="indigo">Indigo</option><option value="plum">Prune</option><option value="honey">Miel</option><option value="monochrome">Monochrome</option></select><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-down"></use></svg></span></div>
+            <div class="nz-setting-row"><label for="setting-model">Modèle</label><span class="nz-select-field"><select id="setting-model"><option data-detail="8,1 Go">gemma3:12b</option><option data-detail="3,3 Go">gemma3:4b</option></select><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#chevron-down"></use></svg></span></div>
+            <div class="nz-setting-row"><span class="nz-setting-label" id="setting-search">Recherche par sens<small>Trouve aussi les passages formulés autrement.</small></span><label class="nz-switch"><input type="checkbox" role="switch" aria-labelledby="setting-search" checked></label></div>
+          </div>
+          <details class="nz-accordion">
+            <summary><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#sliders-horizontal"></use></svg><span class="nz-accordion-title">Réglages avancés<small>Classement, seuils et maintenance</small></span></summary>
+            <div><p>Contenu des réglages avancés.</p></div>
+          </details>
+          <div class="nz-save-bar"><span>1 modification non enregistrée</span><div class="nz-save-bar-actions"><button class="nz-button nz-button-secondary" type="button">Annuler</button><button class="nz-button nz-button-primary" type="button">Enregistrer</button></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

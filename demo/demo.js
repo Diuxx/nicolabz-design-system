@@ -119,7 +119,8 @@
     error: "Erreur : la sauvegarde a échoué."
   };
   document.querySelector("#toast-position").addEventListener("change", (event) => {
-    toastRegion.classList.toggle("nz-toast-region-bottom", event.target.value === "bottom");
+    toastRegion.classList.toggle("nz-toast-region-end", event.target.value === "end");
+    toastRegion.classList.toggle("nz-toast-region-top", event.target.value === "top");
   });
   for (const button of document.querySelectorAll("[data-toast-variant]")) {
     button.addEventListener("click", () => {
@@ -141,6 +142,15 @@
         else item.removeAttribute("aria-current");
       }
       for (const row of document.querySelectorAll("tr[data-page]")) row.hidden = row.dataset.page !== link.dataset.pageLink;
+    });
+  }
+  window.nicolabzSelectMenu.initializeSelectMenus();
+  window.nicolabzComponents.initializeFloatingCard(document.querySelector("[data-demo-floating]"), document.querySelector("#demo-floating-card"));
+  window.nicolabzComponents.initializeHistoryRow(document.querySelector("[data-demo-history]"));
+  const chips = document.querySelectorAll("[data-demo-chip]");
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      for (const item of chips) item.setAttribute("aria-pressed", String(item === chip));
     });
   }
   window.nicolabzTheme.initializePalettePicker(document.querySelector(".nz-theme-picker"));

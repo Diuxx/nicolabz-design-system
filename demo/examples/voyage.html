@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-example-palette="ocean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Voyage | Exemples du Nicolabz Design System</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../src/styles/theme.css">
+  <link rel="stylesheet" href="../../src/styles/themes.css">
+  <link rel="stylesheet" href="../../src/styles/fonts.css">
+  <link rel="stylesheet" href="../../src/styles/typography.css">
+  <link rel="stylesheet" href="../../src/styles/components.css">
+  <link rel="stylesheet" href="../../src/styles/icons.css">
+  <link rel="stylesheet" href="../../src/styles/motion.css">
+  <link rel="stylesheet" href="examples.css">
+  <link rel="stylesheet" href="voyage.css">
+  <script src="../../src/theme.js"></script>
+  <script src="examples.js"></script>
+  <script src="../../src/components.js" defer></script>
+  <script src="../../src/motion.js" defer></script>
+  <script src="voyage.js" defer></script>
+</head>
+<body class="nz-base">
+  <div class="example-bar" data-examples-menu data-ambient></div>
+  <main class="trip">
+    <h1 class="trip-title">Paris–Venise <small>Horaires d’exemple</small></h1>
+    <div class="trip-sun" aria-hidden="true"></div>
+    <svg class="trip-far" aria-hidden="true" preserveAspectRatio="none" data-far></svg>
+    <div class="trip-clouds" aria-hidden="true"><svg class="example-loop" viewBox="0 0 120 40"><path d="M14 36a13 13 0 0 1 2-26 22 22 0 0 1 40-3 17 17 0 0 1 27 5 12 12 0 0 1 21 7 9 9 0 0 1 2 17z"/></svg><svg class="example-loop" viewBox="0 0 120 40"><path d="M14 36a13 13 0 0 1 2-26 22 22 0 0 1 40-3 17 17 0 0 1 27 5 12 12 0 0 1 21 7 9 9 0 0 1 2 17z"/></svg><svg class="example-loop" viewBox="0 0 120 40"><path d="M14 36a13 13 0 0 1 2-26 22 22 0 0 1 40-3 17 17 0 0 1 27 5 12 12 0 0 1 21 7 9 9 0 0 1 2 17z"/></svg><svg class="example-loop" viewBox="0 0 120 40"><path d="M14 36a13 13 0 0 1 2-26 22 22 0 0 1 40-3 17 17 0 0 1 27 5 12 12 0 0 1 21 7 9 9 0 0 1 2 17z"/></svg></div>
+    <div class="trip-scroll" tabindex="0" role="region" aria-label="Étapes du trajet" data-scroll>
+      <div class="trip-track">
+        <svg class="trip-ground" aria-hidden="true" preserveAspectRatio="none" data-ground></svg>
+        <section class="trip-stop nz-reveal-group" id="paris" aria-labelledby="paris-title">
+          <p class="trip-time">06:45</p>
+          <h2 id="paris-title">Paris</h2>
+          <p class="trip-station">Gare de Lyon</p>
+          <p class="trip-facts"><span class="nz-tag">Voie 7</span><span class="nz-tag">Voiture 4, place 52</span></p>
+          <p class="trip-tip">Prendre un café avant 06:30</p>
+        </section>
+        <section class="trip-stop nz-reveal-group" id="lyon" aria-labelledby="lyon-title">
+          <p class="trip-time">08:48</p>
+          <h2 id="lyon-title">Lyon</h2>
+          <p class="trip-station">Part-Dieu</p>
+          <p class="trip-facts"><span class="nz-tag">Voie B</span><span class="nz-tag">Arrêt de 6 minutes</span></p>
+          <p class="trip-tip">S’asseoir à gauche pour les Alpes</p>
+        </section>
+        <section class="trip-stop nz-reveal-group" id="modane" aria-labelledby="modane-title">
+          <p class="trip-time">11:02</p>
+          <h2 id="modane-title">Modane</h2>
+          <p class="trip-station">Frontière</p>
+          <p class="trip-facts"><span class="nz-tag">Voie 1</span><span class="nz-tag">Le point le plus haut</span></p>
+          <p class="trip-tip">Pièce d’identité à portée</p>
+        </section>
+        <section class="trip-stop nz-reveal-group" id="turin" aria-labelledby="turin-title">
+          <p class="trip-time">12:40</p>
+          <h2 id="turin-title">Turin</h2>
+          <p class="trip-station">Porta Susa</p>
+          <p class="trip-facts"><span class="nz-tag">Changement</span><span class="nz-tag">55 minutes sur place</span></p>
+          <p class="trip-tip">Déjeuner Via Cernaia</p>
+        </section>
+        <section class="trip-stop nz-reveal-group" id="milan" aria-labelledby="milan-title">
+          <p class="trip-time">14:45</p>
+          <h2 id="milan-title">Milan</h2>
+          <p class="trip-station">Centrale</p>
+          <p class="trip-facts"><span class="nz-tag">Voie 9</span><span class="nz-tag">Arrêt de 15 minutes</span></p>
+          <p class="trip-tip">Lever les yeux dans le hall</p>
+        </section>
+        <section class="trip-stop nz-reveal-group" id="venise" aria-labelledby="venise-title">
+          <p class="trip-time">17:12</p>
+          <h2 id="venise-title">Venise</h2>
+          <p class="trip-station">Santa Lucia</p>
+          <p class="trip-facts"><span class="nz-tag">Arrivée</span><span class="nz-tag">Vaporetto ligne 1</span></p>
+          <p class="trip-tip">Sortir côté Grand Canal</p>
+        </section>
+      </div>
+    </div>
+    <svg class="trip-train" viewBox="0 0 210 34" aria-hidden="true" data-train>
+      <path class="trip-car" d="M4 28V10q0-6 6-6h54v24zM68 4h64v24H68zM136 4h38q18 0 30 24h-68z"/>
+      <path class="trip-window" d="M14 10h10v8H14zM30 10h10v8H30zM46 10h10v8H46zM78 10h10v8H78zM94 10h10v8H94zM110 10h10v8h-10zM146 10h10v8h-10zM162 10h12q7 3 10 8h-22z"/>
+    </svg>
+    <footer class="trip-hud">
+      <p><strong data-clock></strong><small>Heure</small></p>
+      <p><strong data-altitude></strong><small>Altitude</small></p>
+      <button class="nz-button nz-button-secondary nz-press example-play" type="button" data-play></button>
+      <nav aria-label="Aller à une étape"><a href="#paris">Paris</a><a href="#lyon">Lyon</a><a href="#modane">Modane</a><a href="#turin">Turin</a><a href="#milan">Milan</a><a href="#venise">Venise</a></nav>
+    </footer>
+  </main>
+</body>
+</html>

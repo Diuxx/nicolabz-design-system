@@ -191,7 +191,7 @@ test("extended components use native semantics and reduced-motion styles", () =>
   assert.match(markup, /<dialog class="nz-dialog" aria-labelledby=/);
   assert.match(markup, /<input type="checkbox" role="switch"/);
   assert.match(markup, /<fieldset>[\s\S]*?<legend>/);
-  assert.match(markup, /<details class="nz-accordion"><summary>/);
+  assert.match(markup, /<details class="nz-accordion" open>\s*<summary>/);
   assert.match(markup, /<table class="nz-table">[\s\S]*?<caption>/);
   assert.match(markup, /aria-describedby="demo-tooltip"/);
   assert.match(styles, /\.nz-spinner,\s*\.nz-skeleton,\s*\.nz-toast,\s*\.nz-toast-exit,[\s\S]*?animation:\s*none/);
