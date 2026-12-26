@@ -3,27 +3,41 @@
 
 The design system supports both light and dark themes.
 
-All theme colors and design values are defined in
-[`tokens/palette.json`](../tokens/palette.json).
+[Cortex](https://github.com/Diuxx/cortex) is the visual reference. When Cortex and
+this repository differ, align this repository with Cortex.
 
-This file is the single source of truth for design tokens.
+Colors are defined in [`tokens/themes/`](../tokens/themes), one file per theme.
+[`tokens/palette.json`](../tokens/palette.json) names the default theme, `cortex`, and
+defines the typeface, corner sizes, spacing, control heights, motion and stacking order.
 
-### Light Mode — Soft Spectrum
+These files are the single source of truth for design tokens.
 
-- Clean, warm, and minimal backgrounds.
+### Shapes and type
+
+- Hanken Grotesk, with system fonts as a fallback. No text below 12px.
+- Surfaces separate through color, not borders: panels, dialogs and fields have no
+  visible border at rest. A field shows one on focus or on error.
+- Buttons, badges and filter chips are fully rounded. Icon-only buttons are circles.
+- Other corners use `--radius-xs` for marks, `--radius-sm` for small blocks,
+  `--radius-md` for fields, `--radius-lg` for cards and dialogs, and `--radius-xl` for
+  page frames and docked bars. Do not use other sizes.
+- Shadows are reserved for elements floating above the page.
+
+### Light Mode
+
+- Soft tinted page background with white surfaces.
 - High-contrast typography.
-- Subtle borders and neutral surfaces.
-- Dark primary buttons with light text.
+- Dark primary buttons with light text, and tinted secondary buttons.
 - Optional soft, blurred, multicolored organic background decoration.
 
 Decorative elements must remain behind all content.
 
-### Dark Mode — Graphite Sage
+### Dark Mode
 
-- Deep graphite backgrounds.
+- Very dark tinted backgrounds.
 - Subtle surface contrast.
 - Soft, readable typography.
-- Muted sage accents.
+- Light, muted accents. Primary buttons are light with dark text.
 - No prominent gradients or excessive visual effects.
 
 ### Rules
@@ -31,8 +45,8 @@ Decorative elements must remain behind all content.
 - Never duplicate color values in documentation.
 - Always use existing semantic design tokens.
 - Keep both themes visually consistent.
-- Modify `tokens/palette.json` for global color changes.
-- Never manually edit generated `src/styles/theme.css`.
+- Modify the theme file in `tokens/themes/` for color changes, then run `npm run build`.
+- Never manually edit generated `src/styles/theme.css` or `src/styles/themes/*.css`.
 
 ## Spacing & Visual Rhythm
 
@@ -49,11 +63,18 @@ Decorative elements must remain behind all content.
 - Adapt spacing responsively without compromising readability.
 
 **Rule:** Every layout must feel visually balanced, breathable, and easy to scan. Review spacing and alignment before considering a component complete.
+
 ## Application composition
 
-The canonical application shell is based on Pécule: a centered 1240px frame,
-transparent three-region header, capsule navigation, global theme and settings
-controls, and compact content panels. Follow [APP-SHELL.md](APP-SHELL.md)
+Two opt-in layouts are available:
+
+- The application shell, for pages that scroll: a centered 1240px frame, transparent
+  three-region header, dark capsule navigation, global theme and settings controls,
+  and compact content panels. Its structure is based on Pécule.
+- The workspace, for full-screen applications like Cortex: a dark outer frame, floating
+  navigation on the right, controls at the top right and an input docked at the bottom.
+
+Both turn the navigation into a bottom bar with icons and names on a phone. Follow [APP-SHELL.md](APP-SHELL.md)
 and [PAGE-PATTERNS.md](PAGE-PATTERNS.md) for precise positioning, responsive
 behavior, and composition. Reuse the provided layout implementation rather
 than reinterpreting the identity.
