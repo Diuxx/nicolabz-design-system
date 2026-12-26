@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-example-palette="indigo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Journée | Exemples du Nicolabz Design System</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../src/styles/theme.css">
+  <link rel="stylesheet" href="../../src/styles/themes.css">
+  <link rel="stylesheet" href="../../src/styles/fonts.css">
+  <link rel="stylesheet" href="../../src/styles/typography.css">
+  <link rel="stylesheet" href="../../src/styles/components.css">
+  <link rel="stylesheet" href="../../src/styles/icons.css">
+  <link rel="stylesheet" href="examples.css">
+  <link rel="stylesheet" href="journee.css">
+  <script src="../../src/theme.js"></script>
+  <script src="examples.js"></script>
+  <script src="../../src/components.js" defer></script>
+  <script src="journee.js" defer></script>
+</head>
+<body class="nz-base">
+  <div class="example-bar" data-examples-menu></div>
+  <main class="day">
+    <section class="day-dial" aria-label="Cadran de la journée">
+      <svg viewBox="0 0 600 600" role="slider" tabindex="0" aria-label="Heure" aria-valuemin="0" aria-valuemax="1435" data-dial></svg>
+      <div class="day-center" aria-live="polite">
+        <strong data-time></strong>
+        <span data-activity></span>
+        <small data-remaining></small>
+      </div>
+    </section>
+    <section class="day-summary">
+      <p class="day-kicker" data-date></p>
+      <h1 data-day></h1>
+      <div class="nz-chip-list" role="group" aria-label="Jour" data-days></div>
+      <div class="nz-distribution" aria-hidden="true" data-shares></div>
+      <dl class="nz-summary-list" data-totals></dl>
+      <p class="day-help">Faites tourner l’aiguille, ou utilisez les flèches du clavier.</p>
+    </section>
+  </main>
+</body>
+</html>

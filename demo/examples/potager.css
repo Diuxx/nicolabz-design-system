@@ -1,0 +1,47 @@
+/* The interface is the place itself: a plan to look at, not a list to read. */
+body.nz-base { background: color-mix(in srgb, var(--color-data1) 20%, var(--color-background)); }
+.garden { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; }
+.garden-month { position: absolute; inset: 1.5dvh 0 auto; margin: 0; color: color-mix(in srgb, var(--color-data1) 42%, var(--color-background)); font-size: clamp(90px, 23vw, 400px); font-weight: 800; line-height: .95; letter-spacing: -.075em; text-align: center; white-space: nowrap; pointer-events: none; }
+.garden-title { position: absolute; z-index: 2; top: 20px; left: 24px; margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
+.garden-title small { display: block; color: var(--color-text-secondary); font-size: 15px; font-weight: 500; letter-spacing: 0; }
+.garden-map { position: absolute; inset: 7dvh 0 100px; width: 100%; height: calc(100% - 7dvh - 100px); overflow: visible; }
+.garden-lawn { fill: color-mix(in srgb, var(--color-data1) var(--lawn, 70%), white); transition: fill 400ms; }
+.garden-lawn-edge { fill: color-mix(in srgb, var(--color-data1) 65%, var(--color-nav)); }
+.bed { cursor: pointer; outline: none; }
+.bed-top { fill: color-mix(in srgb, var(--color-data3) 34%, var(--color-nav)); transition: fill 250ms; }
+.bed-left { fill: color-mix(in srgb, var(--color-data3) 62%, var(--color-nav)); }
+.bed-right { fill: color-mix(in srgb, var(--color-data3) 82%, var(--color-nav)); }
+.bed-body { transition: translate 260ms var(--ease-emphasized), opacity 250ms; }
+.bed:is(:hover, :focus-visible, [aria-pressed="true"]) .bed-body { translate: 0 -12px; }
+.bed:is(:focus-visible, [aria-pressed="true"]) .bed-top { stroke: var(--color-surface); stroke-width: 5; }
+.bed[data-dimmed] .bed-body { opacity: .28; }
+.plant { transition: scale 380ms var(--ease-emphasized); transform-origin: 0 0; }
+.plant-stem { fill: none; stroke: color-mix(in srgb, var(--color-data1) 80%, white); stroke-width: 3; stroke-linecap: round; }
+.plant-leaf { fill: var(--color-data1); }
+.plant-light { fill: color-mix(in srgb, var(--color-data1) 62%, white); }
+.plant-fruit { fill: var(--nz-tone); stroke: color-mix(in srgb, var(--nz-tone) 60%, white); stroke-width: 1.5; }
+.garden-card { position: absolute; z-index: 2; top: 82px; right: 20px; display: grid; gap: var(--space-3); width: 292px; }
+.garden-card header { display: flex; align-items: center; gap: var(--space-3); }
+.garden-card h2 { margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -.02em; }
+.garden-card p { margin: 0; }
+.garden-card header p { color: var(--color-text-secondary); font-size: 14px; }
+.garden-calendar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 0; padding: 0; list-style: none; font-size: 12px; text-align: center; }
+.garden-calendar li::before { content: ""; display: block; height: 26px; margin-bottom: 3px; border-radius: var(--radius-xs); background: var(--color-soft); }
+.garden-calendar [data-phase="sow"]::before { background: var(--color-data3); }
+.garden-calendar [data-phase="grow"]::before { background: color-mix(in srgb, var(--color-data1) 42%, var(--color-surface)); }
+.garden-calendar [data-phase="harvest"]::before { background: var(--color-data1); }
+.garden-calendar [aria-current] { font-weight: 800; text-decoration: underline 2px; text-underline-offset: 3px; }
+.garden-card .nz-legend { display: flex; gap: var(--space-4); }
+.garden-controls { position: absolute; z-index: 2; inset: auto 24px 20px; display: flex; align-items: end; gap: clamp(20px, 5vw, 80px); }
+.garden-controls .nz-chip { background: var(--color-surface); }
+.garden-controls .nz-chip[aria-pressed="true"] { background: var(--color-accent); }
+.garden-year { flex: 1; }
+.garden-year ol { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; }
+.garden-year li { width: 16px; text-align: center; }
+@media (max-width: 740px) {
+  .garden-month { top: 118px; font-size: 25vw; }
+  .garden-map { inset: 170px 0 auto; height: calc(100dvh - 520px); min-height: 240px; }
+  .garden-title { top: 66px; left: 16px; }
+  .garden-card { inset: auto 12px 142px; width: auto; }
+  .garden-controls { inset: auto 14px 14px; flex-direction: column; align-items: stretch; gap: var(--space-2); }
+}

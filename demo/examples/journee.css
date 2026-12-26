@@ -1,0 +1,32 @@
+/* One screen, one dial: the day is read around a circle. */
+.day { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: center; gap: clamp(24px, 5vw, 88px); min-height: 100dvh; padding: 24px clamp(20px, 6vw, 96px) 24px 24px; }
+.day-dial { position: relative; width: min(100%, 96dvh); aspect-ratio: 1; margin-inline: auto; }
+.day-dial svg { display: block; width: 100%; height: 100%; border-radius: 50%; touch-action: none; cursor: grab; }
+.day-dial svg:active { cursor: grabbing; }
+.day-dial svg:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -6px; }
+.day-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; }
+.day-center strong { font-size: clamp(56px, 9.5vw, 148px); font-weight: 700; line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.day-center span { margin-top: var(--space-3); font-size: clamp(18px, 2vw, 28px); font-weight: 600; }
+.day-center small { color: var(--color-text-secondary); font-size: 15px; }
+.day-slice { fill: none; stroke: var(--nz-tone); stroke-width: 34; opacity: .38; transition: stroke-width 220ms, opacity 220ms; }
+.day-slice[data-current] { stroke-width: 52; opacity: 1; }
+.day-light { fill: none; stroke: var(--color-data3); stroke-width: 3; stroke-linecap: round; }
+.day-night { fill: none; stroke: var(--color-border); stroke-width: 3; }
+.day-tick { stroke: var(--color-text-secondary); stroke-width: 1.5; }
+.day-hour { fill: var(--color-text-secondary); font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.day-hand { stroke: var(--color-text); stroke-width: 3; stroke-linecap: round; }
+.day-knob { fill: var(--color-text); }
+.day-sun { fill: var(--color-data3); }
+.day-sun[data-night] { fill: var(--color-background); stroke: var(--color-text-secondary); stroke-width: 2; }
+.day-summary { display: grid; gap: var(--space-4); max-width: 420px; }
+.day-summary h1 { margin: calc(-1 * var(--space-3)) 0 0; font-size: clamp(40px, 5vw, 72px); font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.day-kicker, .day-help { margin: 0; color: var(--color-text-secondary); }
+.day-summary .nz-chip { min-width: 44px; padding-inline: 0; }
+.day-summary .nz-distribution { margin-top: var(--space-4); }
+.day-summary .nz-summary-list { font-size: 16px; }
+.day-summary dt small { color: var(--color-text-secondary); font-size: 14px; }
+@media (max-width: 880px) {
+  .day { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: 72px 14px 32px; }
+  .day-summary { width: 100%; margin-inline: auto; }
+  .day-center strong { font-size: 19vw; }
+}

@@ -27,6 +27,8 @@ component gallery.
 - `src/styles/fonts.css` and `src/fonts/` provide the optional Hanken Grotesk files.
 - `src/select-menu.js` exposes `window.nicolabzSelectMenu`, a searchable list over native selects.
 - `demo/app-shell.html` and `demo/page-patterns.html` show canonical layouts using shared CSS, icons and helpers.
+- `demo/examples/` holds five example interfaces, each with its own HTML, CSS and script. `examples.js`
+  builds their shared menu; list a new page there and in the "EXEMPLES" group of `demo/index.html`.
 - `src/theme.js` applies the selected color theme and light or dark mode, tracks system preferences, and
   exposes `window.nicolabzTheme`, including an accessible toggle initializer.
 - `src/components.js` exposes optional dependency-free helpers for tabs,

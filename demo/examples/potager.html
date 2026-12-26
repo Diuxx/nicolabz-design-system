@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-example-palette="forest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Potager | Exemples du Nicolabz Design System</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../src/styles/theme.css">
+  <link rel="stylesheet" href="../../src/styles/themes.css">
+  <link rel="stylesheet" href="../../src/styles/fonts.css">
+  <link rel="stylesheet" href="../../src/styles/typography.css">
+  <link rel="stylesheet" href="../../src/styles/components.css">
+  <link rel="stylesheet" href="../../src/styles/icons.css">
+  <link rel="stylesheet" href="examples.css">
+  <link rel="stylesheet" href="potager.css">
+  <script src="../../src/theme.js"></script>
+  <script src="examples.js"></script>
+  <script src="../../src/components.js" defer></script>
+  <script src="potager.js" defer></script>
+</head>
+<body class="nz-base">
+  <div class="example-bar" data-examples-menu></div>
+  <main class="garden">
+    <p class="garden-month" aria-hidden="true" data-month-name></p>
+    <h1 class="garden-title">Le potager <small data-summary></small></h1>
+    <svg class="garden-map" viewBox="-480 -170 960 640" role="group" aria-label="Plan du potager" data-map></svg>
+    <section class="nz-panel garden-card" aria-live="polite" data-card></section>
+    <div class="garden-controls">
+      <div class="nz-chip-list" role="group" aria-label="Mettre en avant" data-filters>
+        <button class="nz-chip" type="button" aria-pressed="false" data-filter="sow"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../../src/icons/icons.svg#arrow-down"></use></svg> À semer</button>
+        <button class="nz-chip" type="button" aria-pressed="false" data-filter="harvest"><svg class="nz-icon nz-icon-sm" aria-hidden="true"><use href="../../src/icons/icons.svg#shopping-basket"></use></svg> À récolter</button>
+      </div>
+      <div class="garden-year">
+        <input class="nz-range" type="range" min="0" max="11" step="1" value="6" aria-label="Mois" data-month>
+        <ol aria-hidden="true"><li>J</li><li>F</li><li>M</li><li>A</li><li>M</li><li>J</li><li>J</li><li>A</li><li>S</li><li>O</li><li>N</li><li>D</li></ol>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

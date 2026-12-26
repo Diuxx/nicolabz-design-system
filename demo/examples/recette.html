@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-example-palette="honey">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Recette | Exemples du Nicolabz Design System</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../src/styles/theme.css">
+  <link rel="stylesheet" href="../../src/styles/themes.css">
+  <link rel="stylesheet" href="../../src/styles/fonts.css">
+  <link rel="stylesheet" href="../../src/styles/typography.css">
+  <link rel="stylesheet" href="../../src/styles/components.css">
+  <link rel="stylesheet" href="../../src/styles/icons.css">
+  <link rel="stylesheet" href="examples.css">
+  <link rel="stylesheet" href="recette.css">
+  <script src="../../src/theme.js"></script>
+  <script src="examples.js"></script>
+  <script src="../../src/components.js" defer></script>
+  <script src="../../src/controls.js" defer></script>
+  <script src="recette.js" defer></script>
+</head>
+<body class="nz-base">
+  <div class="example-bar" data-examples-menu></div>
+  <main class="recipe">
+    <div class="recipe-pan"><svg viewBox="0 0 600 600" role="img" data-pan></svg></div>
+    <header class="recipe-header">
+      <h1>Chakchouka</h1>
+      <div class="nz-form-panel recipe-portions">
+        <label class="nz-field-label" for="portions">Personnes</label>
+        <div class="nz-stepper" data-portions>
+          <button class="nz-button nz-button-secondary nz-icon-button" type="button" aria-label="Une personne de moins" data-decrement>−</button>
+          <input id="portions" type="number" min="1" max="4" value="2" inputmode="numeric">
+          <button class="nz-button nz-button-secondary nz-icon-button" type="button" aria-label="Une personne de plus" data-increment>+</button>
+        </div>
+      </div>
+    </header>
+    <section class="recipe-step" aria-live="polite">
+      <p class="recipe-count" data-count></p>
+      <p class="recipe-sentence" data-sentence></p>
+    </section>
+    <section class="recipe-timer" aria-label="Minuteur" data-timer>
+      <div class="nz-ring" data-ring><div><strong data-clock></strong></div></div>
+      <button class="nz-button nz-button-secondary nz-control-lg" type="button" data-timer-toggle></button>
+    </section>
+    <nav class="recipe-nav" aria-label="Étapes">
+      <button class="nz-round-button nz-round-button-soft" type="button" aria-label="Étape précédente" data-previous><svg class="nz-icon" aria-hidden="true"><use href="../../src/icons/icons.svg#arrow-left"></use></svg></button>
+      <ol data-steps></ol>
+      <button class="nz-round-button" type="button" aria-label="Étape suivante" data-next><svg class="nz-icon" aria-hidden="true"><use href="../../src/icons/icons.svg#arrow-right"></use></svg></button>
+    </nav>
+  </main>
+</body>
+</html>

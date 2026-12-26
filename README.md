@@ -21,5 +21,5 @@ rounded controls and the Hanken Grotesk typeface.
 
 Open [the component gallery](demo/index.html), [application shell](demo/app-shell.html),
 [page patterns](demo/page-patterns.html), [workspace](demo/workspace.html),
-[sign-in page](demo/sign-in.html), or follow the
+[sign-in page](demo/sign-in.html), [the example interfaces](demo/examples/journee.html), or follow the
 [usage and integration guide](docs/USAGE.md).
