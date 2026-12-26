@@ -31,4 +31,3 @@ test("chaque export du paquet existe", () => {
     assert.ok(fs.existsSync(path.join(root, file.split("*")[0])), file);
   }
 });
-

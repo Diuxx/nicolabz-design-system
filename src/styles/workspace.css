@@ -28,16 +28,22 @@ html:has(.nz-workspace), body:has(.nz-workspace) { height: 100%; overflow: hidde
 
 .nz-workspace-controls { position: absolute; z-index: 7; top: var(--nz-workspace-edge); right: 21px; display: flex; gap: var(--space-2); }
 
-.nz-side-nav { position: absolute; z-index: 6; top: 76px; right: 16px; display: flex; flex-direction: column; gap: 2px; padding: 5px; border-radius: var(--radius-xl); background: var(--color-nav); }
-.nz-side-nav a { position: relative; display: flex; align-items: center; box-sizing: border-box; min-width: var(--control-field-height); height: var(--control-field-height); padding: 0 var(--space-3); border-radius: var(--radius-full); color: var(--color-nav-text); font-size: 15px; font-weight: 500; text-decoration: none; }
+/* The bar keeps this width: an entry that shows its name extends out of it, to the left. */
+.nz-side-nav { position: absolute; z-index: 6; top: 76px; right: 16px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; width: calc(var(--control-field-height) + 10px); padding: 5px; border-radius: var(--radius-full); background: var(--color-nav); }
+.nz-side-nav a { position: relative; z-index: 1; display: flex; flex-direction: row-reverse; align-items: center; align-self: flex-end; box-sizing: border-box; min-width: var(--control-field-height); height: var(--control-field-height); padding: 0 var(--space-3); border-radius: var(--radius-full); color: var(--color-nav-text); font-size: 15px; font-weight: 500; text-decoration: none; }
 .nz-side-nav a:hover { color: var(--color-nav-active); }
 .nz-side-nav a[aria-current="page"] { background: var(--color-nav-active); color: var(--color-nav-active-text); }
 .nz-side-nav a:focus-visible { outline: 2px solid var(--color-nav-active); outline-offset: -4px; }
 .nz-side-nav a[aria-current="page"]:focus-visible { outline-color: var(--color-nav); }
+/* Each entry unfolds alone. Its ring continues the bar, behind the other entries. */
 @media (hover: hover) {
-  .nz-side-nav:hover .nz-expand-label { max-width: 130px; padding: 0 6px 0 10px; opacity: 1; }
+  .nz-side-nav a:hover { z-index: 0; box-shadow: 0 0 0 5px var(--color-nav); }
+  .nz-side-nav a:not([aria-current="page"]):hover { background: var(--color-nav); }
+  .nz-side-nav a:hover .nz-expand-label { max-width: 130px; padding: 0 10px 0 6px; opacity: 1; }
 }
-.nz-side-nav:has(:focus-visible) .nz-expand-label { max-width: 130px; padding: 0 6px 0 10px; opacity: 1; }
+.nz-side-nav a:focus-visible { z-index: 0; box-shadow: 0 0 0 5px var(--color-nav); }
+.nz-side-nav a:not([aria-current="page"]):focus-visible { background: var(--color-nav); }
+.nz-side-nav a:focus-visible .nz-expand-label { max-width: 130px; padding: 0 10px 0 6px; opacity: 1; }
 
 /* Vertical tools over a map or a canvas. */
 .nz-tool-rail { position: absolute; z-index: 3; top: 280px; right: 16px; display: flex; flex-direction: column; gap: 2px; padding: 5px; border-radius: var(--radius-full); background: var(--color-surface); font-size: 14px; font-weight: 600; }
@@ -236,7 +242,7 @@ html:has(.nz-workspace), body:has(.nz-workspace) { height: 100%; overflow: hidde
   .nz-workspace-heading h1 { font-size: 24px; }
   .nz-workspace-controls { right: 10px; gap: 2px; }
   /* Four icons fit between the two buttons of a page on the left and the controls on the right. */
-  .nz-side-nav { top: 5px; right: auto; left: calc(50% - 3px); flex-direction: row; transform: translateX(-50%); }
+  .nz-side-nav { top: 5px; right: auto; width: auto; left: calc(50% - 3px); flex-direction: row; transform: translateX(-50%); }
   .nz-side-nav a { min-width: 40px; padding: 0 10px; }
   .nz-side-nav .nz-expand-label { display: none; }
   .nz-tool-rail { top: 68px; right: 10px; }

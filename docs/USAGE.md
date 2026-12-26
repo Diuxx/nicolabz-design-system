@@ -147,6 +147,7 @@ They also combine the shared [animations](#animations) with their own; endless l
 ```
 
 - Each `.nz-workspace-page` scrolls on its own. Hide the others with `hidden`.
+- Only the hovered or focused entry of `.nz-side-nav` unfolds, to the left of its icon.
 - At 740px and below, the navigation becomes a row of icons at the top center,
   without their names. Give each link an `aria-label`. Four entries fit.
 - `.nz-columns` shows one column at a time at 900px and below. Set `data-step` to
