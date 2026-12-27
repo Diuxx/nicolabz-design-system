@@ -332,29 +332,6 @@
     return { showActions, edit };
   }
 
-  /** Sets data-keyboard on the root while an on-screen keyboard is open. Returns a cleanup function. */
-  function trackKeyboard() {
-    const viewport = global.visualViewport;
-    if (!viewport) return () => {};
-    const minKeyboardHeight = 150;
-    let tallest = 0;
-    let width = 0;
-
-    function sync() {
-      // Pinch zoom also shrinks the visual viewport.
-      if (viewport.scale !== 1) return;
-      tallest = Math.max(viewport.width === width ? tallest : 0, viewport.height);
-      width = viewport.width;
-      document.documentElement.toggleAttribute("data-keyboard", tallest - viewport.height > minKeyboardHeight);
-    }
-    viewport.addEventListener("resize", sync);
-    sync();
-    return () => {
-      viewport.removeEventListener("resize", sync);
-      document.documentElement.removeAttribute("data-keyboard");
-    };
-  }
-
   function getTableRowGroups(rows) {
     const groups = [];
     for (const row of rows) {
@@ -500,7 +477,7 @@
     }
   }
 
-  global.nicolabzComponents = { initializeTabs, initializeTooltip, initializeDropdown, initializeTable, initializeFloatingCard, initializeTree, initializeHistoryRow, showToast, trackKeyboard };
+  global.nicolabzComponents = { initializeTabs, initializeTooltip, initializeDropdown, initializeTable, initializeFloatingCard, initializeTree, initializeHistoryRow, showToast };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initializeOptInTables, { once: true });
   } else {
