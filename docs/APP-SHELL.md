@@ -48,7 +48,7 @@ Use `workspace.css` for a full-screen application where the document itself does
 | --- | --- |
 | Frame | `.nz-workspace` shows a 6px dark edge around `.nz-workspace-surface`, which has `--radius-xl` corners. |
 | Global controls | `.nz-workspace-controls`, top right; theme switch, then settings or profile, as soft round buttons. |
-| Navigation | `.nz-side-nav`, right edge below the controls; icons only. The hovered or focused entry alone unfolds its name, to the left of its icon. Set `aria-current="page"`. |
+| Navigation | `.nz-side-nav`, right edge below the controls; icons whose names all unfold together on hover or keyboard focus. Set `aria-current="page"`. |
 | Pages | One `.nz-workspace-page` per view, each with its own scroll area. Hide the others with `hidden`. |
 | Input | `.nz-dock`, bottom center, 720px maximum; related information on its left. |
 | Side content | `.nz-side-panel` for a history on the left, without a surface when there is room. |
