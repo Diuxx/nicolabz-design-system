@@ -803,8 +803,10 @@
 /* Icon and title on the left, hint or arrow on the right. The content opens inside the same card. */
 .nz-accordion {
   --nz-accordion-pad: 14px;
+  /* The summary inherits through the slot of <details>, which has no radius: share it as a property. */
+  --nz-accordion-radius: var(--radius-md);
   min-width: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--nz-accordion-radius);
   background: var(--color-surface-muted);
   font-size: 14px;
   overflow-wrap: anywhere;
@@ -818,7 +820,7 @@
   gap: 10px;
   min-height: var(--control-field-height);
   padding: var(--space-2) var(--nz-accordion-pad);
-  border-radius: inherit;
+  border-radius: var(--nz-accordion-radius);
   color: var(--color-text);
   font-weight: 600;
   line-height: 1.35;
@@ -846,7 +848,7 @@
 .nz-accordion-meta:empty { display: none; }
 .nz-accordion > div { padding: var(--space-1) var(--nz-accordion-pad) var(--nz-accordion-pad); }
 /* Repeated under each parameter: discreet until hovered or opened. */
-.nz-accordion-compact { --nz-accordion-pad: 10px; border-radius: var(--radius-sm); font-size: 13px; }
+.nz-accordion-compact { --nz-accordion-pad: 10px; --nz-accordion-radius: var(--radius-sm); font-size: 13px; }
 .nz-accordion-compact:not([open]) { width: fit-content; background: transparent; }
 .nz-accordion-compact summary { gap: 6px; min-height: var(--control-height-sm); padding-block: var(--space-1); font-weight: 500; }
 .nz-accordion-compact:not([open]) summary { color: var(--color-text-secondary); }
@@ -1606,7 +1608,7 @@
 .nz-progress-slim::-webkit-progress-value { border-radius: var(--radius-lg); background: var(--color-success); }
 .nz-progress-slim::-moz-progress-bar { border-radius: var(--radius-lg); background: var(--color-success); }
 
-.nz-accordion-plain { width: 100%; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; background: none; }
+.nz-accordion-plain { --nz-accordion-radius: 0; width: 100%; border: 0; border-top: 1px solid var(--color-border); background: none; }
 .nz-accordion-plain + .nz-accordion-plain { margin-top: 0; }
 .nz-accordion-plain summary { min-height: 52px; padding-inline: 0; }
 .nz-accordion-plain summary:hover { background: none; }

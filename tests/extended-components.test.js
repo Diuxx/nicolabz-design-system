@@ -201,6 +201,12 @@ test("extended components use native semantics and reduced-motion styles", () =>
   assert.match(styles, /\.nz-spinner-lg\s*\{/);
 });
 
+test("the accordion header keeps the corners of its card", () => {
+  assert.match(styles, /\.nz-accordion summary\s*\{[^}]*border-radius:\s*var\(--nz-accordion-radius\)/);
+  assert.match(styles, /\.nz-accordion-compact\s*\{[^}]*--nz-accordion-radius:\s*var\(--radius-sm\)/);
+  assert.match(styles, /\.nz-accordion-plain\s*\{[^}]*--nz-accordion-radius:\s*0/);
+});
+
 test("tables expose grouped compact rows and sticky headers without changing the default table", () => {
   assert.match(styles, /@import url\("\.\/tables\.css"\)/);
   assert.match(tableStyles, /\.nz-table-compact th, \.nz-table-compact td\s*\{[^}]*padding:/);
