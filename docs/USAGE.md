@@ -112,6 +112,43 @@ Initialize the theme action with
 call the returned cleanup function on unmount. Load `theme.js` once before paint.
 Initialize the settings disclosure using the existing dropdown helper.
 
+### Account and synchronization status
+
+Applications with a Google account show its picture and a status at the end of the header:
+
+```html
+<div class="nz-header-actions">
+  <span class="nz-status-indicator nz-status-persistent" data-state="success">
+    <span class="nz-status-dot" aria-hidden="true"></span>
+    <span class="nz-status-label">Synchronisé</span>
+  </span>
+  <!-- theme toggle -->
+  <details class="nz-dropdown nz-profile-menu">
+    <summary class="nz-profile-trigger" aria-label="Compte et sauvegarde">
+      <span class="nz-avatar" aria-hidden="true">N<img src="https://…" alt="" referrerpolicy="no-referrer"></span>
+    </summary>
+    <div class="nz-dropdown-panel">…</div>
+  </details>
+</div>
+```
+
+```js
+const { label, tone } = window.nicolabzComponents.syncStates.driveExpired; // "Drive à réautoriser", "error"
+```
+
+- The status is informative only: the avatar opens the menu, which holds the actions.
+- `.nz-status-persistent` stays visible at 590px and below, where a plain
+  `.nz-status-indicator` is hidden. A long label wraps there, and
+  `.nz-status-label` cuts a word that does not fit; repeat the state in the menu.
+- `syncStates` holds the shared French wording: `checking`, `local`, `connected`,
+  `syncing`, `synced`, `pending`, `offline`, `unavailable`, `signedOut`,
+  `driveRequired`, `driveExpired` and `failed`. Set `data-state` to `tone`, or remove it
+  when `tone` is `null`. The application decides which state applies.
+- `.nz-avatar` shows the initial until the picture loads, or when it fails
+  (`components.js` then hides the picture). Leave the
+  image out when there is no picture, and use the `user` icon without an account.
+  Allow the picture's host in the `img-src` content security policy.
+
 Use the generated stacking tokens in ascending order: `--z-base`,
 `--z-sticky`, `--z-dropdown`, `--z-header`, `--z-overlay`, `--z-modal` and
 `--z-toast`. The header creates its own stacking context above sticky content.

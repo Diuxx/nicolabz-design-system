@@ -29,12 +29,12 @@
         <a class="nz-nav-link" href="index.html"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#boxes"></use></svg><span>Components</span></a>
       </nav>
       <div class="nz-header-actions">
-        <span class="nz-status-indicator" data-state="success"><span class="nz-status-dot" aria-hidden="true"></span> Local demo</span>
+        <span class="nz-status-indicator nz-status-persistent" lang="fr" data-account-status data-state="success"><span class="nz-status-dot" aria-hidden="true"></span><span class="nz-status-label" data-account-status-label>Synchronisé</span></span>
         <button class="nz-button nz-button-secondary nz-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
           <span data-theme-moon><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#moon"></use></svg></span><span data-theme-sun hidden><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#sun"></use></svg></span><span data-theme-label>Switch to dark theme</span>
         </button>
         <details class="nz-dropdown nz-profile-menu" data-profile-menu>
-          <summary class="nz-profile-trigger" aria-label="Settings"><svg class="nz-icon" aria-hidden="true"><use href="../src/icons/icons.svg#settings"></use></svg></summary>
+          <summary class="nz-profile-trigger" aria-label="Account and settings"><span class="nz-avatar" aria-hidden="true">N</span></summary>
           <div class="nz-dropdown-panel">
             <div class="nz-profile-heading"><strong>Demo workspace</strong><small>Local demo · no account required</small></div>
             <hr>
@@ -67,6 +67,11 @@
           <a class="nz-button nz-button-secondary" href="page-patterns.html#list">See list pattern</a>
         </section>
       </div>
+      <section class="nz-panel nz-panel-compact">
+        <div class="nz-panel-header"><h2>Account status</h2></div>
+        <p>Choose a state to see it in the header. The avatar opens the account menu.</p>
+        <form class="nz-form-panel nz-form-panel-compact"><label class="nz-field-label" for="account-state">State</label><select id="account-state" lang="fr" data-account-state></select></form>
+      </section>
       <section class="nz-panel nz-panel-compact">
         <div class="nz-panel-header"><h2>Design reference</h2></div>
         <p>This shell uses the shared styles, tokens, icons and native dropdown. All metrics are illustrative.</p>

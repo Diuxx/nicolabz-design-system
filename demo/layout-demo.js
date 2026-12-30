@@ -6,6 +6,20 @@
     window.nicolabzComponents.initializeDropdown(menu);
   }
 
+  const statePicker = document.querySelector("[data-account-state]");
+  if (statePicker) {
+    const { syncStates } = window.nicolabzComponents;
+    for (const [name, { label }] of Object.entries(syncStates)) {
+      statePicker.add(new Option(label, name, name === "synced", name === "synced"));
+    }
+    statePicker.addEventListener("change", () => {
+      const { label, tone } = syncStates[statePicker.value];
+      const status = document.querySelector("[data-account-status]");
+      status.querySelector("[data-account-status-label]").textContent = label;
+      status.dataset.state = tone ?? "";
+    });
+  }
+
   const form = document.querySelector("[data-demo-form]");
   if (form) {
     form.addEventListener("submit", (event) => {

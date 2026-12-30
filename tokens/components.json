@@ -757,9 +757,20 @@
       "description": "Compact textual status with dot.",
       "source": "src/styles/layout.css",
       "selector": ".nz-status-indicator",
+      "variants": {
+        "persistent": ".nz-status-persistent"
+      },
+      "states": [],
+      "usage": "Use nz-status-dot, nz-status-label and data-state success or error when applicable. Hidden in the header at 590px and below, except with nz-status-persistent. Informative only: the profile trigger opens the menu. Take the wording of account states from nicolabzComponents.syncStates."
+    },
+    {
+      "name": "Avatar",
+      "description": "Account picture with its initial as fallback.",
+      "source": "src/styles/layout.css",
+      "selector": ".nz-avatar",
       "variants": {},
       "states": [],
-      "usage": "Use nz-status-dot and data-state success or error when applicable."
+      "usage": "Inside nz-profile-trigger: the initial, then an optional img with an empty alt and referrerpolicy no-referrer. Hide it from assistive technology and name the trigger."
     },
     {
       "name": "Main",

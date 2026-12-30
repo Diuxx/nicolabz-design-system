@@ -28,6 +28,11 @@ test("les classes publiques sont préfixées et leurs anciens alias restent fonc
   }
 });
 
+test("la pastille du compte reste visible sur téléphone, contrairement au simple indicateur", () => {
+  const layoutCss = fs.readFileSync(path.join(root, "src/styles/layout.css"), "utf8");
+  assert.match(layoutCss, /\.nz-header-actions > \.nz-status-indicator:not\(\.nz-status-persistent\)\s*\{\s*display:\s*none;/);
+});
+
 test("les états accessibles sont présents dans le CSS et la galerie", () => {
   assert.match(componentsCss, /\.nz-button:disabled/);
   assert.match(componentsCss, /\.nz-button\[aria-busy="true"\]/);
