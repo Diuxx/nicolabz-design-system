@@ -33,7 +33,7 @@ component gallery.
   exposes `window.nicolabzTheme`, including an accessible toggle initializer.
 - `src/components.js` exposes optional dependency-free helpers for tabs,
   actionable toasts, tooltips, dropdown disclosures, floating cards, trees and history
-  rows.
+  rows. It also holds `syncStates`, the shared wording of account and synchronization states.
 - `src/controls.js` exposes `window.nicolabzControls` for explicitly mounted
   steppers, comboboxes, drop zones and image pickers. Each returns a destroy
   method to release event listeners and local previews.

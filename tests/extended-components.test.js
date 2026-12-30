@@ -77,7 +77,10 @@ class Element {
 }
 
 function setup(configuredTables = []) {
+  const listeners = {};
   const document = {
+    listeners,
+    addEventListener: (name, callback) => { listeners[name] = callback; },
     createElement: (tagName) => new Element("", tagName),
     documentElement: { getAttribute: () => "fr" },
     readyState: "complete",
@@ -199,6 +202,38 @@ test("extended components use native semantics and reduced-motion styles", () =>
   assert.match(styles, /\.nz-dialog-actions\s*\{[^}]*justify-content:\s*flex-end/);
   assert.match(styles, /\.nz-spinner-sm\s*\{/);
   assert.match(styles, /\.nz-spinner-lg\s*\{/);
+});
+
+test("sync states share a label and a tone known by the status indicator", () => {
+  const { api } = setup();
+  assert.equal(api.syncStates.driveExpired.label, "Drive à réautoriser");
+  assert.equal(Object.isFrozen(api.syncStates.synced), true);
+  for (const { label, tone } of Object.values(api.syncStates)) {
+    assert.ok(label);
+    assert.ok([null, "success", "error"].includes(tone));
+  }
+});
+
+test("a failed avatar picture is hidden until another one loads", () => {
+  const { document } = setup();
+  const picture = { hidden: false, matches: (selector) => selector === ".nz-avatar img" };
+  document.listeners.error({ type: "error", target: picture });
+  assert.equal(picture.hidden, true);
+  document.listeners.load({ type: "load", target: picture });
+  assert.equal(picture.hidden, false);
+  assert.doesNotThrow(() => document.listeners.error({ type: "error", target: {} }));
+});
+
+test("an inline alert centers its icon, text and button without changing the default alert", () => {
+  assert.match(styles, /\.nz-alert-inline:not\(:empty\)\s*\{[^}]*align-items:\s*center/);
+  assert.match(styles, /\.nz-alert-inline > \.nz-button\s*\{[^}]*margin-top:\s*0/);
+  assert.match(styles, /\.nz-alert \.nz-button\s*\{\s*margin-top:\s*var\(--space-2\)/);
+});
+
+test("the accordion header keeps the corners of its card", () => {
+  assert.match(styles, /\.nz-accordion summary\s*\{[^}]*border-radius:\s*var\(--nz-accordion-radius\)/);
+  assert.match(styles, /\.nz-accordion-compact\s*\{[^}]*--nz-accordion-radius:\s*var\(--radius-sm\)/);
+  assert.match(styles, /\.nz-accordion-plain\s*\{[^}]*--nz-accordion-radius:\s*0/);
 });
 
 test("tables expose grouped compact rows and sticky headers without changing the default table", () => {
