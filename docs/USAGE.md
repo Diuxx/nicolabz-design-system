@@ -302,6 +302,15 @@ Combine `.nz-alert` with `.nz-alert-info`, `.nz-alert-success`,
 `.nz-alert-warning`, or `.nz-alert-error`. Include a text label so the meaning
 does not depend on color. For dynamically inserted urgent errors, use an
 appropriate live region; do not make every static alert assertive.
+A button goes under the text. To center the icon, the text and the button on one
+line, add `.nz-alert-inline` and wrap the text in one element:
+
+```html
+<div class="nz-alert nz-alert-info nz-alert-inline" role="status">
+  <span>Nouvelle version disponible.</span>
+  <button class="nz-button nz-button-primary" type="button">Recharger</button>
+</div>
+```
 
 Use `<dialog class="nz-dialog" aria-labelledby="dialog-title">` with a visible
 heading and open it with `showModal()`. A `<form method="dialog">` can provide

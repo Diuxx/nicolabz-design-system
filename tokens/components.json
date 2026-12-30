@@ -139,10 +139,11 @@
         "info": ".nz-alert-info",
         "success": ".nz-alert-success",
         "warning": ".nz-alert-warning",
-        "error": ".nz-alert-error"
+        "error": ".nz-alert-error",
+        "inline": ".nz-alert-inline"
       },
       "states": [],
-      "usage": "The icon is drawn by the stylesheet. Use nz-alert-title and nz-alert-description for a longer message."
+      "usage": "The icon is drawn by the stylesheet. Use nz-alert-title and nz-alert-description for a longer message. Add nz-alert-inline to center the icon, one text element and its buttons on the same line."
     },
     {
       "name": "Dialog",

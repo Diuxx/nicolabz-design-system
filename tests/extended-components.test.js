@@ -224,6 +224,12 @@ test("a failed avatar picture is hidden until another one loads", () => {
   assert.doesNotThrow(() => document.listeners.error({ type: "error", target: {} }));
 });
 
+test("an inline alert centers its icon, text and button without changing the default alert", () => {
+  assert.match(styles, /\.nz-alert-inline:not\(:empty\)\s*\{[^}]*align-items:\s*center/);
+  assert.match(styles, /\.nz-alert-inline > \.nz-button\s*\{[^}]*margin-top:\s*0/);
+  assert.match(styles, /\.nz-alert \.nz-button\s*\{\s*margin-top:\s*var\(--space-2\)/);
+});
+
 test("the accordion header keeps the corners of its card", () => {
   assert.match(styles, /\.nz-accordion summary\s*\{[^}]*border-radius:\s*var\(--nz-accordion-radius\)/);
   assert.match(styles, /\.nz-accordion-compact\s*\{[^}]*--nz-accordion-radius:\s*var\(--radius-sm\)/);
